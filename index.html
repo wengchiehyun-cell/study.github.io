@@ -241,52 +241,62 @@ summary{color:#38bdf8;cursor:pointer;font-size:.85rem;font-weight:bold}
 <div id="fbBox" style="display:none"><div class="muted">整體滿意度</div><div id="fbStars" style="font-size:1.7rem;color:#f59e0b;cursor:pointer;margin:4px 0"></div><select class="in" id="fbCat" style="width:100%;margin:8px 0"><option>功能建議</option><option>內容錯誤</option><option>介面問題</option><option>其他</option></select><textarea class="in" id="fbTx" maxlength="500" rows="5" style="width:100%" placeholder="請描述你的想法或遇到的問題（最多 500 字）"></textarea><div class="muted" id="fbMsg" style="margin:6px 0;min-height:1.2em"></div><div class="cfg" style="margin:0"><button class="btn" onclick="fbSend()">送出</button></div></div>
 <div id="chatMain"><div class="chatbox" id="chatBox"></div>
 <div class="cfg" style="margin:0"><input class="in" id="chIn" style="flex:1" maxlength="200" placeholder="輸入訊息…" onkeydown="if(event.key=='Enter')sendChat()"><button class="btn" onclick="sendChat()">發送</button></div>
-<div class="muted" style="font-size:.76rem;margin-top:6px">📌 社群守則：友善交流學習問題，請勿張貼電話、Email、網址或個人隱私。</div></div></div></div>
+<div class="muted" style="font-size:.76rem;margin-top:6px">📌 社群守則：友善交流學習問題，請勿張貼個人隱私或廣告。<a style="color:#38bdf8;cursor:pointer;margin-left:6px" onclick="$('mRules').classList.add('on')">查看完整守則</a></div></div></div></div>
 
 <div class="view" id="v-map" style="max-width:none;padding:10px"><div class="cfg" style="margin:0 0 8px"><button class="btn alt" onclick="go('subj','hist')">← 歷史主頁</button></div><div id="map"></div></div>
 <div class="view" id="v-dev"></div>
 <div class="view" id="v-shop"></div>
 <div class="view" id="v-set">
-<div class="card" style="margin-bottom:12px"><h3 style="margin:0">⚙️ 個人設定與備份</h3><div class="muted" style="margin-top:4px">可切換「外觀字體」「首頁顯示」「帳號資料」「密碼與備份」四個分頁調整設定。</div></div>
 <div class="tabs" id="setTabs">
-  <button class="tab on" data-st="pers" onclick="setTab('pers')">🎨 外觀字體</button>
+  <button class="tab on" data-st="acc" onclick="setTab('acc')">👤 帳號資料</button>
+  <button class="tab" data-st="pers" onclick="setTab('pers')">🎨 外觀字體</button>
   <button class="tab" data-st="home" onclick="setTab('home')">🏠 首頁顯示</button>
-  <button class="tab" data-st="acc" onclick="setTab('acc')">👤 帳號資料</button>
-  <button class="tab" data-st="sec" onclick="setTab('sec')">🔐 密碼與備份</button>
+  <button class="tab" data-st="sec" onclick="setTab('sec')">🔐 安全性</button>
 </div>
 <div class="card"><div class="setWrap">
-<div class="setPane" data-sp="pers">
-  <div class="setSec" style="border-top:0;margin-top:0;padding-top:0"><div class="muted">🎨 個人化外觀與閱讀（調整時先於下方預覽，按下「儲存並套用」才會生效）</div>
-  <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:8px">字體大小：<b id="fsV">100%</b><button class="btn alt" onclick="uiFs(-5)">A−</button><button class="btn alt" onclick="uiFs(5)">A＋</button><button class="btn alt" onclick="uiFs(0)">重設</button></div>
-  <input type="range" id="fsR" min="80" max="160" step="5" value="100" oninput="uiFs(+this.value,true)" style="width:100%;margin-top:6px">
-  <select class="in" id="ffS" onchange="uiFf(this.value)" style="width:100%;margin-top:6px"><option value="default">字體：系統預設</option><option value="sans">黑體（無襯線）</option><option value="serif">明體（宋體，適合閱讀古文）</option><option value="kai">楷體</option><option value="round">圓體</option></select>
-  <div class="muted" style="font-size:.8rem;margin-top:4px">字體依你的裝置有安裝的字型而定；裝置沒有時會自動改用相近的字體。</div>
-  <div class="box" id="uiPrev" style="margin-top:8px">預覽：臨渴掘井，不如未雨綢繆。The quick brown fox jumps over 12345。</div>
-  <div id="uiPersStat" class="muted" style="margin-top:8px;font-size:.82rem">✅ 目前已套用全站設定</div>
-  <button class="btn" style="width:100%;margin-top:6px" onclick="uiSavePers()">💾 儲存並套用個人化設定</button></div>
+<div class="setPane" data-sp="acc">
+  <div class="setSec" style="border-top:0;margin-top:0;padding-top:0">
+    <div style="display:flex;justify-content:flex-end;margin-bottom:8px"><button class="btn blue" style="padding:4px 10px;font-size:.78rem" onclick="go('shop')">🛒 前往商店解鎖更多頭像</button></div>
+    <input class="in" id="setNick" style="width:100%;margin:0 0 8px" placeholder="暱稱">
+    <div class="av" id="savs"></div>
+    <button class="btn" style="width:100%;margin:8px 0" onclick="saveProfile()">儲存暱稱與頭像</button>
+  </div>
+  <div id="pfBox" class="setSec"><div class="muted">🎓 學習資料（選擇出生年月日會精準計算至月與日，並自動帶入程度，你仍可自行修改）</div>
+    <div style="display:flex;gap:8px;align-items:center;margin-top:6px;flex-wrap:wrap"><label class="muted" style="font-size:.82rem;white-space:nowrap">出生年月日：</label><input class="in" id="sbd" type="date" onchange="bdayAuto('s')" style="flex:1;min-width:160px"><input type="hidden" id="sa"></div><div class="muted" id="sAgeTxt" style="font-size:.8rem;margin-top:4px"></div>
+    <select class="in" id="ss" onchange="pfSync('s')" style="width:100%;margin-top:6px"><option value="">學習階段</option><option>國小</option><option>國中</option><option>高中</option><option>大學</option><option value="不分類">不分類（顯示全部）</option></select>
+    <select class="in" id="sgd" style="width:100%;margin-top:6px;display:none"></select>
+    <select class="in" id="sg" style="width:100%;margin-top:6px;display:none"><option value="">請選擇類組</option><option value="一類">第一類組（文法商）</option><option value="二類">第二類組（理工）</option><option value="三類">第三類組（醫農生）</option><option value="未分組">尚未分組（高一）</option></select>
+    <button class="btn" style="width:100%;margin:8px 0" onclick="savePf()">儲存學習資料</button>
+  </div>
+</div>
+<div class="setPane" data-sp="pers" style="display:none">
+  <div class="setSec" style="border-top:0;margin-top:0;padding-top:0">
+    <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:2px">字體大小：<b id="fsV">100%</b><button class="btn alt" onclick="uiFs(-5)">A−</button><button class="btn alt" onclick="uiFs(5)">A＋</button><button class="btn alt" onclick="uiFs(0)">重設</button></div>
+    <input type="range" id="fsR" min="80" max="160" step="5" value="100" oninput="uiFs(+this.value,true)" style="width:100%;margin-top:6px">
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px;margin-top:10px">
+      <div><label class="muted" style="display:block;margin-bottom:4px">中文字體</label><select class="in" id="ffZh" onchange="uiFfPart('zh',this.value)" style="width:100%"><option value="default">系統預設</option><option value="msjh">微軟正黑體</option><option value="pming">新細明體</option><option value="kai">標楷體</option><option value="notosans">思源黑體 (Noto Sans TC)</option><option value="notoserif">思源宋體 (Noto Serif TC)</option><option value="round">圓體</option></select></div>
+      <div><label class="muted" style="display:block;margin-bottom:4px">英文字體</label><select class="in" id="ffEn" onchange="uiFfPart('en',this.value)" style="width:100%"><option value="default">系統預設</option><option value="calibri">Calibri</option><option value="arial">Arial</option><option value="times">Times New Roman</option><option value="georgia">Georgia</option><option value="roboto">Roboto</option><option value="courier">Courier New</option></select></div>
+      <div><label class="muted" style="display:block;margin-bottom:4px">數字字體</label><select class="in" id="ffNum" onchange="uiFfPart('num',this.value)" style="width:100%"><option value="default">跟隨英文字體</option><option value="calibri">Calibri</option><option value="arial">Arial</option><option value="roboto">Roboto</option><option value="consolas">Consolas（等寬數字）</option><option value="times">Times New Roman</option></select></div>
+    </div>
+    <div class="box" id="uiPrev" style="margin-top:10px;line-height:1.8">預覽：<span class="pv-zh">臨渴掘井，不如未雨綢繆。</span> <span class="pv-en">The quick brown fox jumps over</span> <span class="pv-num">0123456789</span>。</div>
+    <div id="uiPersStat" class="muted" style="margin-top:8px;font-size:.82rem">✅ 目前已套用全站設定</div>
+    <button class="btn" style="width:100%;margin-top:6px" onclick="uiSavePers()">💾 儲存並套用</button>
+  </div>
 </div>
 <div class="setPane" data-sp="home" style="display:none">
   <div class="setSec" style="border-top:0;margin-top:0;padding-top:0"><div class="muted">🏠 首頁冷笑話設定</div>
-  <label class="muted" style="display:block;margin-top:8px"><input type="checkbox" id="chkJoke" checked onchange="uiJoke(this.checked)"> 在首頁顯示每日冷笑話</label>
-  <select class="in" id="jokeSubjS" onchange="uiJokeSubj(this.value)" style="width:100%;margin-top:8px"><option value="auto">冷笑話科目：自動（依目前選修課程）</option><option value="all">全部科目</option><option value="數學">📐 數學</option><option value="國文">📖 國文</option><option value="英文">🔤 英文</option><option value="歷史">📜 歷史</option><option value="地理">🌍 地理</option><option value="公民">⚖️ 公民</option><option value="學習">📚 學習日常</option></select></div>
-</div>
-<div class="setPane" data-sp="acc" style="display:none">
-  <div class="setSec" style="border-top:0;margin-top:0;padding-top:0"><div class="muted" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px"><span>👤 暱稱與已擁有頭像</span><button class="btn blue" style="padding:4px 10px;font-size:.78rem" onclick="go('shop')">🛒 前往商店解鎖更多頭像</button></div>
-  <input class="in" id="setNick" style="width:100%;margin:8px 0" placeholder="暱稱"><div class="av" id="savs"></div>
-  <button class="btn" style="width:100%;margin:8px 0" onclick="saveProfile()">儲存暱稱與頭像</button></div>
-  <div id="pfBox" class="setSec"><div class="muted">🎓 學習資料（選擇出生年月日會精準計算至月與日，並自動帶入程度，你仍可自行修改）</div>
-  <div style="display:flex;gap:8px;align-items:center;margin-top:6px;flex-wrap:wrap"><label class="muted" style="font-size:.82rem;white-space:nowrap">出生年月日：</label><input class="in" id="sbd" type="date" onchange="bdayAuto('s')" style="flex:1;min-width:160px"><input type="hidden" id="sa"></div><div class="muted" id="sAgeTxt" style="font-size:.8rem;margin-top:4px"></div>
-  <select class="in" id="ss" onchange="pfSync('s')" style="width:100%;margin-top:6px"><option value="">學習階段</option><option>國小</option><option>國中</option><option>高中</option><option>大學</option><option value="不分類">不分類（顯示全部）</option></select>
-  <select class="in" id="sgd" style="width:100%;margin-top:6px;display:none"></select>
-  <select class="in" id="sg" style="width:100%;margin-top:6px;display:none"><option value="">請選擇類組</option><option value="一類">第一類組（文法商）</option><option value="二類">第二類組（理工）</option><option value="三類">第三類組（醫農生）</option><option value="未分組">尚未分組（高一）</option></select>
-  <button class="btn" style="width:100%;margin:8px 0" onclick="savePf()">儲存學習資料</button></div>
+    <label class="muted" style="display:block;margin-top:8px"><input type="checkbox" id="chkJoke" checked onchange="uiJoke(this.checked)"> 在首頁顯示每日冷笑話</label>
+    <select class="in" id="jokeSubjS" onchange="uiJokeSubj(this.value)" style="width:100%;margin-top:8px"><option value="auto">冷笑話科目：自動（依目前選修課程）</option><option value="all">全部科目</option><option value="數學">📐 數學</option><option value="國文">📖 國文</option><option value="英文">🔤 英文</option><option value="歷史">📜 歷史</option><option value="地理">🌍 地理</option><option value="公民">⚖️ 公民</option><option value="學習">📚 學習日常</option></select>
+  </div>
 </div>
 <div class="setPane" data-sp="sec" style="display:none">
-  <div id="pwBox" style="margin-top:0;padding-top:0"><div class="muted">🔑 修改密碼</div>
-  <input class="in" id="pwO" type="password" autocomplete="current-password" placeholder="目前密碼" style="width:100%;margin-top:6px">
-  <input class="in" id="pwN" type="password" autocomplete="new-password" placeholder="新密碼（至少 8 個字元）" style="width:100%;margin-top:6px">
-  <input class="in" id="pwN2" type="password" autocomplete="new-password" placeholder="再輸入一次新密碼" style="width:100%;margin-top:6px">
-  <button class="btn" style="width:100%;margin:8px 0" onclick="changePw()">更新密碼</button></div>
+  <div id="pwBox" style="margin-top:0;padding-top:0"><div class="muted">🔑 修改密碼（忘記舊密碼請至「討論社群 → 線上客服」聯絡開發者協助重設）</div>
+    <input type="text" style="display:none" autocomplete="username"><input type="password" style="display:none" autocomplete="current-password">
+    <input class="in" id="pwO" type="password" autocomplete="off" readonly onfocus="this.removeAttribute('readonly')" placeholder="目前密碼" style="width:100%;margin-top:6px">
+    <input class="in" id="pwN" type="password" autocomplete="new-password" readonly onfocus="this.removeAttribute('readonly')" placeholder="新密碼（至少 8 個字元）" style="width:100%;margin-top:6px">
+    <input class="in" id="pwN2" type="password" autocomplete="new-password" readonly onfocus="this.removeAttribute('readonly')" placeholder="再輸入一次新密碼" style="width:100%;margin-top:6px">
+    <button class="btn" style="width:100%;margin:8px 0" onclick="changePw()">更新密碼</button>
+  </div>
   <div class="setSec"><label class="muted"><input type="checkbox" id="chkChat" checked onchange="st.hideChat=!this.checked;save();renderChat()"> 顯示討論區訊息</label><br><label class="muted"><input type="checkbox" id="chkLog" checked onchange="setLogOpt(this.checked)"> 允許記錄我的使用動作（登入、瀏覽、學習操作，協助改善網站）</label></div>
   <div class="cfg" style="margin-top:10px"><button class="btn" onclick="exportData()">📥 匯出備份</button><button class="btn blue" onclick="$('imp').click()">📤 匯入備份</button></div>
 </div>
@@ -317,6 +327,17 @@ summary{color:#38bdf8;cursor:pointer;font-size:.85rem;font-weight:bold}
 <details style="margin-top:12px"><summary id="txS"></summary><div id="txL"></div></details>
 <details id="txYd" open style="margin-top:12px"><summary id="txYs" style="cursor:pointer"></summary><div id="txY"></div></details></div></div>
 
+<div class="modal" role="dialog" aria-modal="true" id="mRules"><div class="mc" style="border-color:#38bdf8">
+  <h3 style="color:#f59e0b;margin-bottom:10px">📜 傻T學習網・完整社群守則</h3>
+  <div class="box" style="line-height:1.85;font-size:.88rem">
+    <b>1. 友善互助，尊重彼此：</b>本社群為課業討論與學習交流空間，請保持禮貌，禁止人身攻擊、歧視、騷擾或引戰言論。<br>
+    <b>2. 保護個人隱私：</b>嚴禁張貼真實電話、Email、住址、社群帳號、外部不明網址或他人個資，系統將自動攔截違規訊息。<br>
+    <b>3. 禁止洗版與廣告：</b>請勿連續發送無意義字元、重複洗版、商業推銷或與學習無關之廣告連結。<br>
+    <b>4. 學術誠信與版權：</b>歡迎討論解題思路與讀書方法，請勿張貼侵犯著作權之檔案或代寫作業廣告。<br>
+    <b>5. 檢舉與管理處置：</b>發現違規內容請點訊息旁的 🚩 檢舉；屢勸不聽者，管理員將視情節予以禁言、停權或刪除帳號。
+  </div>
+  <button class="btn" style="width:100%;margin-top:12px" onclick="LS.setItem('seen_chat_rules','1');$('mRules').classList.remove('on')">✅ 我已詳閱並同意遵守社群守則</button>
+</div></div>
 <div class="modal" role="dialog" aria-modal="true" id="mBday"><div class="mc" style="text-align:center;border-color:#f59e0b;background:linear-gradient(160deg,#1e293b,#0f172a)">
   <div style="font-size:3.6rem;line-height:1.1;margin-bottom:8px">🎂🎉🎁</div>
   <h2 style="color:#fbbf24;margin-bottom:8px">生日快樂！Happy Birthday!</h2>
@@ -1053,11 +1074,24 @@ U_CS('sec',[
 ['滲透與偵測','滲透測試流程與 IDS/IPS','資訊蒐集 → 弱點掃描 → 滲透驗證 → 權限提升 → 報告修補','IDS（入侵偵測）負責監控告警；IPS（入侵防禦）可在線阻斷異常流量；SIEM 用於集中關聯分析日誌。']
 ]);
 U_CS('crypto',[
-['基礎與對稱加密','CIA 三要素與對稱式加密（AES）','機密性、完整性、可用性；AES 為區塊加密標準（128/192/256 位元金鑰）','對稱加密速度極快但面臨金鑰配送問題。實務應使用 GCM（含驗證加密 AEAD）而非不安全的 ECB 模式。'],
-['非對稱加密','RSA 加密與質因數分解難題','選兩大質數 p,q，n=pq，φ(n)=(p−1)(q−1)，ed ≡ 1 (mod φ(n))；密文 c = m^e mod n','公開金鑰 (n,e) 供加密或驗章，私密金鑰 d 供解密或簽章。實務須搭配 OAEP/PSS 填充防止數學攻擊。'],
-['非對稱加密','Diffie-Hellman 金鑰交換與 ECC','雙方於公開通道協商共同秘密金鑰，安全性基於離散對數問題','橢圓曲線密碼學（ECC，如 ECDH / Ed25519）能以更短的金鑰長度提供與 RSA 相當的安全性與更佳效能。'],
-['雜湊與簽章','密碼學雜湊函數（SHA-256）','須滿足單向性（抗原像）、抗第二原像與抗碰撞性','常用於檔案完整性驗證、密碼儲存（須加鹽 Salt 並使用 Argon2 / bcrypt / PBKDF2）與區塊鏈結構。'],
-['雜湊與簽章','數位簽章與憑證（PKI）','發送者以私鑰簽署訊息雜湊值，接收者以公鑰驗證來源與不可否認性','透過憑證授權機構（CA）簽發 X.509 憑證，將公鑰與網域／身分綁定，支撐 HTTPS / TLS 信任鏈。']
+['對稱式加密','密碼學三大核心目標（CIA）','機密性（Confidentiality）、完整性（Integrity）與身份驗證（Authentication）','密碼學透過設計與分析加密演算法，保障網路通訊、金融交易、電子商務與數位資料的安全傳輸與存儲。'],
+['對稱式加密','DES 與 3DES 分組加密','DES 採用 56 位元金鑰與 64 位元分組的 Feistel 網路；3DES 透過三次加密延長金鑰強度','DES 因金鑰長度過短已易受暴力破解；3DES 雖提升安全性但效能較低，現代系統已全面過渡至 AES。'],
+['對稱式加密','AES 進階加密標準','採用替換－置換網路（SPN），分組 128 位元，支援 128 / 192 / 256 位元金鑰','每一輪包含位元組替換（SubBytes）、列移位（ShiftRows）、行混合（MixColumns）與輪金鑰加（AddRoundKey），兼具高安全性與軟硬體效能。'],
+['對稱式加密','區塊加密工作模式（ECB / CBC / CTR / GCM）','ECB 相同明文得相同密文不安全；GCM 提供同時具備加密與驗證的 AEAD 模式','CBC 需隨機初始向量（IV）串連前塊密文；CTR 將區塊加密轉為串流模式並支援平行運算；GCM 結合 CTR 與 GMAC 驗證標籤防止竄改。'],
+['非對稱式加密','公鑰密碼學與單向陷門函數','使用公鑰加密、私鑰解密，解決對稱加密在開放網路中的金鑰配送難題','安全性建立於計算困難問題（如大整數質因數分解、離散對數），正向運算容易，無陷門資訊時逆向求解極為困難。'],
+['非對稱式加密','RSA 加密與質因數分解難題','選大質數 p,q，n=pq，φ(n)=(p−1)(q−1)，ed ≡ 1 (mod φ(n))；加密 c = m^e mod n，解密 m = c^d mod n','實務須搭配 OAEP（加密）或 PSS（簽章）隨機填充，防止教科書式 RSA 遭受選擇密文或小指數攻擊。'],
+['非對稱式加密','橢圓曲線密碼學（ECC）','基於有限體上橢圓曲線點群的離散對數難題（ECDLP），256 位元 ECC 安全性相當於 3072 位元 RSA','金鑰更短、運算更快、頻寬與電量消耗更低，廣泛用於行動裝置、TLS 1.3（X25519 / ECDSA）與區塊鏈錢包。'],
+['雜湊函數與數位簽章','密碼學雜湊函數（SHA-2 / SHA-3）','將任意長度訊息壓縮為固定長度摘要，須滿足抗原像性、抗第二原像性與抗碰撞性','SHA-256 採 Merkle-Damgård 結構，SHA-3 採海綿結構（Keccak）。應用於檔案完整性校驗、密碼儲存（須加鹽）與 Merkle Tree。'],
+['雜湊函數與數位簽章','數位簽章原理與不可否認性','發送者以私鑰對訊息雜湊值簽署，接收者以公鑰驗證來源真實性與內容未被竄改','相較於 MAC（訊息驗證碼），數位簽章使用非對稱金鑰，因此具備第三方可驗證的「不可否認性」。'],
+['雜湊函數與數位簽章','公鑰基礎設施（PKI）與 X.509 憑證','由憑證授權機構（CA）核發數位憑證，建立「網域／身分 ↔ 公鑰」的可信綁定','透過根憑證、中繼憑證與終端憑證組成信任鏈，並搭配 CRL / OCSP 機制撤銷遭洩露的憑證。'],
+['密鑰管理與安全協議','密鑰生命週期管理','涵蓋安全隨機生成、金鑰交換、分級存儲（HSM／KMS）、定期輪換與安全銷毀','依柯克霍夫原則（Kerckhoffs\'s Principle），系統安全性應完全取決於密鑰保密，而非演算法保密。'],
+['密鑰管理與安全協議','Diffie-Hellman 金鑰交換（DH / ECDH）','雙方透過公開通道交換 g^a mod p 與 g^b mod p，各自算出共享密鑰 g^(ab) mod p','搭配臨時金鑰（Ephemeral, DHE/ECDHE）可提供前向保密（Forward Secrecy），即使長期私鑰日後外洩也無法解密過去通訊。'],
+['密鑰管理與安全協議','安全通訊協議設計（TLS 1.3）','整合 ECDHE 金鑰交換、憑證身分驗證與 AES-GCM / ChaCha20-Poly1305 對稱通道','TLS 1.3 移除不安全舊演算法並將握手縮減至 1-RTT，同時強制要求前向保密。'],
+['密碼分析與抗攻擊能力','常見密碼攻擊模型','依攻擊者掌握資訊分為：唯密文（COA）、已知明文（KPA）、選擇明文（CPA）與選擇密文攻擊（CCA）','現代密碼系統通常要求達到 IND-CPA 或 IND-CCA2 安全等級，確保密文不洩漏任何明文統計資訊。'],
+['密碼分析與抗攻擊能力','側通道攻擊與實作防護','透過量測運算時間（Timing）、功耗（Power）或電磁輻射推敲密鑰，而非直接破解數學結構','防禦方式包含常數時間演算法（Constant-Time）、遮罩（Masking）與硬體防竄改設計。'],
+['現代密碼學與前瞻應用','零知識證明（Zero-Knowledge Proofs）','證明者可在不洩漏秘密本身的情況下，向驗證者證明自己擁有該秘密（完備性、可靠性、零知識性）','zk-SNARKs 與 zk-STARKs 已廣泛應用於區塊鏈隱私交易、身分驗證與可驗證運算（Verifiable Computing）。'],
+['現代密碼學與前瞻應用','量子密碼學與後量子密碼（QKD / PQC）','Shor 演算法可多項式時間破解 RSA/ECC；QKD 以量子力學分發金鑰，PQC 以格密碼（Lattice）抗量子攻擊','NIST 已標準化 ML-KEM（Kyber）與 ML-DSA（Dilithium）等後量子演算法，以因應未來量子電腦威脅。'],
+['現代密碼學與前瞻應用','區塊鏈與 AI 大數據隱私保護','區塊鏈結合雜湊鏈、數位簽章與共識協議；同態加密與安全多方計算（MPC）保護 AI 訓練資料隱私','全同態加密（FHE）允許直接對密文進行運算，解密後等同於對明文運算的結果，是醫療與金融大數據分析的前瞻技術。']
 ]);
 U_CS('rev',[
 ['靜態分析','組合語言與呼叫慣例（Calling Convention）','x86-64 System V ABI 以 RDI, RSI, RDX, RCX, R8, R9 傳遞前六個整數參數，RAX 回傳結果','熟悉暫存器用途（RIP/RSP/RBP）、堆疊框（Stack Frame）建立與釋放（prologue/epilogue）是讀懂反組譯的關鍵。'],
@@ -1242,7 +1276,7 @@ const DOMKEYS={hist:['tw','cn','world','east'],chi:['chi','chz','chx','chy'],eng
 const bySubj=s=>KB.filter(k=>(DOMKEYS[s]||[s]).includes(k.s));
 const hist=()=>KB.filter(k=>['tw','cn','world','east'].includes(k.s));
 const ERAS=[['古代至中古','約 1450 年以前',y=>y<1450],['早期近代','1450–1840',y=>y>=1450&&y<1840],['近代','1840–1945',y=>y>=1840&&y<1945],['現代','1945 年以後',y=>y>=1945]];
-function histView(){let n=0;return ERAS.map(e=>{const L=hist().filter(k=>e[2](k.y)).sort((a,b)=>a.y-b.y);return L.length?`<div class="card" style="background:#0f172a;border-color:#f59e0b"><h3 style="margin:0">📂 ${e[0]}　<span class="muted">${e[1]}（${L.length} 條，含臺灣史、中國史、世界史）</span></h3></div>`+L.map(k=>itemHtml(Object.assign({},k,{t:k.t+'（'+SUB_NAME[k.s]+'）'}),++n)).join(''):''}).join('')}
+function histView(){let n=0;return ERAS.map(e=>{const L=hist().filter(k=>e[2](k.y)).sort((a,b)=>a.y-b.y);return L.length?`<div class="card" style="background:#0f172a;border-color:#f59e0b"><h3 style="margin:0">📂 ${e[0]}　<span class="muted">${e[1]}（含臺灣史、中國史、世界史）</span></h3></div>`+L.map(k=>itemHtml(Object.assign({},k,{t:k.t+'（'+SUB_NAME[k.s]+'）'}),++n)).join(''):''}).join('')}
 
 /* ===== 狀態（依帳號分開儲存）===== */
 let user=null,st={m:[],r:[],cal:{},chat:[],hideChat:false,box:{}};
@@ -2150,9 +2184,9 @@ function socTabs(s){return `<div class="tabs" style="margin-bottom:10px">${[['so
 function socHub(){const all=bySubj('soc'),m=all.filter(k=>st.m.includes(k.id)).length,r=all.filter(k=>st.r.includes(k.id)).length,
  bar=(a,b)=>`<div style="height:8px;background:#0f172a;border-radius:4px;overflow:hidden;border:1px solid #334155"><div style="width:${b?Math.round(a*100/b):0}%;height:100%;background:#34d399"></div></div>`,byId=new Map(all.map(k=>[k.id,k]));
  let h=`<div class="card"><h3><span>${SUBJ.soc}　科目主頁</span></h3><div class="muted">${SUBJ_DESC.soc}</div><div style="margin:10px 0">${bar(m,all.length)}</div><div class="muted">共 ${all.length} 個知識點　已熟練 <b style="color:#34d399">${m}</b>　待複習 <b style="color:#f87171">${r}</b></div><div class="cfg" style="margin:12px 0 0"><button class="btn blue" onclick="subjQuiz(1,'soc')">🗂️ 三科閃卡</button><button class="btn blue" onclick="subjQuiz(2,'soc')">📝 三科綜合測驗</button></div></div>`;
- h+=`<div class="muted" style="margin:14px 0 0;text-align:center">三科主頁</div><div class="portal u">`+[['hist','📜','歷史'],['geo','🌍','地理'],['civ','⚖️','公民']].map(x=>{const a=bySubj(x[0]),mm=a.filter(k=>st.m.includes(k.id)).length,rr=a.filter(k=>st.r.includes(k.id)).length;return `<div onclick="go('subj','${x[0]}')"><i>${x[1]}</i>${x[2]}<small>${a.length} 條　熟 ${mm}　待複習 ${rr}</small></div>`}).join('')+`</div>`;
+ h+=`<div class="muted" style="margin:14px 0 0;text-align:center">三科主頁</div><div class="portal u">`+[['hist','📜','歷史'],['geo','🌍','地理'],['civ','⚖️','公民']].map(x=>{const a=bySubj(x[0]),mm=a.filter(k=>st.m.includes(k.id)).length,rr=a.filter(k=>st.r.includes(k.id)).length;return `<div onclick="go('subj','${x[0]}')"><i>${x[1]}</i>${x[2]}<small>熟練 ${mm}　待複習 ${rr}</small></div>`}).join('')+`</div>`;
  h+=`<div class="card" style="margin-top:14px"><h3 style="margin:0 0 4px">🧩 跨科主題</h3><div class="muted" style="margin-bottom:8px">同一個主題，從歷史、地理、公民三個角度一起看。點主題展開，再點知識點進入。</div>`+SOC_TH.map((th,i)=>{const ids=['hist','geo','civ'].map(s=>({s,list:th.ids[s].map(id=>byId.get(id)).filter(Boolean)})),n=ids.reduce((a,x)=>a+x.list.length,0),open=socOpen===i;
-  return `<div class="fold" onclick="socTh(${i})"><span><b>${esc(th.n)}</b><div class="muted" style="font-size:.78rem;font-weight:400;margin-top:2px">${esc(th.d)}</div></span><span class="muted">${n} 條 ${open?'▴':'▾'}</span></div>`+(open?`<div class="box">`+ids.filter(x=>x.list.length).map(x=>`<div style="margin:4px 0"><b>${({hist:'📜 歷史',geo:'🌍 地理',civ:'⚖️ 公民'})[x.s]}</b><div class="qchips" style="margin-top:4px">${x.list.map(k=>`<button class="chip${st.m.includes(k.id)?' on':''}" onclick="fGo('${k.id}')">${esc(k.t)}</button>`).join('')}</div></div>`).join('')+`<div class="muted" style="font-size:.78rem;margin-top:6px">金色＝已熟練。主題為人工挑選，僅列出部分代表性知識點。</div></div>`:'')}).join('')+`</div>`;
+  return `<div class="fold" onclick="socTh(${i})"><span><b>${esc(th.n)}</b><div class="muted" style="font-size:.78rem;font-weight:400;margin-top:2px">${esc(th.d)}</div></span><span class="muted">${open?'▴':'▾'}</span></div>`+(open?`<div class="box">`+ids.filter(x=>x.list.length).map(x=>`<div style="margin:4px 0"><b>${({hist:'📜 歷史',geo:'🌍 地理',civ:'⚖️ 公民'})[x.s]}</b><div class="qchips" style="margin-top:4px">${x.list.map(k=>`<button class="chip${st.m.includes(k.id)?' on':''}" onclick="fGo('${k.id}')">${esc(k.t)}</button>`).join('')}</div></div>`).join('')+`<div class="muted" style="font-size:.78rem;margin-top:6px">金色＝已熟練。主題為人工挑選，僅列出部分代表性知識點。</div></div>`:'')}).join('')+`</div>`;
  return h}
 window.socTh=i=>{socOpen=socOpen===i?-1:i;renderSubj('soc')};
 const _ec=examCard;examCard=function(s){if(s!=='soc')return _ec(s);return `<div class="card" id="exCard"><h3 style="margin:0 0 6px">📝 歷屆試題與高頻考點</h3>${['歷史','地理','公民'].map(k=>`<div class="box"><b>${k}：</b>${esc(EXAM[k])}</div>`).join('')}<div class="muted" style="margin:8px 0 6px;font-size:.85rem">歷屆試題與參考答案由大考中心提供，本站不重製試題，請至官方網站取得；連結會在新分頁開啟。</div><div style="display:flex;gap:8px;flex-wrap:wrap">${EXLINK.map(x=>`<a class="btn alt" style="text-decoration:none" href="${x[1]}" target="_blank" rel="noopener">${x[0]} ↗</a>`).join('')}</div></div>`};
@@ -2535,10 +2569,10 @@ function fmtYearCE(k){
 }
 function renderTime(){const C={tw:'#34d399',cn:'#f87171',east:'#f87171',world:'#38bdf8'},L=hist().filter(k=>tlF==='all'||k.s===tlF).sort((a,b)=>a.y-b.y||a.s.localeCompare(b.s));
  $('tlChips').innerHTML=[['all','全部'],['tw','臺灣史'],['cn','中國史'],['world','世界史']].map(x=>`<button class="btn ${tlF===x[0]?'':'alt'}" style="min-height:36px" onclick="tlF='${x[0]}';renderTime()">${x[1]}</button>`).join('');
- $('tlArea').innerHTML=`<div class="muted" style="margin:6px 0 10px">共 ${L.length} 條（統一採公元前／公元紀年），點選事件可開啟詳解</div>`+L.map(k=>`<div class="tl" style="border-left:3px solid ${C[k.s]};cursor:pointer;padding:10px 14px;margin:0 0 10px 4px;line-height:1.65" onclick="histGo('${k.id}')"><div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap"><b style="color:#f59e0b">${esc(fmtYearCE(k))}</b><span class="muted">${SUB_NAME[k.s]}</span></div><div style="font-weight:bold;margin:2px 0">${esc(k.t)}</div><div style="color:#cbd5e1">${mt(k,k.d)}</div></div>`).join('')}
+ $('tlArea').innerHTML=`<div class="muted" style="margin:6px 0 10px">統一採公元前／公元紀年，點選事件可開啟詳解</div>`+L.map(k=>`<div class="tl" style="border-left:3px solid ${C[k.s]};cursor:pointer;padding:10px 14px;margin:0 0 10px 4px;line-height:1.65" onclick="histGo('${k.id}')"><div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap"><b style="color:#f59e0b">${esc(fmtYearCE(k))}</b><span class="muted">${SUB_NAME[k.s]}</span></div><div style="font-weight:bold;margin:2px 0">${esc(k.t)}</div><div style="color:#cbd5e1">${mt(k,k.d)}</div></div>`).join('')}
 
 /* ===== 設定與備份 ===== */
-function openSet(){selAv=user.avatar;$('setNick').value=user.nickname;$('setNick').disabled=!!user.guest;$('setMsg').textContent=user.guest?'訪客模式：暱稱與頭像無法儲存，仍可備份學習紀錄。修改密碼請先註冊登入。':'';$('chkChat').checked=!st.hideChat;avGrid('savs');{const a=user.guest?null:users()[user.name],f=(a&&a.pf)||{};$('sa').value=f.age||'';if($('sbd'))$('sbd').value=f.bday||'';if($('sAgeTxt')){if(f.bday){const r=calcBday(f.bday);$('sAgeTxt').innerHTML=(r&&!r.err)?`🎂 精準年齡：<b style="color:#38bdf8">${r.text}</b>（重新選擇生日會自動更新程度，仍可手動調整）`:''}else if(f.age){$('sAgeTxt').textContent=`目前紀錄年齡：${f.age} 歲（選擇出生年月日可精準計算至月與日並自動推算程度）`}else{$('sAgeTxt').textContent=''}}$('ss').value=f.stage||'';$('sg').value=f.grp||'';if($('su'))$('su').checked=!!f.use;if($('sv'))$('sv').checked=!!f.prev;pfSync('s');$('sgd').value=f.grade||'';['sa','sbd','ss','sgd','sg'].forEach(i=>{if($(i))$(i).disabled=!!user.guest});$('pfBox').style.display=user.guest?'none':'block'}['pwO','pwN','pwN2'].forEach(i=>$(i).value='');$('pwBox').style.display='block';['pwO','pwN','pwN2'].forEach(i=>$(i).disabled=!!user.guest);if(window.uiInit)uiInit();go('set')}
+function openSet(){selAv=user.avatar;$('setNick').value=user.nickname;$('setNick').disabled=!!user.guest;$('setMsg').textContent=user.guest?'訪客模式：暱稱與頭像無法儲存，仍可備份學習紀錄。修改密碼請先註冊登入。':'';$('chkChat').checked=!st.hideChat;avGrid('savs');{const a=user.guest?null:users()[user.name],f=(a&&a.pf)||{};$('sa').value=f.age||'';if($('sbd'))$('sbd').value=f.bday||'';if($('sAgeTxt')){if(f.bday){const r=calcBday(f.bday);$('sAgeTxt').innerHTML=(r&&!r.err)?`🎂 精準年齡：<b style="color:#38bdf8">${r.text}</b>（重新選擇生日會自動更新程度，仍可手動調整）`:''}else if(f.age){$('sAgeTxt').textContent=`目前紀錄年齡：${f.age} 歲（選擇出生年月日可精準計算至月與日並自動推算程度）`}else{$('sAgeTxt').textContent=''}}$('ss').value=f.stage||'';$('sg').value=f.grp||'';if($('su'))$('su').checked=!!f.use;if($('sv'))$('sv').checked=!!f.prev;pfSync('s');$('sgd').value=f.grade||'';['sa','sbd','ss','sgd','sg'].forEach(i=>{if($(i))$(i).disabled=!!user.guest});$('pfBox').style.display=user.guest?'none':'block'}['pwO','pwN','pwN2'].forEach(i=>$(i).value='');$('pwBox').style.display='block';['pwO','pwN','pwN2'].forEach(i=>$(i).disabled=!!user.guest);['pwO','pwN','pwN2'].forEach(i=>{if($(i)){$(i).value='';$(i).setAttribute('readonly','')}});if(window.uiInit)uiInit();setTab('acc');go('set')}
 function closeSet(){go('home')}
 async function changePw(){const M=t=>{$('setMsg').textContent=t};
  if(user.guest)return M('訪客沒有密碼，請先註冊登入。');
@@ -2861,12 +2895,10 @@ window.fbSend=async function(){const t=$('fbTx').value.trim();if(!fbR){$('fbMsg'
 /* ===== 公開大廳（Supabase messages + Realtime）===== */
 let lob=[],lobCh=null;
 const mh2=m=>{const me=!user.guest&&m.nick===user.nickname,ad=isDev(),a=(t,f,i)=>` <a style="cursor:pointer" title="${t}" onclick="${f}(${+m.id})">${i}</a>`;return `<div class="msg ${me?'me':''}"><small>${esc(m.nick)}${!user.guest&&!me?a('檢舉','rptMsg','🚩'):''}${ad?a('禁言','muteMsg','🔇')+a('刪除','admDel','🗑'):''}</small>${esc(m.body)}</div>`};
-let lobErr='',lobRt='',lobT=0;
+let lobErr='',lobRt='',lobT=0,lobBusy=false;
 function lobStat(){let e=$('lobSt');if(!e){const pn=$('pubNote');if(!pn)return;e=document.createElement('div');e.id='lobSt';e.className='muted';e.style.cssText='margin:4px 0 8px;font-size:.82rem';pn.insertAdjacentElement('afterend',e)}
- e.style.display=cMode==='pub'?'block':'none';
- const rt=lobRt==='SUBSCRIBED'?'🟢 即時連線中':lobRt?'🟡 即時連線未成功，改為每 8 秒自動更新':'⚪ 連線中…';
- e.innerHTML=(lobErr?'🔴 無法讀取大廳訊息：'+esc(lobErr)+'（多半是資料庫的讀取權限設定，請聯絡管理員）':rt+'・共 '+lob.length+' 則・'+new Date(lobT).toLocaleTimeString()+' 更新')+' <a style="cursor:pointer" onclick="loadLob()">🔄 立即更新</a>'}
-async function loadLob(){const r=await sb.from('messages').select('id,nick,body,created_at').order('id',{ascending:false}).limit(100);lobErr=r.error?(r.error.message||r.error.code||'未知錯誤'):'';lobT=Date.now();if(!r.error)lob=r.data.reverse();lobStat();if(cMode==='pub')renderChat()}
+ if(cMode==='pub'&&lobErr){e.style.display='block';e.innerHTML='🔴 無法讀取大廳訊息：'+esc(lobErr)}else{e.style.display='none';e.innerHTML=''}}
+async function loadLob(){if(lobBusy)return;lobBusy=true;try{const r=await sb.from('messages').select('id,nick,body,created_at').order('id',{ascending:false}).limit(100);lobErr=r.error?(r.error.message||r.error.code||'未知錯誤'):'';lobT=Date.now();if(!r.error){const next=r.data.reverse();if(next.length!==lob.length||(next.length&&lob.length&&next[next.length-1].id!==lob[lob.length-1].id)){lob=next;if(cMode==='pub')renderChat()}}lobStat()}finally{lobBusy=false}}
 sb.auth.onAuthStateChange(ev=>{if((ev==='SIGNED_IN'||ev==='TOKEN_REFRESHED')&&cMode==='pub'&&user)setTimeout(loadLob,0)});
 function subLob(){if(lobCh)return;lobCh=sb.channel('lobby')
  .on('postgres_changes',{event:'INSERT',schema:'public',table:'messages'},p=>{if(!lob.some(x=>x.id===p.new.id)){lob.push(p.new);lob=lob.slice(-100)}if(cMode==='pub')renderChat()})
@@ -2879,7 +2911,7 @@ async function loadRpt(){if(!isDev())return;let d=$('rptBox');if(!d){d=document.
  const b=(x,a,t)=>`<button class="btn alt" onclick="rpAct(${+x.id},${+x.message_id},'${a}')">${t}</button>`;
  d.innerHTML=`<div class="muted">🚩 待處理檢舉（${r.data.length}）</div>`+r.data.map(x=>`<div class="row"><b>${esc(x.msg_nick)}</b>：${esc(x.msg_body)}<div class="cfg" style="margin:4px 0">${b(x,'mute','禁言並刪除')}${b(x,'del','僅刪除')}${b(x,'ok','忽略')}</div></div>`).join('')}
 window.rpAct=async function(id,mid,a){try{if(a==='mute')await sb.rpc('admin_mute_by_msg',{p_id:mid,p_on:true});if(a!=='ok')await sb.from('messages').delete().eq('id',mid);await sb.from('reports').update({resolved:true}).eq('id',id)}catch(e){}loadRpt();loadLob()};
-const _ct=chatTab;window.chatTab=function(m){_ct(m);if(m!=='pub'){const e=$('lobSt');if(e)e.style.display='none';return}$('pubNote').textContent='公開大廳：所有使用者都看得到，請友善發言。';loadLob();loadRpt();subLob();cTimer=setInterval(()=>{if(!document.hidden){loadLob();loadRpt()}},8000)};
+const _ct=chatTab;window.chatTab=function(m){_ct(m);if(!LS.getItem('seen_chat_rules')&&$('mRules'))$('mRules').classList.add('on');if(m!=='pub'){const e=$('lobSt');if(e)e.style.display='none';if(m==='bot'){cTimer=setInterval(()=>{if(!document.hidden&&$('v-chat').style.display==='block'&&typeof loadSup==='function')loadSup()},10)}return}$('pubNote').textContent='公開大廳：所有使用者都看得到，請友善發言。';loadLob();loadRpt();subLob();cTimer=setInterval(()=>{if(!document.hidden&&$('v-chat').style.display==='block'){loadLob()}},10)};
 const _rc=renderChat;window.renderChat=function(){if(cMode!=='pub'||st.hideChat)return _rc();
  const cb=$('chatBox'),atBot=cb.scrollHeight-cb.scrollTop-cb.clientHeight<60;cb.innerHTML=lob.map(mh2).join('')||(lobErr?'<div class="muted">讀不到大廳訊息，請看上方紅字說明。</div>':'<div class="muted">還沒有訊息，來打個招呼吧。</div>');if(atBot)cb.scrollTop=1e9};
 const _sc=sendChat;window.sendChat=async function(){if(cMode!=='pub')return _sc();const t=$('chIn').value.trim();if(!t)return;
@@ -2922,28 +2954,60 @@ if(!SS.getItem('cv')){SS.setItem('cv','1');cloudVisit('visit')}
 window.admUser=async function(q,a){const u=decodeURIComponent(q),T={mute:['禁言','admin_set_muted',{p_on:true}],unmute:['解除禁言','admin_set_muted',{p_on:false}],ban:['停權（禁止登入並禁言）','admin_ban',{p_on:true}],unban:['解除停權','admin_ban',{p_on:false}],kick:['永久刪除帳號與所有資料（無法復原）','admin_kick',{}]}[a];
  if(!isDev()||!T||!(await uiConfirm('確定要對「'+u+'」執行：'+T[0]+'？')))return;
  const r=await sb.rpc(T[1],Object.assign({p_username:u},T[2]));alert(r.error?'操作失敗：'+r.error.message:'已完成：'+T[0]);renderDev()};
-const DV={af:{user:null,type:'all',who:'all',days:1,q:''},sp:null,sel:null,draft:'',ac:null,tab:'ov',q:'',f:'all',fr:'all',auto:true,t:0,ts:0,d:null,v:null,e:'',coins:{},busy:false};
+const DV={af:{user:null,type:'all',who:'all',days:1,q:''},sp:null,sel:null,draft:'',ac:null,tab:'ov',q:'',f:'all',fr:'all',auto:true,t:0,ts:0,d:null,v:null,e:'',coins:{},allUsers:null,logMeta:{},expUid:null,expActs:{},busy:false};
 const dvT=ms=>new Date(ms).toLocaleTimeString();
+const dvFmtDT=iso=>{if(!iso)return '—';try{const d=new Date(iso);return isNaN(d)?String(iso).slice(0,16):`${d.getMonth()+1}/${d.getDate()} ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`}catch(e){return '—'}};
 async function dvLoad(silent){
  if(DV.busy)return;DV.busy=true;
  try{
   DV.e='';const r=await sb.rpc('admin_stats');if(r.error){DV.e=r.error.message;DV.d=null}else DV.d=r.data;
-  const since=new Date(Date.now()-14*864e5).toISOString().slice(0,10),v=await sb.from('visits').select('vid,day,kind').gte('day',since).order('day',{ascending:false}).limit(1000);
+  const since=new Date(Date.now()-14*864e5).toISOString().slice(0,10),v=await sb.from('visits').select('vid,day,kind').gte('day',since).order('day',{ascending:false}).limit(2000);
   DV.v=v.error?{err:v.error.message}:{rows:v.data};
   const sp=await sb.from('support_msgs').select('id,user_id,nick,body,from_admin').order('id',{ascending:false}).limit(400);DV.sp=sp.error?{err:sp.error.message}:{rows:sp.data.reverse()};
   try{
-    const pg=await sb.from('progress').select('user_id,data').limit(200);
+    const pr=await sb.from('profiles').select('id,username,nick,stage,grade,is_admin,muted,banned,created_at').order('created_at',{ascending:false}).range(0,9999);
+    if(!pr.error&&Array.isArray(pr.data)&&pr.data.length)DV.allUsers=pr.data;
+  }catch(e){}
+  try{
+    const pg=await sb.from('progress').select('user_id,data').range(0,9999);
     if(!pg.error&&Array.isArray(pg.data)){
       const cm={};pg.data.forEach(row=>{if(row.user_id)cm[row.user_id]=(row.data&&typeof row.data.coins==='number')?row.data.coins:0});
       DV.coins=cm;
     }
   }catch(e){}
+  try{
+    const lg=await sb.from('activity_log').select('user_id,action,created_at').in('action',['login','logout']).order('id',{ascending:false}).limit(3000);
+    if(!lg.error&&Array.isArray(lg.data)){
+      const lm={};
+      lg.data.forEach(row=>{
+        if(!row.user_id)return;
+        const o=lm[row.user_id]||(lm[row.user_id]={in:null,out:null});
+        if(row.action==='login'&&!o.in)o.in=row.created_at;
+        if(row.action==='logout'&&!o.out)o.out=row.created_at;
+      });
+      DV.logMeta=lm;
+    }
+  }catch(e){}
   DV.ts=Date.now();
   if(!silent||!document.activeElement||!$('v-dev').contains(document.activeElement)||!/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName)){
-    if(DV.tab==='ac')await dvLoadAct();else dvDraw();
+    dvDraw();
   }else if($('dvTs')){$('dvTs').textContent='🟢 1秒同步・'+dvT(DV.ts)}
  }finally{DV.busy=false}
 }
+window.dvToggleUserActs=async function(uid0){
+  if(!uid0)return;
+  if(DV.expUid===uid0){DV.expUid=null;dvDraw();return}
+  DV.expUid=uid0;
+  DV.expActs[uid0]={loading:true,rows:[]};
+  dvDraw();
+  try{
+    const r=await sb.from('activity_log').select('id,created_at,action,detail').eq('user_id',uid0).order('id',{ascending:false}).range(0,4999);
+    DV.expActs[uid0]=r.error?{err:r.error.message,rows:[]}:{rows:r.data||[]};
+  }catch(e){
+    DV.expActs[uid0]={err:e.message||'讀取失敗',rows:[]};
+  }
+  dvDraw();
+};
 window.dvSetCoins=async function(uname,uid0,val){
   if(!isDev())return showErr('❌ 無開發者權限');
   const n=Math.max(0,Math.floor(+val));
@@ -2967,7 +3031,7 @@ window.dvSetCoins=async function(uname,uid0,val){
   if(okCloud||okLocal)showErr(`🪙 已將「${uname}」金幣設為 ${n}`);
   else showErr(`⚠️ 無法更新「${uname}」的金幣（請確認 Supabase RLS 權限）`);
 };
-window.dvSet=(k,v)=>{DV[k]=v;if(k==='tab'&&v==='ac'){DV.af.user=null;dvLoadAct()}else dvDraw()};
+window.dvSet=(k,v)=>{DV[k]=v;dvDraw()};
 window.dvStartLoop=()=>{clearInterval(DV.t);DV.t=setInterval(()=>{const e=$('v-dev');if(!document.hidden&&e&&e.style.display==='block'&&isDev())dvLoad(true)},1000)};
 window.dvAuto=on=>{DV.auto=on;if(on)dvStartLoop();else clearInterval(DV.t)};
 window.dvResend=()=>{cloudVisit('visit');setTimeout(()=>dvLoad(false),1200)};
@@ -2977,47 +3041,73 @@ function dvUserCoins(u){
   try{const raw=LS.getItem('p_'+u.username);if(raw){const o=JSON.parse(raw);if(typeof o.coins==='number')return o.coins}}catch(e){}
   return 0;
 }
-function dvUsers(){const d=DV.d,q=DV.q.trim().toLowerCase(),c=dvSupConvs();
- const L=d.users.filter(u=>(DV.f==='all'||(DV.f==='admin'&&u.is_admin)||(DV.f==='muted'&&u.muted)||(DV.f==='banned'&&u.banned))&&(!q||(u.nick+' '+u.username).toLowerCase().includes(q)));
+function dvUsers(){
+ const d=DV.d,q=DV.q.trim().toLowerCase(),c=dvSupConvs();
+ const rawList=(DV.allUsers&&DV.allUsers.length)?DV.allUsers:(d&&d.users?d.users:[]);
+ const L=rawList.filter(u=>(DV.f==='all'||(DV.f==='admin'&&u.is_admin)||(DV.f==='muted'&&u.muted)||(DV.f==='banned'&&u.banned))&&(!q||((u.nick||'')+' '+(u.username||'')).toLowerCase().includes(q)));
  const waitIds=new Set((c.list||[]).filter(x=>!x.from_admin).map(x=>x.user_id));
- return `<div class="muted" style="margin:6px 0">符合 ${L.length} / ${d.users.length} 位（僅列最近 100 位）</div>`+(L.map(u=>{
+ return `<div class="muted" style="margin:6px 0">共 ${L.length} / ${rawList.length} 位使用者（點選任一列可展開該位自註冊起所有動作紀錄）</div>`+(L.map(u=>{
   const k=encodeURIComponent(u.username).replace(/'/g,'%27'),uid0=u.id||'',cn=dvUserCoins(u),hasWait=uid0&&waitIds.has(uid0);
-  const b=(a,x)=>`<button class="btn alt" style="padding:2px 8px;font-size:.76rem" onclick="admUser('${k}','${a}')">${x}</button>`;
-  const chatBtn=uid0?`<button class="btn blue" style="padding:2px 8px;font-size:.76rem" onclick="dvSupOpen('${esc(uid0)}')">${hasWait?'🔴 ':''}💬 客服</button>`:'';
-  const coinEd=`<span style="display:inline-flex;align-items:center;gap:4px;background:#1e293b;border:1px solid #f59e0b55;border-radius:6px;padding:1px 6px;font-size:.78rem;color:#fbbf24">🪙 <input type="number" min="0" max="999999" value="${cn}" style="width:66px;background:#0f172a;color:#fbbf24;border:1px solid #475569;border-radius:4px;padding:1px 4px;font-size:.78rem" id="dvc_${esc(u.username)}"><button class="btn" style="padding:1px 7px;font-size:.74rem" onclick="dvSetCoins('${esc(u.username)}','${esc(uid0)}',$('dvc_${esc(u.username)}').value)">改</button></span>`;
-  return `<div class="box" style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
-    <div style="flex:1;min-width:220px">
-      <div><b>${esc(u.nick)}</b>${u.is_admin?' 👑':''}${u.banned?' 🚫已停權':u.muted?' 🔇已禁言':''} <span class="muted">${esc(u.username)}・${esc(u.stage||'未填')}${u.grade?' '+esc(u.grade)+' 年級':''}・${esc(String(u.created_at).slice(0,10))}</span></div>
-      <div style="margin-top:5px;display:flex;gap:6px;align-items:center;flex-wrap:wrap">${coinEd}${chatBtn}</div>
+  const lm=(uid0&&DV.logMeta[uid0])||{};
+  const b=(a,x)=>`<button class="btn alt" style="padding:2px 7px;font-size:.74rem" onclick="event.stopPropagation();admUser('${k}','${a}')">${x}</button>`;
+  const chatBtn=uid0?`<button class="btn blue" style="padding:2px 7px;font-size:.74rem" onclick="event.stopPropagation();dvSupOpen('${esc(uid0)}')">${hasWait?'🔴 ':''}💬 客服</button>`:'';
+  const coinEd=`<span onclick="event.stopPropagation()" style="display:inline-flex;align-items:center;gap:3px;background:#1e293b;border:1px solid #f59e0b55;border-radius:6px;padding:1px 5px;font-size:.74rem;color:#fbbf24">🪙<input type="number" min="0" max="999999" value="${cn}" style="width:58px;background:#0f172a;color:#fbbf24;border:1px solid #475569;border-radius:4px;padding:1px 3px;font-size:.74rem" id="dvc_${esc(u.username)}"><button class="btn" style="padding:1px 6px;font-size:.72rem" onclick="dvSetCoins('${esc(u.username)}','${esc(uid0)}',$('dvc_${esc(u.username)}').value)">改</button></span>`;
+  const isOpen=uid0&&DV.expUid===uid0;
+  let actsHtml='';
+  if(isOpen){
+    const stA=DV.expActs[uid0]||{loading:true,rows:[]};
+    if(stA.loading)actsHtml=`<div class="muted" style="padding:8px 4px">載入自註冊以來所有動作紀錄中…</div>`;
+    else if(stA.err)actsHtml=`<div class="muted" style="color:#f87171;padding:8px 4px">🔴 讀取失敗：${esc(stA.err)}</div>`;
+    else{
+      const rows=stA.rows||[];
+      actsHtml=`<div style="margin-top:8px;padding-top:8px;border-top:1px dashed #334155;max-height:280px;overflow-y:auto">
+        <div class="muted" style="font-size:.76rem;margin-bottom:4px">🧭 自註冊起共 ${rows.length} 筆動作紀錄：</div>
+        ${rows.map(r=>{const a=(typeof ACT!=='undefined'&&ACT[r.action])||['•',r.action];return `<div style="font-size:.78rem;padding:3px 0;border-bottom:1px solid #1e293b;display:flex;gap:8px;flex-wrap:wrap"><span class="muted" style="min-width:110px">${esc(String(r.created_at).slice(0,16).replace('T',' '))}</span><span>${a[0]} <b>${esc(a[1])}</b></span><span class="muted">${esc(r.detail||'')}</span></div>`}).join('')||'<div class="muted">尚無動作紀錄</div>'}
+      </div>`;
+    }
+  }
+  return `<div class="box" style="cursor:pointer;padding:7px 10px" onclick="dvToggleUserActs('${esc(uid0)}')">
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap">
+      <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;min-width:0;flex:1">
+        <span>${isOpen?'▾':'▸'}</span>
+        <b>${esc(u.nick)}</b>${u.is_admin?' 👑':''}${u.banned?' 🚫':u.muted?' 🔇':''}
+        <span class="muted" style="font-size:.76rem">${esc(u.username)}・${esc(u.stage||'未填')}${u.grade?' '+esc(u.grade)+'年級':''}・註冊 ${esc(String(u.created_at).slice(0,10))}・登入 ${esc(dvFmtDT(lm.in))}・登出 ${esc(dvFmtDT(lm.out))}</span>
+      </div>
+      <div style="display:flex;align-items:center;gap:5px;flex-wrap:wrap;justify-content:flex-end">
+        ${coinEd}
+        ${u.is_admin?'':b(u.muted?'unmute':'mute',u.muted?'解禁':'禁言')+b(u.banned?'unban':'ban',u.banned?'解停':'停權')+b('kick','刪除帳號')}
+        ${chatBtn}
+      </div>
     </div>
-    ${u.is_admin?'':`<div style="display:flex;gap:5px;align-items:center;flex-wrap:wrap;justify-content:flex-end">${b(u.muted?'unmute':'mute',u.muted?'解除禁言':'禁言')}${b(u.banned?'unban':'ban',u.banned?'解除停權':'停權')}${b('kick','刪除帳號')}</div>`}
+    ${actsHtml}
   </div>`}).join('')||'<div class="muted">沒有符合的使用者</div>')}
 window.DV=DV;window.dvUsers=dvUsers;
-function dvDraw(){const V=$('v-dev');if(!V||!isDev())return;const d=DV.d,spN=DV.sp&&DV.sp.rows?dvSupConvs().waiting:0,tabs=[['ov','📊 總覽'+(DV.e||visLog.some(x=>!x.ok)?' ⚠️':'')],['us','👥 使用者'+(spN?`（${spN} 客服）`:'')],['ac','🧭 動作紀錄'],['fb','⭐ 回饋'+(d?`（${d.feedback.length}）`:'')]];
+function dvDraw(){const V=$('v-dev');if(!V||!isDev())return;const d=DV.d,spN=DV.sp&&DV.sp.rows?dvSupConvs().waiting:0,tabs=[['ov','📊 總覽'+(DV.e||visLog.some(x=>!x.ok)?' ⚠️':'')],['us','👥 使用者'+(spN?`（${spN} 客服）`:'')],['fb','⭐ 回饋'+(d&&d.feedback?`（${d.feedback.length}）`:'')]];
  if(!tabs.some(t=>t[0]===DV.tab))DV.tab='ov';
  const chip=(k,v,l,cur)=>`<button class="chip${cur===v?' on':''}" onclick="dvSet('${k}','${v}')">${l}</button>`,kp=(n,l,c,s)=>`<div class="box" style="flex:1;min-width:110px;text-align:center;border-color:${c}"><div style="font-size:1.5rem;font-weight:bold;color:${c}">${n}</div><div class="muted">${l}</div>${s?`<div class="muted" style="font-size:.75rem">${s}</div>`:''}</div>`,st5=n=>'★'.repeat(n)+'☆'.repeat(5-n);
  let h=`<div class="tabs" style="align-items:center">${tabs.map(x=>`<button class="tab${DV.tab===x[0]?' on':''}" onclick="dvSet('tab','${x[0]}')">${x[1]}</button>`).join('')}<span id="dvTs" class="muted" style="margin-left:auto;font-size:.75rem">🟢 1秒同步${DV.ts?'・'+dvT(DV.ts):''}</span></div>`;
- if(DV.tab!=='ac'&&!d){V.innerHTML=h+`<div class="card">🔴 讀取失敗：${esc(DV.e)}</div>`;return}
+ if(!d){V.innerHTML=h+`<div class="card">🔴 讀取失敗：${esc(DV.e)}</div>`;return}
  if(DV.tab==='ov'){
-  const dl=d.daily,td=dl.length?dl[dl.length-1].n:0,yd=dl.length>1?dl[dl.length-2].n:0,df=td-yd,tot=d.stages.reduce((a,x)=>a+x.n,0)||1;
+  const dl=d.daily||[],td=dl.length?dl[dl.length-1].n:0,yd=dl.length>1?dl[dl.length-2].n:0,df=td-yd,stages=d.stages||[],tot=stages.reduce((a,x)=>a+x.n,0)||1;
+  const regCnt=(DV.allUsers&&DV.allUsers.length)?DV.allUsers.length:(d.registered!=null?d.registered:0);
+  const gstCnt=d.guests!=null?d.guests:0, visCnt=d.visitors!=null?d.visitors:0, fbCnt=(d.feedback||[]).length;
   const mx=Math.max(1,...dl.map(x=>x.n));
   const vr=DV.v&&DV.v.rows,devs=vr?new Set(vr.map(r=>r.vid)).size:null,bad=visLog.filter(x=>!x.ok),prob=DV.e?'統計功能讀取失敗：'+esc(DV.e):bad.length?'這台裝置的訪客紀錄送出失敗：'+esc(bad[bad.length-1].msg):'';
-  h+=`<div class="card"><h3>總覽</h3><div style="display:flex;gap:8px;flex-wrap:wrap">${kp(td,'今日人數','#f59e0b',(df>=0?'▲ +':'▼ ')+df+' 較昨日')}${kp(d.total_users,'註冊帳號','#38bdf8','近 7 天 +'+d.new_7d)}${kp(d.avg_rating||'—','平均滿意度','#34d399',d.feedback.length+' 則回饋')}${kp(d.pub_msgs,'大廳訊息','#a78bfa','含最近發言')}</div></div>
+  h+=`<div class="card"><h3>總覽</h3><div style="display:flex;gap:8px;flex-wrap:wrap">${kp(td,'今日瀏覽人數','#f59e0b',(df>=0?'▲ +':'▼ ')+df+' 較昨日')}${kp(regCnt,'註冊帳號','#38bdf8','訪客 '+gstCnt+'・累計裝置 '+visCnt)}${kp(d.avg==null?'—':d.avg,'平均滿意度','#34d399',fbCnt+' 則回饋')}${kp(regCnt+gstCnt,'使用者總人數','#a78bfa','註冊 ＋ 訪客')}</div></div>
   <div class="card"><h3>近 14 天每日瀏覽人數</h3><div class="muted" style="margin-bottom:4px">最高 ${mx} 人／日</div><div style="display:flex;align-items:flex-end;gap:3px;height:140px;border-bottom:1px solid #334155">${dl.map((x,i)=>`<div style="flex:1;text-align:center;font-size:.65rem" class="muted">${x.n}<div title="${esc(String(x.day))}：${x.n} 人" style="background:${i===dl.length-1?'#f59e0b':'#38bdf8'};height:${Math.max(2,Math.round(x.n/mx*100))}px;border-radius:2px 2px 0 0"></div></div>`).join('')}</div><div style="display:flex;gap:3px">${dl.map(x=>`<div style="flex:1;text-align:center;font-size:.6rem" class="muted">${esc(String(x.day).slice(-5))}</div>`).join('')}</div><div class="muted" style="margin-top:6px">訪客＝未登入的裝置；會員＝登入過的裝置。</div></div>
-  <div class="card"><h3>學習階段分布</h3>${d.stages.map(x=>`<div style="display:flex;align-items:center;gap:8px;margin:4px 0"><span style="width:60px" class="muted">${esc(x.stage)}</span><div style="flex:1;background:#0f172a;border-radius:4px;height:16px"><div style="width:${Math.round(x.n/tot*100)}%;height:100%;background:#38bdf8;border-radius:4px"></div></div><span class="muted" style="width:72px;text-align:right">${x.n}（${Math.round(x.n/tot*100)}%）</span></div>`).join('')||'<div class="muted">尚無資料</div>'}</div>
+  <div class="card"><h3>學習階段分布</h3>${stages.map(x=>`<div style="display:flex;align-items:center;gap:8px;margin:4px 0"><span style="width:60px" class="muted">${esc(x.stage)}</span><div style="flex:1;background:#0f172a;border-radius:4px;height:16px"><div style="width:${Math.round(x.n/tot*100)}%;height:100%;background:#38bdf8;border-radius:4px"></div></div><span class="muted" style="width:72px;text-align:right">${x.n}（${Math.round(x.n/tot*100)}%）</span></div>`).join('')||'<div class="muted">尚無資料</div>'}</div>
   <div class="card"><h3>${prob?'⚠️ 系統檢查：有問題需處理':'✅ 系統檢查：一切正常'}</h3><div class="box" style="border-color:${prob?'#ef4444':'#34d399'};line-height:1.7">${prob||'這台裝置的訪客紀錄有成功送到雲端'+(devs!=null?'，雲端近 14 天共記錄到 <b>'+devs+'</b> 台不同裝置':'')+'。'}</div>
   <details style="margin-top:8px"><summary style="cursor:pointer;color:#94a3b8">技術細節</summary><div class="box">admin_stats：${DV.e?'🔴 '+esc(DV.e):'🟢 正常'}</div><div class="box">visits：${DV.v&&DV.v.err?'🔴 '+esc(DV.v.err):'🟢 正常（近 14 天 '+(vr?vr.length:0)+' 筆）'}</div><div class="cfg" style="margin:6px 0 0"><button class="btn alt" onclick="dvResend()">🔄 再送一次訪客測試</button></div></details></div>`
  }
- if(DV.tab==='fb'){const L=d.feedback.filter(x=>DV.fr==='all'||String(x.rating)===DV.fr);
+ if(DV.tab==='fb'){const L=(d.feedback||[]).filter(x=>DV.fr==='all'||String(x.rating)===DV.fr);
   h+=`<div class="card"><h3>意見回饋</h3><div class="qchips">${chip('fr','all','全部',DV.fr)}${[5,4,3,2,1].map(n=>chip('fr',String(n),n+' ★',DV.fr)).join('')}</div>${L.map(x=>`<div class="box"><b style="color:#f59e0b">${st5(x.rating)}</b> <span class="qtag">${esc(x.category)}</span> <b>${esc(x.nick)}</b> <span class="muted">${esc(String(x.created_at).slice(0,16).replace('T',' '))}</span><div style="margin-top:4px;white-space:pre-wrap">${esc(x.body)}</div></div>`).join('')||'<div class="muted">沒有符合的回饋</div>'}</div>`}
  if(DV.tab==='us'){
   if(DV.sel){
     h+=dvSupHtml();
   }else{
-    h+=`<div class="card"><h3>👥 使用者管理（含金幣調整與客服聊天室）</h3><input class="in" style="width:100%;margin-bottom:8px" placeholder="🔍 搜尋暱稱或帳號" value="${esc(DV.q)}" oninput="DV.q=this.value;$('dvUL').innerHTML=dvUsers()"><div class="qchips">${chip('f','all','全部',DV.f)}${chip('f','admin','👑 管理員',DV.f)}${chip('f','muted','🔇 禁言',DV.f)}${chip('f','banned','🚫 停權',DV.f)}</div><div id="dvUL">${dvUsers()}</div></div>`;
+    h+=`<div class="card"><h3>👥 使用者管理（所有帳號・金幣・動作紀錄・客服）</h3><input class="in" style="width:100%;margin-bottom:8px" placeholder="🔍 搜尋暱稱或帳號" value="${esc(DV.q)}" oninput="DV.q=this.value;$('dvUL').innerHTML=dvUsers()"><div class="qchips">${chip('f','all','全部',DV.f)}${chip('f','admin','👑 管理員',DV.f)}${chip('f','muted','🔇 禁言',DV.f)}${chip('f','banned','🚫 停權',DV.f)}</div><div id="dvUL">${dvUsers()}</div></div>`;
   }
  }
- if(DV.tab==='ac')h+=dvActHtml();
  V.innerHTML=h;const th=$('dvTh');if(th)th.scrollTop=1e9}
 const ACT={login:['🔑','登入'],logout:['🚪','登出'],guest:['👀','進入訪客體驗'],register:['📝','註冊帳號'],view:['📄','瀏覽頁面'],learn:['📚','完成學習'],mark:['✅','標記知識點'],quiz_start:['🎯','開始測驗／閃卡'],read:['📖','閱讀課文'],chat_pub:['💬','公開大廳發言'],support_msg:['🛟','客服留言'],feedback:['⭐','送出回饋'],profile_save:['👤','儲存個人資料'],study_settings:['🎓','儲存學習設定'],export:['⬇️','匯出備份'],import:['⬆️','匯入備份'],lang:['🌐','切換語言'],pw_change:['🔒','修改密碼'],js_error:['⚠️','網頁錯誤'],news_click:['📰','點擊新聞']};
 const AG=[['all','全部',null],['login','登入／註冊',['login','logout','guest','register']],['view','瀏覽',['view','news_click']],['learn','學習',['learn','mark','quiz_start','read']],['chat','聊天與客服',['chat_pub','support_msg','feedback']],['set','設定',['profile_save','study_settings','export','import','lang','pw_change']],['err','錯誤',['js_error']]];
@@ -3079,7 +3169,7 @@ const _rs=window.renderSubj;window.renderSubj=function(s){_rs(s);const v=$('v-su
 document.addEventListener('keydown',e=>{const m=$('mTxt');if(!m||!m.classList.contains('on')||/^(INPUT|TEXTAREA|SELECT)$/.test((document.activeElement||{}).tagName))return;if(e.key==='ArrowLeft')txGo(-1);else if(e.key==='ArrowRight')txGo(1)});
 })();
 (function(){
-const D={"此網站需要啟用 JavaScript 才能使用。": "This site requires JavaScript.", "108課綱跨學科學習系統": "108 Curriculum Cross-Subject Learning System", "登入": "Log in", "註冊": "Sign up", "忘記密碼？": "Forgot password?", "學習設定（之後可在個人設定修改）": "Study settings (changeable later in Settings)", "學習階段": "Level", "國小": "Elementary", "國中": "Junior high", "高中": "Senior high", "請選擇類組": "Choose a track", "第一類組（文法商）": "Track 1 (Humanities & Business)", "第二類組（理工）": "Track 2 (Science & Engineering)", "第三類組（醫農生）": "Track 3 (Medicine & Life Sciences)", "尚未分組（高一）": "Not yet grouped (Grade 10)", "我了解本站會儲存帳號、暱稱、學習階段／年級與學習進度，以及基本的使用紀錄（登入、瀏覽頁面、學習操作），僅用於提供學習功能、改善服務與客服處理，不會出售給第三方。未滿 18 歲請在家長或監護人同意下使用；可隨時在「個人設定」匯出資料或刪除帳號。": "I understand this site stores my account, nickname, study level/grade, progress and basic usage records (log-ins, pages viewed, study actions), only to provide learning features, improve the service and handle support, and never sells them to third parties. Users under 18 should have parental consent. You can export your data or delete your account anytime in Settings.", "完成註冊": "Create account", "訪客模式（免註冊）": "Guest mode (no sign-up)", "此瀏覽器無法儲存資料（可能是無痕模式或內嵌瀏覽器）。關閉頁面後進度會消失，請記得到「個人設定」匯出備份。": "This browser can't save data (private mode or in-app browser?). Progress will be lost when you close the page; export a backup in Settings.", "選單": "Menu", "傻T學習網": "ShaT Learning", "108課綱學習門戶": "ShaT Learning", "返回開發者": "Back to developer", "登出": "Log out", "歡迎來到": "Welcome to", "跨學科學習門戶": "Cross-Subject Learning Portal", "數學 · 國文 · 英文 · 歷史 · 地理 · 公民　共": "Math · Chinese · History · Geography · Civics — ", "個知識點": " knowledge points", "已掌握": "Mastered", "待複習": "To review", "今日到期": "Due today", "今日冷笑話（一天一則）": "Daily joke (one a day)", "測驗閃卡": "Quiz & flashcards", "討論社群": "Community", "學習日曆": "Study calendar", "各科主頁": "Subjects", "點選上方任一科目進入該科主頁；歷史科主頁內含歷史地圖與年代軸": "Tap a subject above to open its page. The History page includes a map and a timeline.", "高頻考點與大考中心官方試題": "High-frequency topics & official CEEC papers", "官方試題請至財團法人大學入學考試中心下載，本站僅整理高頻考點。": "Download official papers from the College Entrance Examination Center (CEEC). This site only summarizes high-frequency topics.", "高頻考點對應": "Related topics", "官方網站": "Official site", "跨學科測驗與記憶閃卡": "Cross-subject quiz & memory flashcards", "題目由各科知識庫自動生成。新手直接按「快速開始」；想自訂範圍、題型、題數或混合多科，展開「進階」即可。": "Questions are generated from the knowledge base. New here? Just tap “Quick start”. Expand “Advanced” to customize scope, types, count, or mix subjects.", "記憶閃卡": "Flashcards", "模擬測驗": "Mock quiz", "日": "Sun", "一": "Mon", "二": "Tue", "三": "Wed", "四": "Thu", "五": "Fri", "六": "Sat", "打卡": "Check in", "公開大廳": "Public lobby", "線上客服": "Support", "管理": "Admin", "訪客模式僅供瀏覽，請登入後發言。": "Guest mode is read-only. Log in to post.", "發送": "Send", "歷史主頁": "History home", "跨時空年代對照軸": "Cross-region timeline", "結束導覽": "End tour", "下一步": "Next", "關閉選單": "Close menu", "主控制台": "Dashboard", "使用導覽": "Guided tour", "開發者後台": "Developer console", "各科複習": "Subject review", "意見回饋": "Feedback", "個人設定與備份": "Settings & backup", "六個科目：數學、國文、英文、歷史、地理、公民，各有主頁、進度與單元": "Six subjects: Math, Chinese, English, History, Geography, Civics — each with a page, progress and units", "每個知識點可標記熟練／不熟，並依間隔複習安排「今日到期」": "Mark each item as mastered or weak; spaced repetition schedules “Due today”", "測驗可自選科目、題型與題數（含單選、多選與填空），也能新增多組混合": "Quizzes let you pick subject, type and count (single, multiple choice, fill-in) and mix several sets", "資料僅存在本機瀏覽器，請定期備份": "Data lives in this browser; please back up regularly", "互動導覽會帶你實際操作一遍（會真的標記一個知識點、做一次閃卡，之後可自行取消）。": "The interactive tour walks you through it (it will really mark one item and run one flashcard; you can undo later).", "帶我實際操作一遍": "Walk me through it", "略過，我自己看": "Skip, I'll explore", "只看紅筆": "Red-pen only", "只看修辭": "Rhetoric only", "關閉": "Close", "整體滿意度": "Overall satisfaction", "功能建議": "Feature request", "內容錯誤": "Content error", "介面問題": "UI issue", "其他": "Other", "送出": "Submit", "確認學習設定": "Confirm study settings", "要使用「該年級」的知識點來建立這個帳號嗎？選「是」會依年級與類組顯示適合的內容；選「否」則顯示全部知識點。之後都可以在「個人設定」修改。": "Use your grade's content for this account? “Yes” shows content for your grade and track; “No” shows everything. You can change this later in Settings.", "是，使用該年級知識點": "Yes, use my grade's content", "否，顯示全部": "No, show everything", "返回修改": "Go back", "儲存暱稱與頭像": "Save nickname & avatar", "學習設定": "Study settings", "使用該年級的知識點（高中會依類組顯示選修內容）": "Use my grade's content (senior high shows electives by track)", "同時顯示前一階段的基礎（國中含國小、高中含國中，複習用）": "Also show the previous level's basics (for review)", "儲存學習設定": "Save study settings", "修改密碼": "Change password", "更新密碼": "Update password", "顯示討論區訊息": "Show community messages", "🌏 社會科顯示方式": "🌏 Social studies layout", "自動（國小：三科分開；其他：三科合併）": "Auto (elementary: separate; others: combined)", "三科合併：社會主頁面（總覽、跨科主題）": "Combined: one Social Studies page (overview, themes)", "三科分開：歷史、地理、公民各自的入口": "Separate: History, Geography and Civics each", "測驗的「社會三科綜合」範圍在兩種方式下都會保留。": "The “Social Studies combined” quiz scope is kept in both layouts.", "🌏 社會": "🌏 Social Studies", "🌏 總覽": "🌏 Overview", "🧩 跨科主題": "🧩 Cross-subject themes", "三科主頁": "Subject pages", "📰 公民時事": "📰 Civics in the news", "↻ 重新整理": "↻ Refresh", "全部來源": "All sources", "📝 歷屆試題與高頻考點": "Past exams & high-frequency topics", "高頻考點：": "High-frequency topics: ", "外觀與閱讀（只套用在這台裝置）": "Appearance & reading (this device only)", "字體大小：": "Font size: ", "重設": "Reset", "在首頁顯示每日冷笑話": "Show the daily joke on the home page", "看答案": "Answer", "暱稱與頭像": "Nickname & avatar", "首頁": "Home", "✕ 關閉": "✕ Close", "傻T學習網": "ShaT Learning", "先試試看（不用註冊）": "Try Now (No Sign-Up)", "想跨裝置保存進度再登入或註冊即可": "Log in or sign up anytime to sync progress across devices", "帳號（或已綁定的 Email）": "Username (or linked Email)", "帳號（2–20 字：中英文、數字、_ . -）": "Username (2-20 chars)", "暱稱（最多 12 字）": "Nickname (max 12 chars)", "Email（選填，僅用來找回密碼）": "Email (optional, for password recovery only)", "出生年月日：": "Date of Birth:", "學習階段（選填生日將自動帶入）": "Level (auto-filled from birthday)", "大學": "University", "不分類（顯示全部）": "All Levels", "選課大廳": "Course Hall", "商店": "Shop", "金幣商店": "Coin Shop", "我的課程": "My Courses", "我的課表": "My Schedule", "測驗閃卡": "Quiz & Cards", "討論社群": "Community", "學習日曆": "Study Calendar", "個人設定與備份": "Settings & Backup", "使用導覽": "User Guide", "開發者後台": "Developer Panel", "個人化": "Personalization", "帳號": "Account", "安全與備份": "Security & Backup", "儲存並套用個人化設定": "Save & Apply Personalization", "儲存學習資料": "Save Study Info", "前往商店解鎖更多頭像": "Unlock More Avatars in Shop", "暱稱與已擁有頭像": "Nickname & Owned Avatars", "冷笑話科目：自動（依目前選修課程）": "Joke Subject: Auto (Enrolled Courses)", "全部科目": "All Subjects", "學習日常": "Study Life", "首頁冷笑話設定": "Home Daily Joke Settings", "在首頁顯示每日冷笑話": "Show daily joke on Home", "目前金幣：": "Coins: ", "套用頭像": "Equip Avatar", "使用中": "Equipped", "已擁有": "Owned", "開發者全解鎖": "Dev Unlocked All", "加選": "Enroll", "已選（退選）": "Enrolled (Drop)", "已選課程：": "Enrolled Courses: ", "點擊加選": "Click to enroll", "小一數學": "Grade 1 Math", "小二數學": "Grade 2 Math", "小三數學": "Grade 3 Math", "小四數學": "Grade 4 Math", "小五數學": "Grade 5 Math", "小六數學": "Grade 6 Math", "國一數學": "Grade 7 Math", "國二數學": "Grade 8 Math", "國三數學": "Grade 9 Math", "高一數學": "Grade 10 Math", "高二數A": "Grade 11 Math A", "高二數B": "Grade 11 Math B", "高三數甲": "Grade 12 Math A+", "高三數乙": "Grade 12 Math B+", "微積分": "Calculus", "線性代數": "Linear Algebra", "機率與統計": "Probability & Statistics", "離散數學": "Discrete Mathematics", "微分方程": "Differential Equations", "基礎與哲學": "Foundations & Philosophy", "機器學習": "Machine Learning", "網路攻防": "Cybersecurity & Defense", "密碼學": "Cryptography", "逆向工程": "Reverse Engineering", "計算機組織": "Computer Organization", "資料庫系統": "Database Systems", "計算機網路": "Computer Networks", "社會全科": "Social Studies", "國小課程": "Elementary Courses", "國中課程": "Junior High Courses", "高中課程": "Senior High Courses", "大學課程": "University Courses", "全部階段": "All Levels", "適合你的階段": "Recommended for You", "快速推薦套餐": "Quick Course Presets", "範圍：僅我的課程": "Scope: My Courses Only", "範圍：全部開放課程": "Scope: All Open Courses", "本階段閃卡": "Flashcards", "本階段測驗": "Practice Quiz", "例題測驗": "Example Quiz", "總覽": "Overview", "使用者": "Users", "動作紀錄": "Activity Log", "回饋": "Feedback", "禁言": "Mute", "解除禁言": "Unmute", "停權": "Ban", "解除停權": "Unban", "刪除帳號": "Delete Account", "客服": "Support", "返回使用者列表": "Back to User List", "生日快樂！Happy Birthday!": "Happy Birthday!", "立刻逛金幣商店": "Visit Coin Shop Now", "太棒了，謝謝！": "Awesome, Thanks!", "建議綁定 Email（只用來找回忘記的密碼），也可定期在設定匯出備份。": "Link an Email for password recovery, and export backups in Settings regularly.", "前往設定": "Go to Settings", "依上方分類調整設定；完成後直接點選上方選單切換頁面。": "Adjust settings by category above; use the top menu to navigate when done.", "個人化外觀與閱讀（調整時先於下方預覽，按下「儲存並套用」才會生效）": "Appearance & reading (preview below first, click Save & Apply to take effect)", "想超前學習或回頭複習？可隨時打開左上角「☰ 選單 › 🎓 選課大廳」加退選課程": "Want to learn ahead or review? Open ☰ Menu › Course Hall anytime to add or drop courses.", "小柴學徒": "Shiba Apprentice", "貓頭鷹博士": "Dr. Owl", "元氣黑貓": "Energetic Cat", "赤狐劍客": "Red Fox Knight", "太空企鵝": "Space Penguin", "魔法水獺": "Wizard Otter", "黃金獅王": "Golden Lion", "星空獨角獸": "Star Unicorn", "機甲熊貓": "Mecha Panda", "碧海鯨靈": "Ocean Whale", "烈焰鳳凰": "Flame Phoenix", "皇冠神龍": "Crown Dragon", "結構": "Structure", "空間": "Space", "應用數學": "Applied Mathematics", "變化": "Change", "基礎與哲學": "Foundations & Philosophy", "大學": "University", "不分類（顯示全部）": "No level (show all)", "在「個人設定」更改": "Change in Settings", "📚 目前顯示：": "📚 Showing: ", "數與量": "Number & Quantity", "空間與形狀": "Space & Shape", "坐標幾何": "Coordinate Geometry", "關係": "Relations", "代數": "Algebra", "函數": "Functions", "資料與不確定性": "Data & Uncertainty", "允許記錄我的使用動作（登入、瀏覽、學習操作，協助改善網站）": "Allow recording my usage activity (log-ins, pages, study actions) to help improve the site", "匯出備份": "Export backup", "匯入備份": "Import backup", "快速開始": "Quick start", "：點一下就開始翻閃卡": ": one tap to start flashcards", "：點一下就開始測驗": ": one tap to start the quiz", "數學": "Math", "英文": "English", "課文選文": "Reading selections", "國文": "Chinese", "歷史": "History", "地理": "Geography", "公民": "Civics", "全科混合": "All subjects", "自訂範圍、題型與題數（進階，可混合多組）": "Customize scope, types & count (advanced, mix sets)", "自訂範圍與題數（進階，可混合多組）": "Customize scope & count (advanced, mix sets)", "範圍": "Scope", "題型": "Type", "題數": "Count", "新增一組混合出題": "Add a mixed set", "全部單元": "All units", "學科": "Subjects", "複習": "Review", "僅不熟知識點": "Weak items only", "今日到期（間隔複習）": "Due today (spaced review)", "◀ 上一篇": "◀ Previous", "下一篇 ▶": "Next ▶", "練習國文": "Practice Chinese", "繼續上次閱讀：": "Continue reading: ", "接著讀": "Resume", "再輸入一次新密碼": "Re-enter new password", "輸入學習心得…": "Write your study notes…", "密碼（至少 8 個字元）": "Password (min 8 chars)", "輸入訊息…": "Type a message…", "年齡": "Age", "帳號（或已綁定的 Email）": "Username (or linked email)", "搜尋全部知識點（標題或內容）": "Search all knowledge points", "帳號（2–20 字：中英文、數字、_ . -）": "Username (2–20 chars: letters, digits, _ . -)", "新密碼（至少 8 個字元）": "New password (min 8 chars)", "再輸入一次密碼": "Re-enter password", "暱稱": "Nickname", "請描述你的想法或遇到的問題（最多 500 字）": "Describe your idea or problem (max 500 chars)", "目前密碼": "Current password", "暱稱（最多 12 字）": "Nickname (max 12 chars)", "密碼": "Password"},R=[[/^▶ 開始（共 (\d+) 題）$/,'▶ Start ($1 questions)'],[/^第 (\d+) 組$/,'Set $1'],[/^⏰ 今日複習（(\d+)）$/,'⏰ Due today ($1)'],[/^❌ 不熟的（(\d+)）$/,'❌ Weak items ($1)'],[/^🎲 全科 (\d+) 題$/,'🎲 All subjects, $1 Qs'],[/^目前設定：(.*)$/,'Current: $1'],[/^題型：綜合（自動搭配）$/,'Types: mixed (auto)'],[/^題型：已選 (\d+) 種$/,'Types: $1 selected'],[/^第 (\d+) \/ (\d+) 篇$/,'$1 / $2']];
+const D={"此網站需要啟用 JavaScript 才能使用。": "This site requires JavaScript.", "108課綱跨學科學習系統": "108 Curriculum Cross-Subject Learning System", "登入": "Log in", "註冊": "Sign up", "忘記密碼？": "Forgot password?", "學習設定（之後可在個人設定修改）": "Study settings (changeable later in Settings)", "學習階段": "Level", "國小": "Elementary", "國中": "Junior high", "高中": "Senior high", "請選擇類組": "Choose a track", "第一類組（文法商）": "Track 1 (Humanities & Business)", "第二類組（理工）": "Track 2 (Science & Engineering)", "第三類組（醫農生）": "Track 3 (Medicine & Life Sciences)", "尚未分組（高一）": "Not yet grouped (Grade 10)", "我了解本站會儲存帳號、暱稱、學習階段／年級與學習進度，以及基本的使用紀錄（登入、瀏覽頁面、學習操作），僅用於提供學習功能、改善服務與客服處理，不會出售給第三方。未滿 18 歲請在家長或監護人同意下使用；可隨時在「個人設定」匯出資料或刪除帳號。": "I understand this site stores my account, nickname, study level/grade, progress and basic usage records (log-ins, pages viewed, study actions), only to provide learning features, improve the service and handle support, and never sells them to third parties. Users under 18 should have parental consent. You can export your data or delete your account anytime in Settings.", "完成註冊": "Create account", "訪客模式（免註冊）": "Guest mode (no sign-up)", "此瀏覽器無法儲存資料（可能是無痕模式或內嵌瀏覽器）。關閉頁面後進度會消失，請記得到「個人設定」匯出備份。": "This browser can't save data (private mode or in-app browser?). Progress will be lost when you close the page; export a backup in Settings.", "選單": "Menu", "傻T學習網": "ShaT Learning", "108課綱學習門戶": "ShaT Learning", "返回開發者": "Back to developer", "登出": "Log out", "歡迎來到": "Welcome to", "跨學科學習門戶": "Cross-Subject Learning Portal", "數學 · 國文 · 英文 · 歷史 · 地理 · 公民　共": "Math · Chinese · History · Geography · Civics — ", "個知識點": " knowledge points", "已掌握": "Mastered", "待複習": "To review", "今日到期": "Due today", "今日冷笑話（一天一則）": "Daily joke (one a day)", "測驗閃卡": "Quiz & flashcards", "討論社群": "Community", "學習日曆": "Study calendar", "各科主頁": "Subjects", "點選上方任一科目進入該科主頁；歷史科主頁內含歷史地圖與年代軸": "Tap a subject above to open its page. The History page includes a map and a timeline.", "高頻考點與大考中心官方試題": "High-frequency topics & official CEEC papers", "官方試題請至財團法人大學入學考試中心下載，本站僅整理高頻考點。": "Download official papers from the College Entrance Examination Center (CEEC). This site only summarizes high-frequency topics.", "高頻考點對應": "Related topics", "官方網站": "Official site", "跨學科測驗與記憶閃卡": "Cross-subject quiz & memory flashcards", "題目由各科知識庫自動生成。新手直接按「快速開始」；想自訂範圍、題型、題數或混合多科，展開「進階」即可。": "Questions are generated from the knowledge base. New here? Just tap “Quick start”. Expand “Advanced” to customize scope, types, count, or mix subjects.", "記憶閃卡": "Flashcards", "模擬測驗": "Mock quiz", "日": "Sun", "一": "Mon", "二": "Tue", "三": "Wed", "四": "Thu", "五": "Fri", "六": "Sat", "打卡": "Check in", "公開大廳": "Public lobby", "線上客服": "Support", "管理": "Admin", "訪客模式僅供瀏覽，請登入後發言。": "Guest mode is read-only. Log in to post.", "發送": "Send", "歷史主頁": "History home", "跨時空年代對照軸": "Cross-region timeline", "結束導覽": "End tour", "下一步": "Next", "關閉選單": "Close menu", "主控制台": "Dashboard", "使用導覽": "Guided tour", "開發者後台": "Developer console", "各科複習": "Subject review", "意見回饋": "Feedback", "個人設定與備份": "Settings & backup", "六個科目：數學、國文、英文、歷史、地理、公民，各有主頁、進度與單元": "Six subjects: Math, Chinese, English, History, Geography, Civics — each with a page, progress and units", "每個知識點可標記熟練／不熟，並依間隔複習安排「今日到期」": "Mark each item as mastered or weak; spaced repetition schedules “Due today”", "測驗可自選科目、題型與題數（含單選、多選與填空），也能新增多組混合": "Quizzes let you pick subject, type and count (single, multiple choice, fill-in) and mix several sets", "資料僅存在本機瀏覽器，請定期備份": "Data lives in this browser; please back up regularly", "互動導覽會帶你實際操作一遍（會真的標記一個知識點、做一次閃卡，之後可自行取消）。": "The interactive tour walks you through it (it will really mark one item and run one flashcard; you can undo later).", "帶我實際操作一遍": "Walk me through it", "略過，我自己看": "Skip, I'll explore", "只看紅筆": "Red-pen only", "只看修辭": "Rhetoric only", "關閉": "Close", "整體滿意度": "Overall satisfaction", "功能建議": "Feature request", "內容錯誤": "Content error", "介面問題": "UI issue", "其他": "Other", "送出": "Submit", "確認學習設定": "Confirm study settings", "要使用「該年級」的知識點來建立這個帳號嗎？選「是」會依年級與類組顯示適合的內容；選「否」則顯示全部知識點。之後都可以在「個人設定」修改。": "Use your grade's content for this account? “Yes” shows content for your grade and track; “No” shows everything. You can change this later in Settings.", "是，使用該年級知識點": "Yes, use my grade's content", "否，顯示全部": "No, show everything", "返回修改": "Go back", "儲存暱稱與頭像": "Save nickname & avatar", "學習設定": "Study settings", "使用該年級的知識點（高中會依類組顯示選修內容）": "Use my grade's content (senior high shows electives by track)", "同時顯示前一階段的基礎（國中含國小、高中含國中，複習用）": "Also show the previous level's basics (for review)", "儲存學習設定": "Save study settings", "修改密碼": "Change password", "更新密碼": "Update password", "顯示討論區訊息": "Show community messages", "🌏 社會科顯示方式": "🌏 Social studies layout", "自動（國小：三科分開；其他：三科合併）": "Auto (elementary: separate; others: combined)", "三科合併：社會主頁面（總覽、跨科主題）": "Combined: one Social Studies page (overview, themes)", "三科分開：歷史、地理、公民各自的入口": "Separate: History, Geography and Civics each", "測驗的「社會三科綜合」範圍在兩種方式下都會保留。": "The “Social Studies combined” quiz scope is kept in both layouts.", "🌏 社會": "🌏 Social Studies", "🌏 總覽": "🌏 Overview", "🧩 跨科主題": "🧩 Cross-subject themes", "三科主頁": "Subject pages", "📰 公民時事": "📰 Civics in the news", "↻ 重新整理": "↻ Refresh", "全部來源": "All sources", "📝 歷屆試題與高頻考點": "Past exams & high-frequency topics", "高頻考點：": "High-frequency topics: ", "外觀與閱讀（只套用在這台裝置）": "Appearance & reading (this device only)", "字體大小：": "Font size: ", "重設": "Reset", "在首頁顯示每日冷笑話": "Show the daily joke on the home page", "看答案": "Answer", "暱稱與頭像": "Nickname & avatar", "首頁": "Home", "✕ 關閉": "✕ Close", "傻T學習網": "ShaT Learning", "先試試看（不用註冊）": "Try Now (No Sign-Up)", "想跨裝置保存進度再登入或註冊即可": "Log in or sign up anytime to sync progress across devices", "帳號（或已綁定的 Email）": "Username (or linked Email)", "帳號（2–20 字：中英文、數字、_ . -）": "Username (2-20 chars)", "暱稱（最多 12 字）": "Nickname (max 12 chars)", "Email（選填，僅用來找回密碼）": "Email (optional, for password recovery only)", "出生年月日：": "Date of Birth:", "學習階段（選填生日將自動帶入）": "Level (auto-filled from birthday)", "大學": "University", "不分類（顯示全部）": "All Levels", "選課大廳": "Course Hall", "商店": "Shop", "金幣商店": "Coin Shop", "我的課程": "My Courses", "我的課表": "My Schedule", "測驗閃卡": "Quiz & Cards", "討論社群": "Community", "學習日曆": "Study Calendar", "個人設定與備份": "Settings & Backup", "使用導覽": "User Guide", "開發者後台": "Developer Panel", "個人化": "Personalization", "帳號": "Account", "安全與備份": "Security & Backup", "儲存並套用個人化設定": "Save & Apply Personalization", "儲存學習資料": "Save Study Info", "前往商店解鎖更多頭像": "Unlock More Avatars in Shop", "暱稱與已擁有頭像": "Nickname & Owned Avatars", "冷笑話科目：自動（依目前選修課程）": "Joke Subject: Auto (Enrolled Courses)", "全部科目": "All Subjects", "學習日常": "Study Life", "首頁冷笑話設定": "Home Daily Joke Settings", "在首頁顯示每日冷笑話": "Show daily joke on Home", "目前金幣：": "Coins: ", "套用頭像": "Equip Avatar", "使用中": "Equipped", "已擁有": "Owned", "開發者全解鎖": "Dev Unlocked All", "加選": "Enroll", "已選（退選）": "Enrolled (Drop)", "已選課程：": "Enrolled Courses: ", "點擊加選": "Click to enroll", "小一數學": "Grade 1 Math", "小二數學": "Grade 2 Math", "小三數學": "Grade 3 Math", "小四數學": "Grade 4 Math", "小五數學": "Grade 5 Math", "小六數學": "Grade 6 Math", "國一數學": "Grade 7 Math", "國二數學": "Grade 8 Math", "國三數學": "Grade 9 Math", "高一數學": "Grade 10 Math", "高二數A": "Grade 11 Math A", "高二數B": "Grade 11 Math B", "高三數甲": "Grade 12 Math A+", "高三數乙": "Grade 12 Math B+", "微積分": "Calculus", "線性代數": "Linear Algebra", "機率與統計": "Probability & Statistics", "離散數學": "Discrete Mathematics", "微分方程": "Differential Equations", "基礎與哲學": "Foundations & Philosophy", "機器學習": "Machine Learning", "網路攻防": "Cybersecurity & Defense", "密碼學": "Cryptography", "逆向工程": "Reverse Engineering", "計算機組織": "Computer Organization", "資料庫系統": "Database Systems", "計算機網路": "Computer Networks", "社會全科": "Social Studies", "國小課程": "Elementary Courses", "國中課程": "Junior High Courses", "高中課程": "Senior High Courses", "大學課程": "University Courses", "全部階段": "All Levels", "適合你的階段": "Recommended for You", "快速推薦套餐": "Quick Course Presets", "範圍：僅我的課程": "Scope: My Courses Only", "範圍：全部開放課程": "Scope: All Open Courses", "本階段閃卡": "Flashcards", "本階段測驗": "Practice Quiz", "例題測驗": "Example Quiz", "總覽": "Overview", "使用者": "Users", "動作紀錄": "Activity Log", "回饋": "Feedback", "禁言": "Mute", "解除禁言": "Unmute", "停權": "Ban", "解除停權": "Unban", "刪除帳號": "Delete Account", "客服": "Support", "返回使用者列表": "Back to User List", "生日快樂！Happy Birthday!": "Happy Birthday!", "立刻逛金幣商店": "Visit Coin Shop Now", "太棒了，謝謝！": "Awesome, Thanks!", "建議綁定 Email（只用來找回忘記的密碼），也可定期在設定匯出備份。": "Link an Email for password recovery, and export backups in Settings regularly.", "前往設定": "Go to Settings", "依上方分類調整設定；完成後直接點選上方選單切換頁面。": "Adjust settings by category above; use the top menu to navigate when done.", "個人化外觀與閱讀（調整時先於下方預覽，按下「儲存並套用」才會生效）": "Appearance & reading (preview below first, click Save & Apply to take effect)", "想超前學習或回頭複習？可隨時打開左上角「☰ 選單 › 🎓 選課大廳」加退選課程": "Want to learn ahead or review? Open ☰ Menu › Course Hall anytime to add or drop courses.", "小柴學徒": "Shiba Apprentice", "貓頭鷹博士": "Dr. Owl", "元氣黑貓": "Energetic Cat", "赤狐劍客": "Red Fox Knight", "太空企鵝": "Space Penguin", "魔法水獺": "Wizard Otter", "黃金獅王": "Golden Lion", "星空獨角獸": "Star Unicorn", "機甲熊貓": "Mecha Panda", "碧海鯨靈": "Ocean Whale", "烈焰鳳凰": "Flame Phoenix", "皇冠神龍": "Crown Dragon", "外觀字體": "Appearance & Fonts", "首頁顯示": "Home Display", "帳號資料": "Account Info", "安全性": "Security", "中文字體": "Chinese Font", "英文字體": "English Font", "數字字體": "Number Font", "微軟正黑體": "Microsoft JhengHei", "新細明體": "PMingLiU", "標楷體": "DFKai-SB (Kai)", "思源黑體 (Noto Sans TC)": "Noto Sans TC", "思源宋體 (Noto Serif TC)": "Noto Serif TC", "跟隨英文字體": "Follow English Font", "Consolas（等寬數字）": "Consolas (Monospace)", "儲存並套用": "Save & Apply", "搜尋課程名稱、階段或重點知識（輸入關鍵字將顯示推薦課表）": "Search courses, levels, or topics (presets appear while searching)", "返回我的課表": "Back to My Schedule", "自由加選或退選各階段課程——想": "Add or drop any course—", "超前學習": "learn ahead", "回頭複習": "review anytime", "都可以直接加選！退選不會刪除原本記錄的熟練度與間隔複習進度。": " whenever you want! Dropping a course keeps your mastery and review history.", "一鍵套用推薦課表：": "Quick Course Presets:", "國小基礎": "Elementary Basics", "國中會考": "Junior High Exam", "高中學測（全科）": "Senior High (All Subjects)", "高中分科（數甲＋英）": "Senior High STEM (Math A+ & Eng)", "大學數學＋資工": "University Math & CS", "全部開放課程": "All Open Courses", "清空課表": "Clear Schedule", "點擊按鈕加選": "Click button to enroll", "找不到符合的課程，請換個關鍵字試試。": "No matching courses found. Try another keyword.", "學期：": "Semester: ", "出版社：": "Publisher: ", "上下學期": "Both Semesters", "上學期": "1st Semester", "下學期": "2nd Semester", "康軒版": "Kang Hsuan", "南一版": "Nan I", "翰林版": "Han Lin", "對稱式加密": "Symmetric Encryption", "非對稱式加密": "Asymmetric Encryption", "雜湊函數與數位簽章": "Hash & Digital Signatures", "密鑰管理與安全協議": "Key Management & Protocols", "密碼分析與抗攻擊能力": "Cryptanalysis & Security", "現代密碼學與前瞻應用": "Modern Cryptography", "修改密碼（忘記舊密碼請至「討論社群 → 線上客服」聯絡開發者協助重設）": "Change Password (forgot old password? Contact developer via Community → Support)", "查看完整守則": "View Full Rules", "我已詳閱並同意遵守社群守則": "I have read and agree to the Community Rules", "結構": "Structure", "空間": "Space", "應用數學": "Applied Mathematics", "變化": "Change", "基礎與哲學": "Foundations & Philosophy", "大學": "University", "不分類（顯示全部）": "No level (show all)", "在「個人設定」更改": "Change in Settings", "📚 目前顯示：": "📚 Showing: ", "數與量": "Number & Quantity", "空間與形狀": "Space & Shape", "坐標幾何": "Coordinate Geometry", "關係": "Relations", "代數": "Algebra", "函數": "Functions", "資料與不確定性": "Data & Uncertainty", "允許記錄我的使用動作（登入、瀏覽、學習操作，協助改善網站）": "Allow recording my usage activity (log-ins, pages, study actions) to help improve the site", "匯出備份": "Export backup", "匯入備份": "Import backup", "快速開始": "Quick start", "：點一下就開始翻閃卡": ": one tap to start flashcards", "：點一下就開始測驗": ": one tap to start the quiz", "數學": "Math", "英文": "English", "課文選文": "Reading selections", "國文": "Chinese", "歷史": "History", "地理": "Geography", "公民": "Civics", "全科混合": "All subjects", "自訂範圍、題型與題數（進階，可混合多組）": "Customize scope, types & count (advanced, mix sets)", "自訂範圍與題數（進階，可混合多組）": "Customize scope & count (advanced, mix sets)", "範圍": "Scope", "題型": "Type", "題數": "Count", "新增一組混合出題": "Add a mixed set", "全部單元": "All units", "學科": "Subjects", "複習": "Review", "僅不熟知識點": "Weak items only", "今日到期（間隔複習）": "Due today (spaced review)", "◀ 上一篇": "◀ Previous", "下一篇 ▶": "Next ▶", "練習國文": "Practice Chinese", "繼續上次閱讀：": "Continue reading: ", "接著讀": "Resume", "再輸入一次新密碼": "Re-enter new password", "輸入學習心得…": "Write your study notes…", "密碼（至少 8 個字元）": "Password (min 8 chars)", "輸入訊息…": "Type a message…", "年齡": "Age", "帳號（或已綁定的 Email）": "Username (or linked email)", "搜尋全部知識點（標題或內容）": "Search all knowledge points", "帳號（2–20 字：中英文、數字、_ . -）": "Username (2–20 chars: letters, digits, _ . -)", "新密碼（至少 8 個字元）": "New password (min 8 chars)", "再輸入一次密碼": "Re-enter password", "暱稱": "Nickname", "請描述你的想法或遇到的問題（最多 500 字）": "Describe your idea or problem (max 500 chars)", "目前密碼": "Current password", "暱稱（最多 12 字）": "Nickname (max 12 chars)", "密碼": "Password"},R=[[/^▶ 開始（共 (\d+) 題）$/,'▶ Start ($1 questions)'],[/^第 (\d+) 組$/,'Set $1'],[/^⏰ 今日複習（(\d+)）$/,'⏰ Due today ($1)'],[/^❌ 不熟的（(\d+)）$/,'❌ Weak items ($1)'],[/^🎲 全科 (\d+) 題$/,'🎲 All subjects, $1 Qs'],[/^目前設定：(.*)$/,'Current: $1'],[/^題型：綜合（自動搭配）$/,'Types: mixed (auto)'],[/^題型：已選 (\d+) 種$/,'Types: $1 selected'],[/^第 (\d+) \/ (\d+) 篇$/,'$1 / $2']];
 let lang=LS.getItem('lang')==='en'?'en':'zh';const ATTR=['placeholder','title','aria-label'],SK='script,style,textarea,#txB,#txL,#txY,#chatBox,#v-dev',hz=s=>/[\u4e00-\u9fff]/.test(s);
 function tr(s){const t=s.trim(),i=s.indexOf(t),lead=s.slice(0,i),tail=s.slice(i+t.length);let o=D[t];if(o==null)for(const[r,v]of R)if(r.test(t)){o=t.replace(r,v);break}
  if(o==null){const m=t.match(/^([^\u4e00-\u9fffA-Za-z0-9]+)(.+)$/);if(m&&D[m[2]]!=null)o=m[1]+D[m[2]]}return o==null?s:lead+o+tail}
@@ -3177,33 +3267,97 @@ setInterval(badge,60000);setTimeout(badge,6000);
 /* ===== 外觀設定：字體大小、字體、是否顯示笑話（存在這台裝置）===== */
 (function(){
 const get=k=>{try{return LS.getItem('ui_'+k)}catch(e){return null}},put=(k,v)=>{try{LS.setItem('ui_'+k,String(v))}catch(e){}};
-const FF={sans:'"Noto Sans TC","PingFang TC","Microsoft JhengHei","Heiti TC",sans-serif',serif:'"Noto Serif TC","Songti TC","PMingLiU","Source Han Serif TC",serif',kai:'"BiauKai","標楷體","DFKai-SB","Kaiti TC","KaiTi",serif',round:'"Yuanti TC","Hiragino Maru Gothic ProN","jf-openhuninn-2.0","Microsoft JhengHei",sans-serif'};
+const FF_ZH={
+  default:'',
+  msjh:'"Microsoft JhengHei","微軟正黑體","PingFang TC",sans-serif',
+  pming:'"PMingLiU","新細明體","MingLiU",serif',
+  kai:'"DFKai-SB","標楷體","BiauKai","Kaiti TC",serif',
+  notosans:'"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif',
+  notoserif:'"Noto Serif TC","Songti TC","PMingLiU",serif',
+  round:'"Yuanti TC","Hiragino Maru Gothic ProN","jf-openhuninn-2.0","Microsoft JhengHei",sans-serif'
+};
+const FF_EN={
+  default:'',
+  calibri:'"Calibri","Carlito",sans-serif',
+  arial:'"Arial","Helvetica Neue",sans-serif',
+  times:'"Times New Roman","Times",serif',
+  georgia:'"Georgia",serif',
+  roboto:'"Roboto","Segoe UI",sans-serif',
+  courier:'"Courier New","Courier",monospace'
+};
+const FF_NUM={
+  default:'',
+  calibri:'"Calibri","Carlito",sans-serif',
+  arial:'"Arial","Helvetica Neue",sans-serif',
+  roboto:'"Roboto","Segoe UI",sans-serif',
+  consolas:'"Consolas","Menlo","Courier New",monospace',
+  times:'"Times New Roman","Times",serif'
+};
+const FF_LOCAL={
+  msjh:['Microsoft JhengHei','微軟正黑體','PingFang TC'],
+  pming:['PMingLiU','新細明體','MingLiU'],
+  kai:['DFKai-SB','標楷體','BiauKai','Kaiti TC'],
+  notosans:['Noto Sans TC','PingFang TC','Microsoft JhengHei'],
+  notoserif:['Noto Serif TC','Songti TC','PMingLiU'],
+  round:['Yuanti TC','Hiragino Maru Gothic ProN','Microsoft JhengHei'],
+  calibri:['Calibri','Carlito','Segoe UI'],
+  arial:['Arial','Helvetica Neue','Helvetica'],
+  times:['Times New Roman','Times'],
+  georgia:['Georgia'],
+  roboto:['Roboto','Segoe UI'],
+  courier:['Courier New','Courier'],
+  consolas:['Consolas','Menlo','Courier New']
+};
 const clamp=v=>Math.max(80,Math.min(160,Math.round(v/5)*5||100));
-function apply(){const fs=clamp(+get('fs')||100);document.documentElement.style.fontSize=fs+'%';
- let el=document.getElementById('uiFont');if(!el){el=document.createElement('style');el.id='uiFont';document.head.appendChild(el)}
- const ff=FF[get('ff')||''];el.textContent=ff?'body,button,input,select,textarea,#txB{font-family:'+ff+'!important}':'';
- const v=document.getElementById('fsV');if(v)v.textContent=fs+'%';const r=document.getElementById('fsR');if(r)r.value=fs}
-let _pFs=100,_pFf='';
+function mkLocalSrc(k){return (FF_LOCAL[k]||[]).map(n=>`local("${n}")`).join(',')}
+function apply(){
+  const fs=clamp(+get('fs')||100);document.documentElement.style.fontSize=fs+'%';
+  let el=document.getElementById('uiFont');if(!el){el=document.createElement('style');el.id='uiFont';document.head.appendChild(el)}
+  const zh=get('ff_zh')||'',en=get('ff_en')||'',num=get('ff_num')||'';
+  let css='';
+  if(num&&mkLocalSrc(num))css+=`@font-face{font-family:"ST_NUM";src:${mkLocalSrc(num)};unicode-range:U+0030-0039;}`;
+  if(en&&mkLocalSrc(en))css+=`@font-face{font-family:"ST_EN";src:${mkLocalSrc(en)};unicode-range:U+0041-005A,U+0061-007A,U+0020-002F,U+003A-0040;}`;
+  const stack=[];
+  if(num&&mkLocalSrc(num))stack.push('"ST_NUM"');
+  if(en&&mkLocalSrc(en))stack.push('"ST_EN"');
+  else if(en&&FF_EN[en])stack.push(FF_EN[en]);
+  if(zh&&FF_ZH[zh])stack.push(FF_ZH[zh]);
+  if(stack.length){
+    stack.push('-apple-system,"Segoe UI","Noto Sans TC",Arial,sans-serif');
+    css+=`body,button,input,select,textarea,#txB{font-family:${stack.join(',')}!important}`;
+  }
+  el.textContent=css;
+  const v=document.getElementById('fsV');if(v)v.textContent=fs+'%';const r=document.getElementById('fsR');if(r)r.value=fs;
+}
+let _pFs=100,_pZh='',_pEn='',_pNum='';
 function uiPreview(){
   const v=document.getElementById('fsV');if(v)v.textContent=_pFs+'%';
   const r=document.getElementById('fsR');if(r)r.value=_pFs;
-  const s=document.getElementById('ffS');if(s)s.value=_pFf||'default';
+  if($('ffZh'))$('ffZh').value=_pZh||'default';
+  if($('ffEn'))$('ffEn').value=_pEn||'default';
+  if($('ffNum'))$('ffNum').value=_pNum||'default';
   const p=document.getElementById('uiPrev');
-  if(p){p.style.fontSize=(_pFs/100)+'rem';p.style.fontFamily=FF[_pFf||'']||''}
+  if(p){
+    p.style.fontSize=(_pFs/100)+'rem';
+    const sz=p.querySelector('.pv-zh'),se=p.querySelector('.pv-en'),sn=p.querySelector('.pv-num');
+    if(sz)sz.style.fontFamily=FF_ZH[_pZh||'']||'';
+    if(se)se.style.fontFamily=FF_EN[_pEn||'']||'';
+    if(sn)sn.style.fontFamily=FF_NUM[_pNum||'']||FF_EN[_pEn||'']||'';
+  }
   const stEl=document.getElementById('uiPersStat');
   if(stEl){
-    const curFs=clamp(+get('fs')||100),curFf=get('ff')||'';
-    const dirty=(_pFs!==curFs||_pFf!==curFf);
+    const curFs=clamp(+get('fs')||100),cZ=get('ff_zh')||'',cE=get('ff_en')||'',cN=get('ff_num')||'';
+    const dirty=(_pFs!==curFs||_pZh!==cZ||_pEn!==cE||_pNum!==cN);
     stEl.innerHTML=dirty?`<span style="color:#fbbf24">⚠️ 目前預覽 <b>${_pFs}%</b>（尚未套用至全站，請按下方「儲存並套用」）</span>`:`<span style="color:#34d399">✅ 目前已套用：<b>${curFs}%</b></span>`;
   }
 }
 window.uiFs=(v,abs)=>{_pFs=(v===0?100:abs?clamp(v):clamp(_pFs+v));uiPreview()};
-window.uiFf=v=>{_pFf=(v==='default'?'':v);uiPreview()};
-window.uiSavePers=()=>{put('fs',_pFs);put('ff',_pFf);apply();uiPreview();const m=document.getElementById('setMsg');if(m)m.textContent='✅ 已儲存並套用個人化設定'};
+window.uiFfPart=(part,v)=>{const val=v==='default'?'':v;if(part==='zh')_pZh=val;else if(part==='en')_pEn=val;else _pNum=val;uiPreview()};
+window.uiSavePers=()=>{put('fs',_pFs);put('ff_zh',_pZh);put('ff_en',_pEn);put('ff_num',_pNum);apply();uiPreview();const m=document.getElementById('setMsg');if(m)m.textContent='✅ 已儲存並套用外觀字體設定'};
 window.uiJoke=on=>{put('joke',on?'1':'0');if(typeof renderJoke==='function')renderJoke()};
 window.uiJokeSubj=v=>{put('joke_subj',v||'auto');if(typeof renderJoke==='function')renderJoke()};
 window.uiSoc=v=>{put('soc',v||'auto');if(typeof buildSubjMenus==='function')buildSubjMenus();try{const e=document.getElementById('v-subj');if(e&&e.style.display==='block'&&typeof renderSubj==='function')renderSubj(curSubj)}catch(x){}};
-window.uiInit=()=>{apply();_pFs=clamp(+get('fs')||100);_pFf=get('ff')||'';uiPreview();const j=document.getElementById('chkJoke');if(j)j.checked=get('joke')!=='0';const js=document.getElementById('jokeSubjS');if(js)js.value=get('joke_subj')||'auto'};
+window.uiInit=()=>{apply();_pFs=clamp(+get('fs')||100);_pZh=get('ff_zh')||'';_pEn=get('ff_en')||'';_pNum=get('ff_num')||'';uiPreview();const j=document.getElementById('chkJoke');if(j)j.checked=get('joke')!=='0';const js=document.getElementById('jokeSubjS');if(js)js.value=get('joke_subj')||'auto'};
 apply();
 })();
 </script>
@@ -3293,7 +3447,7 @@ const COURSE_POINTS={
   'math:國三數學':['相似形與圓的幾何性質','外心、內心、重心推理','二次函數圖形與機率統計'],
   'ml:大學':['監督／非監督與偏差變異權衡','梯度下降、SVM 與模型指標','反向傳播與 Transformer 注意力'],
   'sec:大學':['SQLi、XSS、CSRF 與 SSRF','緩衝區溢位與記憶體緩解','縱深防禦、零信任與滲透測試'],
-  'crypto:大學':['AES 對稱加密與 AEAD 模式','RSA、DH 金鑰交換與 ECC','SHA-256 雜湊、數位簽章與 PKI'],
+  'crypto:大學':['對稱（AES/DES）與非對稱（RSA/ECC）','雜湊、數位簽章、PKI 與密鑰協議','密碼分析、零知識證明、量子與 AI 隱私'],
   'rev:大學':['x86-64 組合語言與呼叫慣例','ELF／PE 結構與控制流程圖','動態除錯斷點、加殼與反除錯'],
   'co:大學':['RISC／CISC 與阿姆達爾定律','五級管線與三大危障處理','快取映射與虛擬記憶體分頁'],
   'db:大學':['關聯模型、SQL 與正規化','B+ Tree 索引與查詢最佳化','交易 ACID、隔離層級與 MVCC'],
@@ -3590,7 +3744,7 @@ window.buildSubjMenus=function(){
         <div class="ccard-ic">${ic}</div>
         <div style="flex:1;min-width:0">
           <div class="ccard-ti">${courseLabel(s,g)}<span class="ccard-tag">${stageBucket(g)}</span></div>
-          <div class="muted" style="font-size:.76rem">${loading?'單字載入中…':(s==='math'?`熟練 ${pct}%`:`共 ${tot} 條・熟練 ${pct}%`)}</div>
+          <div class="muted" style="font-size:.76rem">${loading?'單字載入中…':`熟練 ${pct}%`}</div>
         </div>
         <button class="cdrop${cfm?' cfm':''}" onclick="homeDrop(event,'${s}','${g}')">${cfm?'確定退選？':'退選'}</button>
       </div>
@@ -3610,24 +3764,25 @@ window.buildSubjMenus=function(){
 };
 
 /* ===== 選課大廳（#v-course）：依國小／國中／高中／大學分類，不顯示籌備中 ===== */
-let hallTab='全部';
+let hallTab='全部',hallQ='';
 window.setHallTab=function(t){hallTab=t;renderCourseHall()};
+window.setHallQ=function(v){hallQ=v;const el=$('hallBody');if(el){el.innerHTML=buildHallBody();const p=$('hallPresets');if(p)p.style.display=hallQ.trim()?'block':'none'}else renderCourseHall()};
 const STG_IC={'國小':'🌱','國中':'📘','高中':'🎓','大學':'🏛️'};
-
-window.renderCourseHall=function(){
-  ensureCourses();
-  const c=$('v-course');if(!c)return;
-  const totalItems=myCourseItems().length;
+function buildHallBody(){
   const userStg=(typeof PFS!=='undefined'&&PFS)?PFS:'';
-
-  const presetsHtml=PRESETS.map((p,i)=>`<button class="chip" onclick="applyPreset(${i})">${esc(p.n)}</button>`).join('');
+  const q=hallQ.trim().toLowerCase();
   const activeStages=STAGES.filter(b=>SUBJS.some(s=>(AVAIL[s]||[]).some(g=>stageBucket(g)===b)));
-  const tabsHtml=['全部',...activeStages].map(t=>`<button class="tab${hallTab===t?' on':''}" onclick="setHallTab('${t}')">${t==='全部'?'全部階段':STG_IC[t]+' '+t}</button>`).join('');
-
   const showStages=hallTab==='全部'?activeStages:[hallTab];
   const sectionsHtml=showStages.map(b=>{
     const pairs=[];
-    SUBJS.forEach(s=>(AVAIL[s]||[]).forEach(g=>{if(stageBucket(g)===b)pairs.push([s,g])}));
+    SUBJS.forEach(s=>(AVAIL[s]||[]).forEach(g=>{
+      if(stageBucket(g)!==b)return;
+      if(q){
+        const lb=courseLabel(s,g).toLowerCase(),pts=(COURSE_POINTS[s+':'+g]||[]).join(' ').toLowerCase(),sn=(SUBJ[s]||'').toLowerCase();
+        if(!lb.includes(q)&&!b.toLowerCase().includes(q)&&!pts.includes(q)&&!sn.includes(q))return;
+      }
+      pairs.push([s,g]);
+    }));
     if(!pairs.length)return '';
     const rec=userStg===b?'<span class="cbadge" style="margin-left:8px;font-size:.78rem">⭐ 適合你的階段</span>':'';
     const cards=pairs.map(([s,g])=>{
@@ -3635,7 +3790,7 @@ window.renderCourseHall=function(){
       const on=st.courses.includes(s+':'+g);
       const list=courseItems(s,g,false);
       const m=list.filter(k=>st.m.includes(k.id)).length;
-      const cntTxt=(s==='eng'&&!window.vocabReady&&list.length<50)?'單字載入中…':(s==='math'?(m?`已熟練 ${m}`:'點擊加選'):`共 ${list.length} 條${m?`・已熟練 ${m}`:''}`);
+      const cntTxt=(s==='eng'&&!window.vocabReady&&list.length<50)?'單字載入中…':(m?`已熟練 ${m}`:'點擊按鈕加選');
       return `<div class="ccard" style="cursor:default;padding:10px 12px;gap:5px;${on?'border-color:#10b981;background:#0f2922':''}">
         <div class="ccard-hd" style="gap:8px">
           <div class="ccard-ic" style="width:34px;height:34px;font-size:1.25rem">${ic}</div>
@@ -3655,6 +3810,14 @@ window.renderCourseHall=function(){
     </div>
     <div class="cgrid">${cards}</div>`;
   }).join('');
+  return sectionsHtml||'<div class="card muted" style="text-align:center">找不到符合的課程，請換個關鍵字試試。</div>';
+}
+window.renderCourseHall=function(){
+  ensureCourses();
+  const c=$('v-course');if(!c)return;
+  const presetsHtml=PRESETS.map((p,i)=>`<button class="chip" onclick="applyPreset(${i})">${esc(p.n)}</button>`).join('');
+  const activeStages=STAGES.filter(b=>SUBJS.some(s=>(AVAIL[s]||[]).some(g=>stageBucket(g)===b)));
+  const tabsHtml=['全部',...activeStages].map(t=>`<button class="tab${hallTab===t?' on':''}" onclick="setHallTab('${t}')">${t==='全部'?'全部階段':STG_IC[t]+' '+t}</button>`).join('');
 
   c.innerHTML=`
     <div class="card">
@@ -3663,10 +3826,16 @@ window.renderCourseHall=function(){
         <button class="btn alt" onclick="go('home')">← 返回我的課表</button>
       </div>
       <div class="muted" style="margin-top:6px;line-height:1.6">自由加選或退選各階段課程——想<b>超前學習</b>或<b>回頭複習</b>都可以直接加選！退選不會刪除原本記錄的熟練度與間隔複習進度。</div>
-      <div style="margin-top:10px"><div class="muted" style="margin-bottom:6px">⚡ 一鍵套用推薦課表：</div><div class="qchips">${presetsHtml}</div></div>
+      <div style="margin-top:10px">
+        <input class="in" id="hallSearch" style="width:100%" value="${esc(hallQ)}" placeholder="🔍 搜尋課程名稱、階段或重點知識（輸入關鍵字將顯示推薦課表）" oninput="setHallQ(this.value)">
+      </div>
+      <div id="hallPresets" style="margin-top:10px;display:${hallQ.trim()?'block':'none'}">
+        <div class="muted" style="margin-bottom:6px">⚡ 一鍵套用推薦課表：</div>
+        <div class="qchips">${presetsHtml}</div>
+      </div>
     </div>
     <div class="tabs">${tabsHtml}</div>
-    <div style="margin-bottom:16px">${sectionsHtml}</div>`;
+    <div id="hallBody" style="margin-bottom:16px">${buildHallBody()}</div>`;
 };
 
 /* ===== 覆寫 subjUnits：英文與歷史依目前階段過濾 ===== */
@@ -3706,12 +3875,101 @@ function stageBarHtml(s,stg){
   return `<div class="sbar"><span class="muted" style="font-size:.8rem;margin-right:4px">已選課程：</span>${btns}</div>`;
 }
 
-function mathSubBarHtml(stg){
-  if(stg==='國小'||stg==='國中'){
-    const base=stg==='國小'?0:6,n=stg==='國小'?6:3;
-    return `<div class="lvbar" style="margin:6px 0 10px">年級：${[['all','全部'],...Array.from({length:n},(_,i)=>[base+i+1,GOPT[stg][i]])].map(x=>`<a class="${mGr===x[0]?'on':''}" onclick="mGrSet(${typeof x[0]==='string'?"'all'":x[0]})">${x[1]}</a>`).join('')}</div>`;
+let mSem='all',mPub='康軒';
+window.mSemSet=v=>{mSem=v;mCat=null;mId=null;renderSubj('math')};
+window.mPubSet=v=>{mPub=v;mCat=null;mId=null;renderSubj('math')};
+const MATH_CH={
+  1:{
+    '上':{'康軒':['一、10以內的數','二、比長短','三、排順序、比多少','四、分與合','五、方盒、圓罐、球','六、30以內的數','七、10以內的加法','八、10以內的減法','九、幾點鐘'],
+          '南一':['一、數到10','二、比長短','三、分與合','四、順序與多少','五、數到30','六、加一加','七、認識形狀','八、減一減','九、讀鐘表'],
+          '翰林':['一、10以內的數','二、比長短','三、分與合','四、順序與多少','五、認識立體形體','六、10以內的加法','七、10以內的減法','八、30以內的數','九、時間']},
+    '下':{'康軒':['一、50以內的數','二、18以內的加法','三、圖形與分類','四、18以內的減法','五、有多長','六、100以內的數','七、認識錢幣','八、二位數的加減','九、幾月幾日星期幾'],
+          '南一':['一、數到100','二、18以內的加法','三、長度','四、18以內的減法','五、圖形和形體','六、幾月幾日','七、錢幣','八、二位數的加減','九、做紀錄'],
+          '翰林':['一、50以內的數','二、18以內的加法','三、長度','四、18以內的減法','五、圖形與分類','六、100以內的數','七、錢幣','八、二位數的加減','九、日曆與月曆']}
+  },
+  2:{
+    '上':{'康軒':['一、200以內的數','二、二位數的直式加減','三、量長度','四、加減關係與應用','五、面積的大小比較','六、兩步驟的加減','七、2、5、4、8的乘法','八、幾時幾分','九、3、6、9、7的乘法'],
+          '南一':['一、數到300','二、二位數的加減','三、幾公分','四、加減應用','五、容量','六、加減兩步驟','七、乘法(一)','八、時間','九、乘法(二)'],
+          '翰林':['一、200以內的數','二、二位數的加減法','三、認識公分','四、加減應用','五、容量','六、加減兩步驟','七、2、5、4、8的乘法','八、幾時幾分','九、3、6、9、7的乘法']},
+    '下':{'康軒':['一、1000以內的數','二、重量','三、認識公分與公尺','四、乘法','五、分類與統計','六、兩步驟應用問題','七、年、月、日','八、分分看','九、分數'],
+          '南一':['一、乘法(三)','二、1000以內的數','三、用錢','四、1000以內的加減','五、公尺和公分','六、認識圖形','七、年、月、日','八、分裝與平分','九、認識分數'],
+          '翰林':['一、1000以內的數','二、三位數的加減','三、平面圖形','四、年、月、日','五、乘法','六、兩步驟應用問題','七、公尺和公分','八、分類與統計','九、分分看與分數']}
+  },
+  3:{
+    '上':{'康軒':['一、10000以內的數','二、四位數的加減','三、公升與毫升','四、乘法','五、角','六、面積','七、除法','八、公斤與公克','九、分數'],
+          '南一':['一、數到10000','二、四位數的加減','三、乘法','四、幾毫米','五、角、正方形和長方形','六、除法','七、找規律','八、分數','九、圓'],
+          '翰林':['一、10000以內的數','二、四位數的加減','三、毫米','四、乘法','五、角','六、除法','七、公升與毫升','八、分數','九、圓']},
+    '下':{'康軒':['一、分數的加減','二、除法','三、尋找規律','四、公斤與公克','五、小數','六、圓','七、乘法與除法','八、時間','九、統計表'],
+          '南一':['一、除法','二、公升和毫升','三、分數與加減','四、圓','五、兩步驟應用問題','六、一位小數','七、時間','八、乘與除','九、面積'],
+          '翰林':['一、除法','二、公升與毫升','三、時間','四、兩步驟的計算','五、面積','六、公斤與公克','七、分數的加減','八、乘除的應用','九、小數']}
+  },
+  4:{
+    '上':{'康軒':['一、一億以內的數','二、整數的乘法','三、角度','四、整數的除法','五、公里','六、三角形','七、小數','八、整數四則計算','九、分數'],
+          '南一':['一、一億以內的數','二、乘法','三、角度','四、除法','五、三角形','六、分數','七、數量關係','八、整數四則','九、小數','十、長度'],
+          '翰林':['一、一億以內的數','二、乘法','三、角度','四、除法','五、三角形','六、分數','七、整數四則運算','八、小數','九、公里']},
+    '下':{'康軒':['一、多位數的乘與除','二、四邊形','三、分數的加減和整數倍','四、概數','五、統計圖表','六、小數乘以整數','七、周長與面積','八、等值分數','九、時間的加減','十、立方公分'],
+          '南一':['一、統計圖表','二、分數的加減和整數倍','三、概數','四、小數乘以整數','五、四邊形','六、周長和面積','七、等值分數','八、時間的加減','九、立方公分'],
+          '翰林':['一、統計圖表','二、分數的加減和整數倍','三、概數','四、小數乘以整數','五、四邊形','六、周長與面積','七、等值分數','八、時間的計算','九、體積']}
+  },
+  5:{
+    '上':{'康軒':['一、小數的加減','二、因數與倍數','三、多邊形','四、擴分、約分與通分','五、線對稱圖形','六、異分母分數的加減','七、整數四則計算','八、平行四邊形、三角形和梯形的面積','九、時間的乘除','十、正方體和長方體'],
+          '南一':['一、乘法和除法','二、因數和倍數','三、多邊形','四、擴分、約分和通分','五、線對稱圖形','六、異分母分數的加減','七、整數四則計算','八、平行四邊形、三角形和梯形的面積','九、時間的乘除','十、小數的加減'],
+          '翰林':['一、折線圖','二、倍數與因數','三、平面圖形','四、公倍數與公因數','五、立體形體','六、整數四則運算','七、擴、約分與加減','八、面積','九、乘以幾分之一','十、扇形']},
+    '下':{'康軒':['一、體積','二、分數的計算','三、容積','四、小數的乘法','五、大數與折線圖','六、整數、小數除以整數','七、表面積','八、比率與百分率','九、時間的計算','十、生活中的大單位'],
+          '南一':['一、分數的計算','二、小數的乘法','三、扇形','四、體積','五、整數、小數除以整數','六、生活中的大單位','七、柱體、錐體和球','八、比率和百分率','九、容積和容量','十、怎樣列式'],
+          '翰林':['一、體積','二、分數的計算','三、容積','四、小數的乘法','五、億以上的數','六、整數、小數除以整數','七、表面積','八、比率與百分率','九、時間的計算','十、生活中的大單位']}
+  },
+  6:{
+    '上':{'康軒':['一、最大公因數與最小公倍數','二、分數除法','三、數量關係','四、小數除法','五、比與比值','六、圓周長與扇形周長','七、圓面積與扇形面積','八、認識速率','九、放大圖、縮圖與比例尺'],
+          '南一':['一、質因數分解和短除法','二、分數的除法','三、小數的除法','四、圓周長和圓面積','五、比和比值','六、扇形的弧長和面積','七、速率','八、數量關係'],
+          '翰林':['一、最大公因數與最小公倍數','二、分數的除法','三、長條圖與折線圖','四、小數的除法','五、圓周長與圓面積','六、比、比值與成正比','七、縮放圖與比例尺','八、圓與扇形的面積','九、規律問題','十、等量公理']},
+    '下':{'康軒':['一、分數與小數的計算','二、速率的應用','三、柱體體積與表面積','四、基準量與比較量','五、怎樣解題','六、圓形圖'],
+          '南一':['一、四則混合運算','二、柱體的體積和表面積','三、基準量和比較量','四、放大圖、縮圖和比例尺','五、怎樣解題','六、圓形圖'],
+          '翰林':['一、小數與分數的四則運算','二、角柱與圓柱','三、速率','四、圓形圖','五、基準量與比較量','六、怎樣解題']}
+  },
+  7:{
+    '上':{'康軒':['第1章 整數的運算（正負數與數線、加減乘除、指數與科學記號）','第2章 分數的運算（因數倍數、分數四則、指數律）','第3章 一元一次方程式（以符號列式、解一元一次方程式、應用問題）'],
+          '南一':['第1章 數與數線（正負數、整數加減乘除、指數與科學記號）','第2章 標準分解式與分數運算（質因數分解、最大公因數與最小公倍數、分數運算）','第3章 一元一次方程式（式子的化簡、解方程式、應用問題）'],
+          '翰林':['第1章 數與數線（負數與數線、整數加減乘除、科學記號）','第2章 標準分解式與分數運算（因數與倍數、分數四則運算）','第3章 一元一次方程式（代數式化簡、解一元一次方程式、應用問題）']},
+    '下':{'康軒':['第1章 二元一次聯立方程式','第2章 直角坐標與二元一次方程式的圖形','第3章 比與比例式','第4章 一元一次不等式','第5章 統計圖表與資料分析','第6章 線對稱與三視圖'],
+          '南一':['第1章 二元一次聯立方程式','第2章 直角坐標與二元一次方程式的圖形','第3章 比例（比與比例式、正比與反比）','第4章 一元一次不等式','第5章 統計圖表與統計數據','第6章 生活中的幾何（垂直、線對稱與三視圖）'],
+          '翰林':['第1章 二元一次聯立方程式','第2章 直角坐標與二元一次方程式的圖形','第3章 比例（比與比例式、正反比）','第4章 一元一次不等式','第5章 統計圖表與資料分析','第6章 垂直、線對稱與三視圖']}
+  },
+  8:{
+    '上':{'康軒':['第1章 乘法公式與多項式','第2章 平方根與畢氏定理','第3章 因式分解','第4章 一元二次方程式','第5章 統計資料處理'],
+          '南一':['第1章 乘法公式與多項式','第2章 二次方根與畢氏定理','第3章 因式分解','第4章 一元二次方程式','第5章 統計資料處理'],
+          '翰林':['第1章 乘法公式與多項式','第2章 平方根與畢氏定理','第3章 因式分解','第4章 一元二次方程式','第5章 統計資料處理']},
+    '下':{'康軒':['第1章 數列與級數（等差數列、等差級數、等比數列）','第2章 函數（線型函數與圖形）','第3章 三角形的基本性質（內角和、尺規作圖、全等性質、邊角關係）','第4章 平行與四邊形'],
+          '南一':['第1章 等差數列與等比數列','第2章 幾何圖形與尺規作圖','第3章 三角形的基本性質（全等、中垂線與角平分線、邊角關係）','第4章 平行與四邊形'],
+          '翰林':['第1章 數列與級數','第2章 函數與其圖形','第3章 三角形的基本性質','第4章 平行與四邊形']}
+  },
+  9:{
+    '上':{'康軒':['第1章 相似形（連比、比例線段、相似多邊形與三角形）','第2章 圓形（點線圓位置關係、圓心角與圓周角）','第3章 幾何與證明（推理證明、外心、內心與重心）'],
+          '南一':['第1章 相似形與三角比','第2章 圓形（直線與圓、圓心角與圓周角）','第3章 推理證明與三角形的心（外心、內心、重心）'],
+          '翰林':['第1章 相似形（比例線段、相似三角形與應用）','第2章 圓形（點線圓關係、圓心角與圓周角）','第3章 幾何與證明（外心、內心、重心）']},
+    '下':{'康軒':['第1章 二次函數（圖形、最大最小值與應用）','第2章 統計與機率（四分位數、盒狀圖與機率）','第3章 立體圖形（角柱、圓柱、角錐與圓錐）'],
+          '南一':['第1章 二次函數','第2章 統計與機率','第3章 立體圖形'],
+          '翰林':['第1章 二次函數','第2章 統計與機率','第3章 立體幾何圖形']}
   }
-  return '';
+};
+function mathSubBarHtml(stg){
+  const gr=MATH_GR_MAP[stg];
+  if(!gr)return '';
+  const a=(arr,cur,fn)=>arr.map(x=>`<a class="${cur===x[0]?'on':''}" onclick="${fn}('${x[0]}')">${x[1]}</a>`).join('');
+  const sems=[['all','上下學期'],['上','上學期'],['下','下學期']];
+  const pubs=[['康軒','康軒版'],['南一','南一版'],['翰林','翰林版']];
+  const chBox=(()=>{
+    const data=MATH_CH[gr];if(!data)return '';
+    const list=(mSem==='all'?[['上學期',data['上'][mPub]],['下學期',data['下'][mPub]]]:[[mSem+'學期',data[mSem][mPub]]]);
+    return `<div class="card" style="padding:12px 14px;margin-bottom:10px;border-color:#38bdf866">
+      <div style="font-weight:bold;color:#38bdf8;font-size:.9rem;margin-bottom:6px">📘 ${esc(stg)}｜${esc(mPub)}版 課本章節對照</div>
+      ${list.map(([sn,chs])=>`<div style="margin-top:6px"><span class="qtag" style="margin-left:0;margin-right:6px">${sn}</span><span class="muted" style="line-height:1.75">${(chs||[]).map(c=>`<span style="display:inline-block;margin:2px 8px 2px 0;color:#e2e8f0">${esc(c)}</span>`).join('')}</span></div>`).join('')}
+    </div>`;
+  })();
+  return `<div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:6px 0 10px">
+    <div class="lvbar">學期：${a(sems,mSem,'mSemSet')}</div>
+    <div class="lvbar">出版社：${a(pubs,mPub,'mPubSet')}</div>
+  </div>${chBox}`;
 }
 
 window.renderSubj=function(s){
@@ -3743,7 +4001,7 @@ window.renderSubj=function(s){
       const subTxt=hasStg?`${useStg}・${SUBJ_DESC[cs]}`:`${stg}內容籌備中（點此可預習${useStg}內容）`;
       return `<div class="ufold" onclick="openCourse('${cs}','${useStg}')">
         <div class="ufold-l"><span class="ufold-ic">${ic}</span><div style="min-width:0"><div style="font-weight:bold;color:#f8fafc">${nm}${hasStg?'':' <span class="lv">預習'+useStg+'</span>'}</div><div class="muted" style="font-size:.78rem;margin-top:2px">${esc(subTxt)}</div></div></div>
-        <div class="ufold-r"><div>${items.length} 條・熟 ${done}</div><div class="cprog" style="width:76px;margin-top:4px;margin-left:auto"><div style="width:${pct}%"></div></div></div>
+        <div class="ufold-r"><div>熟練 ${pct}%</div><div class="cprog" style="width:76px;margin-top:4px;margin-left:auto"><div style="width:${pct}%"></div></div></div>
       </div>`;
     }).join('');
     h+=`<div class="ugroup">三科分科入口</div><div class="folders">${subRows}</div>`;
@@ -3825,7 +4083,7 @@ window.renderSubj=function(s){
           </div>
         </div>
         <div class="ufold-r">
-          <div>${tot} 條・熟 ${done}</div>
+          <div>熟練 ${pct}%</div>
           <div class="cprog" style="width:76px;margin-top:4px;margin-left:auto"><div style="width:${pct}%"></div></div>
         </div>
       </div>`;
