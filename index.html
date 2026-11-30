@@ -180,8 +180,7 @@ summary{color:#38bdf8;cursor:pointer;font-size:.85rem;font-weight:bold}
 .ssearch input{flex:1;min-width:180px}
 </style></head><body><noscript><p style="padding:24px;color:#f8fafc;line-height:1.7">此網站（傻T學習網）需要啟用 JavaScript 才能使用。請使用最新版 Chrome、Edge、Safari 或 Firefox 並開啟 JavaScript 後重新整理頁面。</p></noscript>
 
-<div id="auth"><div class="card ac"><div style="text-align:right"><button class="btn alt langBtn2" onclick="setLang()" style="padding:4px 10px">🌐 EN</button></div>
-<h2>傻T學習網</h2>
+<div id="auth"><div class="card ac"><h2>傻T學習網</h2>
 <button class="btn" style="padding:11px 14px;font-size:.95rem" onclick="guest()">🚀 先試試看（不用註冊）</button>
 <div class="muted" style="text-align:center;font-size:.78rem">想跨裝置保存進度再登入或註冊即可</div>
 <div class="tabs"><button class="tab on" id="tl" onclick="authTab('l')">登入</button><button class="tab" id="tr" onclick="authTab('r')">註冊</button></div>
@@ -197,7 +196,7 @@ summary{color:#38bdf8;cursor:pointer;font-size:.85rem;font-weight:bold}
 
 <div id="app">
 <div id="storeWarn" style="display:none;background:#7f1d1d;color:#fff;padding:6px 12px;font-size:.82rem;text-align:center">⚠️ 此瀏覽器無法儲存資料（可能是無痕模式或內嵌瀏覽器），關閉頁面後進度會消失。<button class="btn" style="padding:2px 10px;font-size:.76rem;margin-left:8px" onclick="exportData()">📥 立即匯出備份</button></div>
-<nav><div style="display:flex;gap:10px;align-items:center"><button class="btn alt" onclick="side()">☰ 選單</button><b onclick="go('home')">📜 傻T學習網</b><button class="btn alt" id="langBtn" onclick="setLang()" style="padding:4px 10px">🌐 EN</button></div>
+<nav><div style="display:flex;gap:10px;align-items:center"><button class="btn alt" onclick="side()">☰ 選單</button><b onclick="go('home')">📜 傻T學習網</b></div>
 <div class="badge"><button class="btn" id="devBk" style="display:none;padding:2px 8px" onclick="devBack()">↩ 返回開發者</button> <span class="coin-pill" style="cursor:pointer" onclick="go('shop')" title="點擊前往商店">🪙 <b id="navCoins">0</b></span><span id="who" style="display:inline-flex;align-items:center;gap:5px;vertical-align:middle"></span> <button class="btn" id="loBtn" style="padding:2px 8px;background:#ef4444;color:#fff" onclick="logout()">登出</button></div></nav>
 <div class="views">
 
@@ -287,10 +286,21 @@ summary{color:#38bdf8;cursor:pointer;font-size:.85rem;font-weight:bold}
 <div class="setPane" data-sp="pers" style="display:none">
   <div class="setSec" style="border-top:0;margin-top:0;padding-top:0">
     <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:2px">字體大小（80–160%）：<input type="number" class="in" id="fsR" min="80" max="160" step="5" value="100" onchange="uiFs(+this.value,true)" style="width:82px;padding:4px 8px"><span>%</span><b id="fsV" style="display:none">100%</b><button class="btn alt" onclick="uiFs(-5)">A−</button><button class="btn alt" onclick="uiFs(5)">A＋</button><button class="btn alt" onclick="uiFs(0)">重設</button></div>
+    <div style="margin-bottom:10px;padding-bottom:10px;border-bottom:1px solid #334155">
+      <label class="muted" style="display:block;margin-bottom:4px">🌐 介面語言（Language）</label>
+      <select class="in" id="langSel" onchange="setLang(this.value)" style="width:100%">
+        <option value="zh">繁體中文（台灣）</option>
+        <option value="en">English（英文）</option>
+        <option value="ja">日本語（日文）</option>
+        <option value="ko">한국어（韓文）</option>
+        <option value="es">Español（西班牙文）</option>
+        <option value="fr">Français（法文）</option>
+      </select>
+    </div>
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px;margin-top:10px">
-      <div><label class="muted" style="display:block;margin-bottom:4px">中文字體</label><select class="in" id="ffZh" onchange="uiFfPart('zh',this.value)" style="width:100%"><option value="notosans">思源黑體 (Noto Sans TC)</option><option value="notoserif">思源宋體 (Noto Serif TC)</option><option value="kai">霞鶩文楷 / 標楷體</option><option value="round">圓體 (Zen Maru Gothic)</option><option value="msjh">微軟正黑體</option><option value="pming">新細明體</option></select></div>
-      <div><label class="muted" style="display:block;margin-bottom:4px">英文字體</label><select class="in" id="ffEn" onchange="uiFfPart('en',this.value)" style="width:100%"><option value="arial">Arial</option><option value="calibri">Calibri</option><option value="times">Times New Roman</option><option value="georgia">Georgia</option><option value="roboto">Roboto</option><option value="courier">Courier New</option></select></div>
-      <div><label class="muted" style="display:block;margin-bottom:4px">數字字體</label><select class="in" id="ffNum" onchange="uiFfPart('num',this.value)" style="width:100%"><option value="consolas">Consolas（等寬數字）</option><option value="arial">Arial</option><option value="calibri">Calibri</option><option value="roboto">Roboto</option><option value="times">Times New Roman</option></select></div>
+      <div><label class="muted" style="display:block;margin-bottom:4px">中文字體（25 種）</label><select class="in" id="ffZh" onchange="uiFfPart('zh',this.value)" style="width:100%"><option value="notosans">思源黑體 (Noto Sans TC)</option><option value="notoserif">思源宋體 (Noto Serif TC)</option><option value="kai">霞鶩文楷 (LXGW WenKai TC)</option><option value="round">圓體 (Zen Maru Gothic)</option><option value="msjh">微軟正黑體 (Microsoft JhengHei)</option><option value="pming">新細明體 (PMingLiU)</option><option value="dfkai">標楷體 (DFKai-SB)</option><option value="mingliu">細明體 (MingLiU)</option><option value="pingfang">蘋方體 (PingFang TC)</option><option value="heititc">黑體-繁 (Heiti TC)</option><option value="songtitc">宋體-繁 (Songti TC)</option><option value="kaititc">楷體-繁 (Kaiti TC)</option><option value="yuanti">圓體-繁 (Yuanti TC)</option><option value="biaukai">華康標楷 (BiauKai)</option><option value="hiragino">冬青黑體 (Hiragino Sans)</option><option value="yugothic">游黑體 (Yu Gothic)</option><option value="yumincho">游明朝 (Yu Mincho)</option><option value="meiryo">微軟雅黑／Meiryo</option><option value="simhei">中易黑體 (SimHei)</option><option value="simsun">中易宋體 (SimSun)</option><option value="fangsong">仿宋體 (FangSong)</option><option value="kaiti_cn">中易楷體 (KaiTi)</option><option value="lisu">隸書體 (LiSu)</option><option value="youyuan">幼圓體 (YouYuan)</option><option value="monospace_zh">等寬黑體 (Noto Sans Mono)</option></select></div>
+      <div><label class="muted" style="display:block;margin-bottom:4px">英文字體（25 種）</label><select class="in" id="ffEn" onchange="uiFfPart('en',this.value)" style="width:100%"><option value="arial">Arial</option><option value="calibri">Calibri</option><option value="times">Times New Roman</option><option value="georgia">Georgia</option><option value="roboto">Roboto</option><option value="courier">Courier New</option><option value="verdana">Verdana</option><option value="tahoma">Tahoma</option><option value="trebuchet">Trebuchet MS</option><option value="helvetica">Helvetica</option><option value="segoe">Segoe UI</option><option value="cambria">Cambria</option><option value="garamond">Garamond</option><option value="palatino">Palatino Linotype</option><option value="bookman">Bookman Old Style</option><option value="century">Century Gothic</option><option value="candara">Candara</option><option value="optima">Optima</option><option value="futura">Futura</option><option value="impact">Impact</option><option value="comic">Comic Sans MS</option><option value="lucida">Lucida Sans Unicode</option><option value="consolas">Consolas</option><option value="monaco">Monaco</option><option value="menlo">Menlo</option></select></div>
+      <div><label class="muted" style="display:block;margin-bottom:4px">數字字體（25 種）</label><select class="in" id="ffNum" onchange="uiFfPart('num',this.value)" style="width:100%"><option value="consolas">Consolas（等寬數字）</option><option value="arial">Arial</option><option value="calibri">Calibri</option><option value="roboto">Roboto</option><option value="times">Times New Roman</option><option value="courier">Courier New（等寬）</option><option value="monaco">Monaco（等寬）</option><option value="menlo">Menlo（等寬）</option><option value="fira">Fira Code（等寬）</option><option value="jetbrains">JetBrains Mono（等寬）</option><option value="segoe">Segoe UI</option><option value="helvetica">Helvetica</option><option value="verdana">Verdana</option><option value="tahoma">Tahoma</option><option value="trebuchet">Trebuchet MS</option><option value="georgia">Georgia</option><option value="cambria">Cambria</option><option value="garamond">Garamond</option><option value="palatino">Palatino Linotype</option><option value="century">Century Gothic</option><option value="candara">Candara</option><option value="optima">Optima</option><option value="futura">Futura</option><option value="impact">Impact</option><option value="lucida">Lucida Console（等寬）</option></select></div>
     </div>
     <div class="box" id="uiPrev" style="margin-top:10px;line-height:1.8">預覽：<span class="pv-zh">臨渴掘井，不如未雨綢繆。</span> <span class="pv-en">The quick brown fox jumps over</span> <span class="pv-num">0123456789</span>。</div>
     <div id="uiPersStat" class="muted" style="margin-top:8px;font-size:.82rem">✅ 目前已套用全站設定</div>
@@ -1165,6 +1175,21 @@ U_CS('net',[
 ['網路層','IP 位址、子網路遮罩（CIDR）與 NAT','CIDR 以 /n 表示網路前綴長度；NAT 將私有 IP 對應至公有 IP 緩解 IPv4 位址不足','路由器依轉送表採最長前綴匹配（Longest Prefix Match）決定封包下一跳；動態路由協定含 OSPF 與 BGP。'],
 ['應用層','DNS 解析與 HTTP/HTTPS（TLS）','DNS 透過遞迴與迭代查詢將網域名稱轉為 IP；HTTPS 在 HTTP 下層加入 TLS 加密與伺服器身分驗證','HTTP/2 支援多工傳輸（Multiplexing），HTTP/3 則改基於 UDP 的 QUIC 協定進一步降低連線延遲。']
 ]);
+
+
+/* ===== 大學密碼學：補充架構圖（SVG）與比較表（tb）===== */
+(function(){
+  const addC=(id,tb,svg)=>{const k=KB.find(x=>x.id===id);if(!k)return;if(tb)k.tb=tb;if(svg)k.svg=svg};
+  addC('crypto2',[{cap:'常見雜湊演算法比較',head:['演算法','輸出位元','核心結構','安全現況'],rows:[['MD5','128-bit','Merkle-Damgård','❌ 已破解（碰撞攻擊）'],['SHA-1','160-bit','Merkle-Damgård','❌ 已不安全'],['SHA-256','256-bit','Merkle-Damgård','✅ 現行主流標準'],['SHA-3 (Keccak)','224–512-bit','海綿結構 (Sponge)','✅ NIST 標準'],['HMAC-SHA256','256-bit','金鑰＋雙層雜湊','✅ 訊息驗證首選']]}],null);
+  addC('crypto7',[{cap:'Feistel 網路 vs SPN 網路比較',head:['比較項目','Feistel 網路（如 DES）','SPN 網路（如 AES）'],rows:[['資料處理','拆成左右兩半，輪流運算並交換','整塊資料同時經過替換層與置換層'],['反函數需求','輪函數 F 不必可逆','每層運算（S-Box / 矩陣）皆須可逆'],['硬體電路','加解密可共用同一套電路（金鑰反序）','加密與解密通常需獨立反運算電路']]}],
+    `<svg viewBox="0 0 560 150" style="width:100%;max-width:560px;height:auto;display:block;margin:0 auto" xmlns="http://www.w3.org/2000/svg"><text x="130" y="18" fill="#f59e0b" font-size="12" font-weight="bold" text-anchor="middle">Feistel 網路（單輪）</text><rect x="40" y="28" width="70" height="24" rx="4" fill="#1e293b" stroke="#38bdf8"/><text x="75" y="44" fill="#e2e8f0" font-size="11" text-anchor="middle">L_i</text><rect x="150" y="28" width="70" height="24" rx="4" fill="#1e293b" stroke="#38bdf8"/><text x="185" y="44" fill="#e2e8f0" font-size="11" text-anchor="middle">R_i</text><rect x="105" y="68" width="50" height="24" rx="4" fill="#064e3b" stroke="#10b981"/><text x="130" y="84" fill="#6ee7b7" font-size="11" text-anchor="middle">F(R,K)</text><circle cx="75" cy="80" r="9" fill="#0f172a" stroke="#f59e0b"/><text x="75" y="84" fill="#f59e0b" font-size="12" text-anchor="middle">⊕</text><line x1="75" y1="52" x2="75" y2="71" stroke="#94a3b8" stroke-width="1.5"/><line x1="185" y1="52" x2="185" y2="80" stroke="#94a3b8" stroke-width="1.5"/><line x1="185" y1="80" x2="155" y2="80" stroke="#94a3b8" stroke-width="1.5"/><line x1="105" y1="80" x2="84" y2="80" stroke="#94a3b8" stroke-width="1.5"/><line x1="75" y1="89" x2="185" y2="116" stroke="#38bdf8" stroke-width="1.5"/><line x1="185" y1="80" x2="75" y2="116" stroke="#38bdf8" stroke-width="1.5"/><rect x="40" y="116" width="70" height="24" rx="4" fill="#1e293b" stroke="#38bdf8"/><text x="75" y="132" fill="#e2e8f0" font-size="11" text-anchor="middle">L_(i+1)=R_i</text><rect x="150" y="116" width="70" height="24" rx="4" fill="#1e293b" stroke="#38bdf8"/><text x="185" y="132" fill="#e2e8f0" font-size="11" text-anchor="middle">R_(i+1)</text><line x1="275" y1="10" x2="275" y2="145" stroke="#334155" stroke-dasharray="4 4"/><text x="420" y="18" fill="#f59e0b" font-size="12" font-weight="bold" text-anchor="middle">SPN 網路（如 AES）</text><rect x="330" y="28" width="180" height="22" rx="4" fill="#1e293b" stroke="#38bdf8"/><text x="420" y="43" fill="#e2e8f0" font-size="11" text-anchor="middle">1. Key Mixing（⊕ 輪金鑰）</text><rect x="330" y="64" width="180" height="22" rx="4" fill="#064e3b" stroke="#10b981"/><text x="420" y="79" fill="#6ee7b7" font-size="11" text-anchor="middle">2. S-Box 替換層（非線性混淆）</text><rect x="330" y="100" width="180" height="22" rx="4" fill="#1e3a8a" stroke="#60a5fa"/><text x="420" y="115" fill="#bfdbfe" font-size="11" text-anchor="middle">3. P-Box 置換層（線性擴散）</text><line x1="420" y1="50" x2="420" y2="64" stroke="#94a3b8" stroke-width="1.5"/><line x1="420" y1="86" x2="420" y2="100" stroke="#94a3b8" stroke-width="1.5"/></svg>`);
+  addC('crypto9',[{cap:'區塊加密工作模式比較',head:['模式','需 IV / Nonce','平行加密','錯誤擴散','完整性驗證'],rows:[['ECB','否','✅ 可','1 塊','❌ 無（外洩輪廓）'],['CBC','需隨機 IV','❌ 不可（解密可）','2 塊','❌ 須另加 MAC'],['CTR','需唯一 Nonce','✅ 可','僅 1 bit','❌ 須另加 MAC'],['GCM (AEAD)','需唯一 Nonce','✅ 可','不擴散','✅ 內建 GMAC']]}],null);
+  addC('crypto11',null,
+    `<svg viewBox="0 0 560 95" style="width:100%;max-width:560px;height:auto;display:block;margin:0 auto" xmlns="http://www.w3.org/2000/svg"><text x="280" y="16" fill="#f59e0b" font-size="12" font-weight="bold" text-anchor="middle">AES 單輪運算資料流（128-bit State）</text><rect x="10" y="32" width="110" height="40" rx="6" fill="#1e293b" stroke="#38bdf8"/><text x="65" y="50" fill="#38bdf8" font-size="11" font-weight="bold" text-anchor="middle">SubBytes</text><text x="65" y="64" fill="#94a3b8" font-size="9" text-anchor="middle">S-Box 非線性替換</text><line x1="120" y1="52" x2="145" y2="52" stroke="#f59e0b" stroke-width="2"/><rect x="145" y="32" width="110" height="40" rx="6" fill="#1e293b" stroke="#10b981"/><text x="200" y="50" fill="#34d399" font-size="11" font-weight="bold" text-anchor="middle">ShiftRows</text><text x="200" y="64" fill="#94a3b8" font-size="9" text-anchor="middle">列循環左移</text><line x1="255" y1="52" x2="280" y2="52" stroke="#f59e0b" stroke-width="2"/><rect x="280" y="32" width="115" height="40" rx="6" fill="#1e293b" stroke="#a78bfa"/><text x="337" y="50" fill="#c4b5fd" font-size="11" font-weight="bold" text-anchor="middle">MixColumns</text><text x="337" y="64" fill="#94a3b8" font-size="9" text-anchor="middle">GF(2⁸) 矩陣擴散</text><line x1="395" y1="52" x2="420" y2="52" stroke="#f59e0b" stroke-width="2"/><rect x="420" y="32" width="130" height="40" rx="6" fill="#1e293b" stroke="#f59e0b"/><text x="485" y="50" fill="#fbbf24" font-size="11" font-weight="bold" text-anchor="middle">AddRoundKey</text><text x="485" y="64" fill="#94a3b8" font-size="9" text-anchor="middle">與輪金鑰 XOR</text></svg>`);
+  addC('crypto12',[{cap:'AES 硬體電路架構取捨（面積 vs 吞吐量）',head:['架構類型','S-Box 數量','每塊週期數','適用場景'],rows:[['Compact（資源共享）','1 個','數百 T','極小面積 IoT／智慧卡'],['On-the-fly（標準迭代）','16 + 4 個','11 T','一般嵌入式與平衡設計'],['Full Unloop Pipeline','160+ 個（11 級展開）','1 T / 塊','高速網路骨幹與雲端加速卡']]}],null);
+  addC('crypto13',[{cap:'對稱式加密 vs 非對稱式加密比較',head:['比較項目','對稱式（AES / ChaCha）','非對稱式（RSA / ECC）'],rows:[['金鑰數量','加解密共用 1 把密鑰','公鑰＋私鑰成對使用'],['運算速度','極快（適合大量資料）','較慢（適合金鑰交換與簽章）'],['金鑰配送','需安全通道預先共享','公鑰可公開，解決配送難題'],['數位簽章','無法提供不可否認性','✅ 支援數位簽章與不可否認性']]}],null);
+  addC('crypto17',[{cap:'實作攻擊類型與硬體防護對策',head:['攻擊類別','代表手法','核心原理','常見硬體防護'],rows:[['主動攻擊','故障注入（電源毛刺／雷射）','誘發運算錯誤反推金鑰','冗餘比對、感測器偵測'],['被動側通道','SPA / DPA 功耗分析','統計晶片電流波形與漢明重量','遮罩（Masking）、隱藏（Hiding）'],['時間側通道','Timing Attack','量測分支與快取執行時間差','常數時間（Constant-Time）實作']]}],null);
+})();
 
 /* 規則：知識點 id 一經發布就不可更動或重用（使用者進度以 id 儲存）。
    新增數學知識點請用新的號碼，並直接寫 cat（章節名）與 lv（AB/A/B/J）欄位，不要再依賴編號區間。
@@ -2191,7 +2216,7 @@ function lvBars(){const top=PFC?(PFC.stage==='高中'?[['all','全部'],['H','�
 const T7=[['數與量','數的概念與計量。','🔢'],['空間與形狀','幾何圖形與空間概念。','🔷'],['坐標幾何','幾何與代數坐標的結合。','📍'],['關係','國小階段專用的規律與對應關係。','🔗'],['代數','國、高中發展的代數運算與方程式。','➗'],['函數','國、高中發展的函數概念。','📈'],['資料與不確定性','統計、機率與數據解讀。','🎲']];
 const T3=[['離散數學','研究可數、不連續的對象：整數、數列、計數與圖。','🔢'],['結構','研究數系與運算的規則：代數、多項式、矩陣與線性代數。','🧩'],['空間','研究形狀、位置與坐標：幾何、向量、圓錐曲線與三角。','🔷'],['應用數學','把數學用在資料與現實問題：機率、統計、規劃與計量。','🛠️'],['變化','研究函數與連續變化：函數、指數對數、極限與微積分。','📈'],['基礎與哲學','研究數學本身的根基：邏輯、集合、證明、公理化與數學哲學。','🏛️']];
 const T7AREA={'數與量':0,'關係':0,'代數':0,'空間與形狀':1,'坐標幾何':1,'函數':2,'資料與不確定性':2};
-const mMode=()=>{const stg=typeof getSubjStage==='function'?getSubjStage('math'):PFS;return stg==='大學'?3:(['國小','國中','高中'].includes(stg)?7:3)};
+const mMode=()=>0;
 const mThemes=()=>mMode()===7?T7:T3;
 let _mid=null;
 function t7(k){let b=k;if(k.s==='mex'){if(!_mid){_mid=new Map();KB.forEach(x=>{if(x.s==='math')_mid.set(x.id,x)})}b=_mid.get(k.fid||(k.fids||[])[0])||k}
@@ -2613,7 +2638,7 @@ function chatTab(m){cMode=m;cSig='';chatStop();
  $('annBox').style.display=m=='pub'&&$('annBox').textContent?'block':'none';
  const pn=$('pubNote');pn.style.display=(m=='adm'||m=='fb')?'none':'block';
  if(m=='fb'){fbR=0;$('fbTx').value='';$('fbMsg').textContent='';fbStars();return}
- pn.textContent=m=='pub'?(CHAT_API?'公開大廳：所有使用者都看得到，請友善發言。':'此大廳的訊息只存在這台裝置的瀏覽器，不會傳給其他人。'):(srv()?'客服信件只有你與管理員看得到，管理員回覆後會顯示在這裡。':'尚未連線客服，目前為自動回覆。');
+ pn.textContent=m=='pub'?(CHAT_API?'':'此大廳的訊息只存在這台裝置的瀏覽器，不會傳給其他人。'):(srv()?'':'尚未連線客服，目前為自動回覆。');
  if(m=='adm')renderAdm();else renderChat();
  if(CHAT_API){poll();cTimer=setInterval(poll,5000)}}
 async function poll(){if(!CHAT_API||document.hidden||!user)return;
@@ -3068,7 +3093,7 @@ if(!SS.getItem('cv')){SS.setItem('cv','1');cloudVisit('visit')}
 window.admUser=async function(q,a){const u=decodeURIComponent(q),T={mute:['禁言','admin_set_muted',{p_on:true}],unmute:['解除禁言','admin_set_muted',{p_on:false}],ban:['停權（禁止登入並禁言）','admin_ban',{p_on:true}],unban:['解除停權','admin_ban',{p_on:false}],kick:['永久刪除帳號與所有資料（無法復原）','admin_kick',{}]}[a];
  if(!isDev()||!T||!(await uiConfirm('確定要對「'+u+'」執行：'+T[0]+'？')))return;
  const r=await sb.rpc(T[1],Object.assign({p_username:u},T[2]));alert(r.error?'操作失敗：'+r.error.message:'已完成：'+T[0]);renderDev()};
-const DV={af:{user:null,type:'all',who:'all',days:1,q:''},sp:null,sel:null,draft:'',ac:null,tab:'ov',q:'',f:'all',fr:'all',auto:true,t:0,ts:0,d:null,v:null,e:'',coins:{},allUsers:null,logMeta:{},allActs:[],viewUser:null,expActs:{},techOpen:false,busy:false};
+const DV={af:{user:null,type:'all',who:'all',days:1,q:''},sp:null,sel:null,draft:'',ac:null,tab:'ov',q:'',f:'all',fr:'all',range:'14d',selDay:null,auto:true,t:0,ts:0,d:null,v:null,e:'',coins:{},allUsers:null,logMeta:{},allActs:[],viewUser:null,expActs:{},techOpen:false,busy:false};
 const dvT=ms=>new Date(ms).toLocaleTimeString();
 const dvFmtDT=iso=>{if(!iso)return '—';try{const d=new Date(iso);return isNaN(d)?String(iso).slice(0,16):`${d.getMonth()+1}/${d.getDate()} ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`}catch(e){return '—'}};
 function dvSerialMap(list){
@@ -3077,15 +3102,30 @@ function dvSerialMap(list){
   sorted.forEach((u,i)=>{m[u.id||u.username]='#'+String(i+1).padStart(4,'0')});
   return m;
 }
+function dvUserExtra(u){
+  let av=u.avatar||u.av||'',bday=u.bday||u.birthday||'',email=u.email||'';
+  try{
+    const lu=users()[u.username];
+    if(lu){
+      if(!av&&lu.av)av=lu.av;
+      if(!bday&&lu.pf&&lu.pf.bday)bday=lu.pf.bday;
+      if(!email&&lu.email)email=lu.email;
+    }
+  }catch(e){}
+  return {av:av||'av1',bday:bday||'未填',email:email||'未填'};
+}
 async function dvLoad(silent){
  if(DV.busy)return;DV.busy=true;
  try{
   DV.e='';const r=await sb.rpc('admin_stats');if(r.error){DV.e=r.error.message;DV.d=null}else DV.d=r.data;
-  const since=new Date(Date.now()-14*864e5).toISOString().slice(0,10),v=await sb.from('visits').select('vid,day,kind').gte('day',since).order('day',{ascending:false}).limit(2000);
+  const daysMap={'7d':7,'30d':30,'90d':90,'365d':365};
+  const span=daysMap[DV.range]||30;
+  const since=new Date(Date.now()-span*864e5).toISOString().slice(0,10),v=await sb.from('visits').select('vid,day,kind').gte('day',since).order('day',{ascending:false}).limit(5000);
   DV.v=v.error?{err:v.error.message}:{rows:v.data};
   const sp=await sb.from('support_msgs').select('id,user_id,nick,body,from_admin').order('id',{ascending:false}).limit(400);DV.sp=sp.error?{err:sp.error.message}:{rows:sp.data.reverse()};
   try{
-    const pr=await sb.from('profiles').select('id,username,nick,stage,grade,is_admin,muted,banned,created_at').order('created_at',{ascending:false}).range(0,9999);
+    let pr=await sb.from('profiles').select('id,username,nick,stage,grade,is_admin,muted,banned,created_at,avatar,bday,email').order('created_at',{ascending:false}).range(0,9999);
+    if(pr.error)pr=await sb.from('profiles').select('id,username,nick,stage,grade,is_admin,muted,banned,created_at').order('created_at',{ascending:false}).range(0,9999);
     if(!pr.error&&Array.isArray(pr.data)&&pr.data.length)DV.allUsers=pr.data;
   }catch(e){}
   try{
@@ -3113,7 +3153,7 @@ async function dvLoad(silent){
     }
   }catch(e){}
   DV.ts=Date.now();
-  const busyUI=silent&&(DV.techOpen||DV.viewUser||(document.activeElement&&$('v-dev').contains(document.activeElement)&&/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName)));
+  const busyUI=silent&&(DV.techOpen||DV.viewUser||DV.selDay||(document.activeElement&&$('v-dev').contains(document.activeElement)&&/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName)));
   if(!busyUI){
     dvDraw();
   }else if($('dvTs')){$('dvTs').textContent='⚡ 0.001秒同步・'+dvT(DV.ts)}
@@ -3164,7 +3204,8 @@ window.dvSetCoins=async function(uname,uid0,val){
   if(okCloud||okLocal)showErr(`🪙 已將「${uname}」金幣設為 ${n}`);
   else showErr(`⚠️ 無法更新「${uname}」的金幣（請確認 Supabase RLS 權限）`);
 };
-window.dvSet=(k,v)=>{DV[k]=v;if(k==='tab')DV.viewUser=null;dvDraw()};
+window.dvSet=(k,v)=>{DV[k]=v;if(k==='tab')DV.viewUser=null;if(k==='range'){DV.selDay=null;dvLoad(false);return}dvDraw()};
+window.dvPickDay=day=>{DV.selDay=(DV.selDay===day?null:day);dvDraw()};
 window.dvStartLoop=()=>{clearInterval(DV.t);DV.t=setInterval(()=>{const e=$('v-dev');if(!document.hidden&&e&&e.style.display==='block'&&isDev())dvLoad(true)},1)};
 window.dvAuto=on=>{DV.auto=on;if(on)dvStartLoop();else clearInterval(DV.t)};
 window.dvResend=()=>{cloudVisit('visit');setTimeout(()=>dvLoad(false),1200)};
@@ -3180,7 +3221,7 @@ function dvUserDetailPage(){
   const smap=dvSerialMap(rawList);
   const u=rawList.find(x=>(x.id||x.username)===DV.viewUser);
   if(!u)return `<div class="card"><button class="btn alt" onclick="dvCloseUser()">← 返回使用者列表</button><div class="muted" style="margin-top:10px">找不到該使用者</div></div>`;
-  const rowKey=u.id||u.username,uid0=u.id||'',serial=smap[rowKey]||'#----',cn=dvUserCoins(u);
+  const rowKey=u.id||u.username,uid0=u.id||'',serial=smap[rowKey]||'#----',cn=dvUserCoins(u),ex=dvUserExtra(u);
   const k=encodeURIComponent(u.username).replace(/'/g,'%27');
   const lm=(uid0&&DV.logMeta[uid0])||(u.nick&&DV.logMeta['n:'+u.nick])||{};
   const waitIds=new Set((c.list||[]).filter(x=>!x.from_admin).map(x=>x.user_id));
@@ -3200,11 +3241,15 @@ function dvUserDetailPage(){
       <button class="btn alt" onclick="dvCloseUser()">← 返回使用者列表</button>
       <span class="qtag" style="margin:0">流水編碼 ${serial}</span>
     </div>
-    <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:10px 12px;background:#0f172a;border-radius:8px;border:1px solid #334155">
-      <div>
-        <div style="font-size:1.1rem;font-weight:bold">${esc(u.nick)}${u.is_admin?' 👑 開發者':''}${u.banned?' 🚫 停權':u.muted?' 🔇 禁言':''}</div>
-        <div class="muted" style="margin-top:4px">帳號：${esc(u.username)}・階段：${esc(u.stage||'未填')}${u.grade?' '+esc(u.grade)+'年級':''}</div>
-        <div class="muted" style="margin-top:2px">註冊：${esc(String(u.created_at).slice(0,16).replace('T',' '))}・最後登入：${esc(dvFmtDT(lm.in))}・最後登出：${esc(dvFmtDT(lm.out))}</div>
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:12px;background:#0f172a;border-radius:8px;border:1px solid #334155">
+      <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
+        ${avHtml(ex.av,52)}
+        <div>
+          <div style="font-size:1.1rem;font-weight:bold">${esc(u.nick)}${u.is_admin?' 👑 開發者':''}${u.banned?' 🚫 停權':u.muted?' 🔇 禁言':''}</div>
+          <div class="muted" style="margin-top:4px">帳號：${esc(u.username)}・階段：${esc(u.stage||'未填')}${u.grade?' '+esc(u.grade)+'年級':''}</div>
+          <div class="muted" style="margin-top:2px">🎂 生日：${esc(ex.bday)}・✉️ 信箱：${esc(ex.email)}</div>
+          <div class="muted" style="margin-top:2px">註冊：${esc(String(u.created_at).slice(0,16).replace('T',' '))}・最後登入：${esc(dvFmtDT(lm.in))}・最後登出：${esc(dvFmtDT(lm.out))}</div>
+        </div>
       </div>
       <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
         ${coinEd}
@@ -3230,13 +3275,13 @@ function dvUsers(){
  const L=rawList.filter(u=>{
    if(!(DV.f==='all'||(DV.f==='admin'&&u.is_admin)||(DV.f==='muted'&&u.muted)||(DV.f==='banned'&&u.banned)))return false;
    if(!q)return true;
-   const serial=(smap[u.id||u.username]||'').toLowerCase();
-   if(((u.nick||'')+' '+(u.username||'')+' '+serial).toLowerCase().includes(q))return true;
+   const serial=(smap[u.id||u.username]||'').toLowerCase(),ex=dvUserExtra(u);
+   if(((u.nick||'')+' '+(u.username||'')+' '+serial+' '+ex.email+' '+ex.bday).toLowerCase().includes(q))return true;
    return actMatch(u).length>0;
  });
  const waitIds=new Set((c.list||[]).filter(x=>!x.from_admin).map(x=>x.user_id));
  return `<div class="muted" style="margin:6px 0">共 ${L.length} / ${rawList.length} 位使用者（點選任一列進入獨立詳細頁查看動作紀錄）</div>`+(L.map(u=>{
-  const k=encodeURIComponent(u.username).replace(/'/g,'%27'),uid0=u.id||'',rowKey=uid0||u.username,serial=smap[rowKey]||'#----',cn=dvUserCoins(u),hasWait=uid0&&waitIds.has(uid0);
+  const k=encodeURIComponent(u.username).replace(/'/g,'%27'),uid0=u.id||'',rowKey=uid0||u.username,serial=smap[rowKey]||'#----',cn=dvUserCoins(u),ex=dvUserExtra(u),hasWait=uid0&&waitIds.has(uid0);
   const lm=(uid0&&DV.logMeta[uid0])||(u.nick&&DV.logMeta['n:'+u.nick])||{};
   const b=(a,x)=>`<button class="btn alt" style="padding:2px 7px;font-size:.74rem" onclick="event.stopPropagation();admUser('${k}','${a}')">${x}</button>`;
   const chatBtn=uid0?`<button class="btn blue" style="padding:2px 7px;font-size:.74rem;min-width:60px" onclick="event.stopPropagation();dvSupOpen('${esc(uid0)}')">${hasWait?'🔴 ':''}💬 客服</button>`:`<span style="display:inline-block;min-width:60px"></span>`;
@@ -3249,10 +3294,11 @@ function dvUsers(){
   const nkEsc=esc(u.nick||'').replace(/'/g,"&#39;");
   return `<div class="box" style="cursor:pointer;padding:7px 10px" onclick="dvOpenUser('${esc(rowKey)}','${esc(uid0)}','${nkEsc}')">
     <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap">
-      <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;min-width:0;flex:1">
+      <div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap;min-width:0;flex:1">
         <span class="muted" style="font-family:Consolas,monospace;font-size:.74rem;color:#38bdf8">${serial}</span>
+        ${avHtml(ex.av,26)}
         <b>${esc(u.nick)}</b>${u.is_admin?' 👑':''}${u.banned?' 🚫':u.muted?' 🔇':''}
-        <span class="muted" style="font-size:.76rem">${esc(u.username)}・${esc(u.stage||'未填')}${u.grade?' '+esc(u.grade)+'年級':''}・註冊 ${esc(String(u.created_at).slice(0,10))}・登入 ${esc(dvFmtDT(lm.in))}・登出 ${esc(dvFmtDT(lm.out))}</span>
+        <span class="muted" style="font-size:.75rem">${esc(u.username)}・🎂 ${esc(ex.bday)}・✉️ ${esc(ex.email)}・註冊 ${esc(String(u.created_at).slice(0,10))}・登入 ${esc(dvFmtDT(lm.in))}</span>
       </div>
       <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:flex-end">
         ${coinEd}
@@ -3269,25 +3315,63 @@ function dvDraw(){const V=$('v-dev');if(!V||!isDev())return;const d=DV.d,spN=DV.
  let h=`<div class="tabs" style="align-items:center">${tabs.map(x=>`<button class="tab${DV.tab===x[0]?' on':''}" onclick="dvSet('tab','${x[0]}')">${x[1]}</button>`).join('')}<span id="dvTs" class="muted" style="margin-left:auto;font-size:.75rem">⚡ 0.001秒同步${DV.ts?'・'+dvT(DV.ts):''}</span></div>`;
  if(!d){V.innerHTML=h+`<div class="card">🔴 讀取失敗：${esc(DV.e)}</div>`;return}
  if(DV.tab==='ov'){
-  const dl=d.daily||[],td=dl.length?dl[dl.length-1].n:0,yd=dl.length>1?dl[dl.length-2].n:0,df=td-yd,stages=d.stages||[],tot=stages.reduce((a,x)=>a+x.n,0)||1;
+  const rMap={'7d':[7,'近一周'],'30d':[30,'近一月'],'90d':[90,'近一季'],'365d':[365,'近一年']};
+  if(!rMap[DV.range])DV.range='7d';
+  const [span,spanLbl]=rMap[DV.range];
+  const byDay={};
+  (d.daily||[]).forEach(x=>{byDay[String(x.day).slice(0,10)]=x.n});
+  const vr=DV.v&&DV.v.rows;
+  if(Array.isArray(vr)){
+    const vSets={};
+    vr.forEach(r=>{const dy=String(r.day).slice(0,10);(vSets[dy]=vSets[dy]||new Set()).add(r.vid)});
+    Object.keys(vSets).forEach(dy=>{byDay[dy]=Math.max(byDay[dy]||0,vSets[dy].size)});
+  }
+  const dayLogins={};
+  (DV.allActs||[]).forEach(r=>{
+    const dy=String(r.created_at||'').slice(0,10);if(!dy)return;
+    (dayLogins[dy]=dayLogins[dy]||[]).push(r);
+  });
+  const dl=[];
+  for(let i=span-1;i>=0;i--){
+    const dy=new Date(Date.now()-i*864e5).toISOString().slice(0,10);
+    dl.push({day:dy,n:byDay[dy]||0});
+  }
+  const td=dl.length?dl[dl.length-1].n:0,yd=dl.length>1?dl[dl.length-2].n:0,df=td-yd,stages=d.stages||[],tot=stages.reduce((a,x)=>a+x.n,0)||1;
   const regCnt=(DV.allUsers&&DV.allUsers.length)?DV.allUsers.length:(d.registered!=null?d.registered:0);
   const gstCnt=d.guests!=null?d.guests:0, visCnt=d.visitors!=null?d.visitors:0, fbCnt=(d.feedback||[]).length;
   const mx=Math.max(1,...dl.map(x=>x.n));
   const yTicks=mx<=1?[mx,0]:[mx,Math.round(mx/2),0];
-  const vr=DV.v&&DV.v.rows,devs=vr?new Set(vr.map(r=>r.vid)).size:null,bad=visLog.filter(x=>!x.ok),prob=DV.e?'統計功能讀取失敗：'+esc(DV.e):bad.length?'這台裝置的訪客紀錄送出失敗：'+esc(bad[bad.length-1].msg):'';
+  const devs=vr?new Set(vr.map(r=>r.vid)).size:null,bad=visLog.filter(x=>!x.ok),prob=DV.e?'統計功能讀取失敗：'+esc(DV.e):bad.length?'這台裝置的訪客紀錄送出失敗：'+esc(bad[bad.length-1].msg):'';
+  const dayDetailHtml=(()=>{
+    if(!DV.selDay)return '';
+    const acts=dayLogins[DV.selDay]||[];
+    const byU={};
+    acts.forEach(r=>{const nm=r.nick||r.user_id||'未知';(byU[nm]=byU[nm]||[]).push(r)});
+    const uKeys=Object.keys(byU);
+    return `<div class="box" style="margin-top:10px;border-color:#f59e0b">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px"><b>📅 ${esc(DV.selDay)} 詳細登入與活動紀錄（${uKeys.length} 位帳號，${acts.length} 筆紀錄）</b><button class="btn alt" style="padding:2px 8px;font-size:.74rem" onclick="dvPickDay('${esc(DV.selDay)}')">✕ 關閉</button></div>
+      ${uKeys.length?uKeys.map(nm=>`<div style="padding:4px 0;border-bottom:1px solid #1e293b;font-size:.8rem"><b>${esc(nm)}</b>（${byU[nm].length} 筆）：${byU[nm].slice(0,5).map(r=>{const a=(typeof ACT!=='undefined'&&ACT[r.action])||['•',r.action];return `${String(r.created_at).slice(11,16)} ${a[1]}`}).join('、')}</div>`).join(''):'<div class="muted">該日無登入帳號紀錄（可能僅有未登入訪客）</div>'}
+    </div>`;
+  })();
   h+=`<div class="card"><h3>總覽</h3><div style="display:flex;gap:8px;flex-wrap:wrap">${kp(td,'今日瀏覽人數','#f59e0b',(df>=0?'▲ +':'▼ ')+df+' 較昨日')}${kp(regCnt,'註冊帳號','#38bdf8','訪客 '+gstCnt+'・累計裝置 '+visCnt)}${kp(d.avg==null?'—':d.avg,'平均滿意度','#34d399',fbCnt+' 則回饋')}${kp(regCnt+gstCnt,'使用者總人數','#a78bfa','註冊 ＋ 訪客')}</div></div>
-  <div class="card"><h3>近 14 天每日瀏覽人數</h3><div class="muted" style="margin-bottom:8px">最高 ${mx} 人／日</div>
+  <div class="card">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px">
+      <h3 style="margin:0">${spanLbl}每日瀏覽人數</h3>
+      <div class="qchips">${chip('range','7d','一周',DV.range)}${chip('range','30d','一月',DV.range)}${chip('range','90d','一季',DV.range)}${chip('range','365d','一年',DV.range)}</div>
+    </div>
+    <div class="muted" style="margin-bottom:8px">最高 ${mx} 人／日（滑鼠移至長條查看登入者，點擊展開詳細紀錄）</div>
     <div style="display:flex;align-items:stretch;gap:8px">
       <div class="muted" style="width:32px;height:120px;margin-top:16px;display:flex;flex-direction:column;justify-content:space-between;text-align:right;font-size:.7rem;padding-right:5px;border-right:1px solid #475569">${yTicks.map(t=>`<span style="line-height:1">${t}</span>`).join('')}</div>
-      <div style="flex:1;min-width:0">
-        <div style="display:flex;align-items:flex-end;gap:4px;height:136px;padding-top:16px;border-bottom:1px solid #475569;box-sizing:border-box">${dl.map((x,i)=>{const bh=x.n>0?Math.max(4,Math.round(x.n/mx*120)):0;return `<div style="flex:1;height:120px;display:flex;flex-direction:column;justify-content:flex-end;align-items:center"><span class="muted" style="font-size:.65rem;line-height:14px;margin-bottom:2px">${x.n}</span><div title="${esc(String(x.day))}：${x.n} 人" style="width:100%;background:${i===dl.length-1?'#f59e0b':'#38bdf8'};height:${bh}px;border-radius:2px 2px 0 0"></div></div>`}).join('')}</div>
-        <div style="display:flex;gap:4px;margin-top:4px">${dl.map(x=>`<div style="flex:1;text-align:center;font-size:.62rem" class="muted">${esc(String(x.day).slice(-5))}</div>`).join('')}</div>
+      <div style="flex:1;min-width:0;overflow-x:auto">
+        <div style="display:flex;align-items:flex-end;gap:${span>30?1:4}px;height:136px;padding-top:16px;border-bottom:1px solid #475569;box-sizing:border-box;min-width:${span>30?span*8:0}px">${dl.map((x,i)=>{const bh=x.n>0?Math.max(4,Math.round(x.n/mx*120)):0;const who=[...new Set((dayLogins[x.day]||[]).map(r=>r.nick||r.user_id||'未知'))];const tip=`${x.day}：${x.n} 人`+(who.length?`\n登入者：${who.join('、')}`:'\n登入者：無');return `<div onclick="dvPickDay('${esc(x.day)}')" title="${esc(tip)}" style="flex:1;height:120px;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;cursor:pointer"><span class="muted" style="font-size:.6rem;line-height:14px;margin-bottom:2px">${span<=30?x.n:''}</span><div style="width:100%;background:${DV.selDay===x.day?'#10b981':(i===dl.length-1?'#f59e0b':'#38bdf8')};height:${bh}px;border-radius:2px 2px 0 0"></div></div>`}).join('')}</div>
+        <div style="display:flex;gap:${span>30?1:4}px;margin-top:4px;min-width:${span>30?span*8:0}px">${dl.map((x,i)=>`<div style="flex:1;text-align:center;font-size:.58rem" class="muted">${(span<=14||i%Math.ceil(span/10)===0||i===dl.length-1)?esc(String(x.day).slice(-5)):''}</div>`).join('')}</div>
       </div>
     </div>
+    ${dayDetailHtml}
   </div>
   <div class="card"><h3>學習階段分布</h3>${stages.map(x=>{const lb=x.k||x.stage||'未填';return `<div style="display:flex;align-items:center;gap:8px;margin:4px 0"><span style="width:68px" class="muted">${esc(lb)}</span><div style="flex:1;background:#0f172a;border-radius:4px;height:16px"><div style="width:${Math.round(x.n/tot*100)}%;height:100%;background:#38bdf8;border-radius:4px"></div></div><span class="muted" style="width:76px;text-align:right">${x.n}（${Math.round(x.n/tot*100)}%）</span></div>`}).join('')||'<div class="muted">尚無資料</div>'}</div>
-  <div class="card"><h3>${prob?'⚠️ 系統檢查：有問題需處理':'✅ 系統檢查：一切正常'}</h3><div class="box" style="border-color:${prob?'#ef4444':'#34d399'};line-height:1.7">${prob||'這台裝置的訪客紀錄有成功送到雲端'+(devs!=null?'，雲端近 14 天共記錄到 <b>'+devs+'</b> 台不同裝置':'')+'。'}</div>
-  <details style="margin-top:8px"${DV.techOpen?' open':''} ontoggle="DV.techOpen=this.open"><summary style="cursor:pointer;color:#94a3b8">技術細節</summary><div class="box">admin_stats：${DV.e?'🔴 '+esc(DV.e):'🟢 正常'}</div><div class="box">visits：${DV.v&&DV.v.err?'🔴 '+esc(DV.v.err):'🟢 正常（近 14 天 '+(vr?vr.length:0)+' 筆）'}</div><div class="cfg" style="margin:6px 0 0"><button class="btn alt" onclick="dvResend()">🔄 再送一次訪客測試</button></div></details></div>`
+  <div class="card"><h3>${prob?'⚠️ 系統檢查：有問題需處理':'✅ 系統檢查：一切正常'}</h3><div class="box" style="border-color:${prob?'#ef4444':'#34d399'};line-height:1.7">${prob||'這台裝置的訪客紀錄有成功送到雲端'+(devs!=null?'，雲端近期共記錄到 <b>'+devs+'</b> 台不同裝置':'')+'。'}</div>
+  <details style="margin-top:8px"${DV.techOpen?' open':''} ontoggle="DV.techOpen=this.open"><summary style="cursor:pointer;color:#94a3b8">技術細節</summary><div class="box">admin_stats：${DV.e?'🔴 '+esc(DV.e):'🟢 正常'}</div><div class="box">visits：${DV.v&&DV.v.err?'🔴 '+esc(DV.v.err):'🟢 正常（區間內 '+(vr?vr.length:0)+' 筆）'}</div><div class="cfg" style="margin:6px 0 0"><button class="btn alt" onclick="dvResend()">🔄 再送一次訪客測試</button></div></details></div>`
  }
  if(DV.tab==='fb'){const L=(d.feedback||[]).filter(x=>DV.fr==='all'||String(x.rating)===DV.fr);
   h+=`<div class="card"><h3>意見回饋</h3><div class="qchips">${chip('fr','all','全部',DV.fr)}${[5,4,3,2,1].map(n=>chip('fr',String(n),n+' ★',DV.fr)).join('')}</div>${L.map(x=>`<div class="box"><b style="color:#f59e0b">${st5(x.rating)}</b> <span class="qtag">${esc(x.category)}</span> <b>${esc(x.nick)}</b> <span class="muted">${esc(String(x.created_at).slice(0,16).replace('T',' '))}</span><div style="margin-top:4px;white-space:pre-wrap">${esc(x.body)}</div></div>`).join('')||'<div class="muted">沒有符合的回饋</div>'}</div>`}
@@ -3297,7 +3381,7 @@ function dvDraw(){const V=$('v-dev');if(!V||!isDev())return;const d=DV.d,spN=DV.
   }else if(DV.viewUser){
     h+=dvUserDetailPage();
   }else{
-    h+=`<div class="card"><h3>👥 使用者</h3><input class="in" style="width:100%;margin-bottom:8px" placeholder="🔍 搜尋流水編碼、暱稱、帳號或動作紀錄（如：#0001、登入、測驗）" value="${esc(DV.q)}" oninput="DV.q=this.value;$('dvUL').innerHTML=dvUsers()"><div class="qchips">${chip('f','all','全部',DV.f)}${chip('f','admin','👑 管理員',DV.f)}${chip('f','muted','🔇 禁言',DV.f)}${chip('f','banned','🚫 停權',DV.f)}</div><div id="dvUL">${dvUsers()}</div></div>`;
+    h+=`<div class="card"><h3>👥 使用者</h3><input class="in" style="width:100%;margin-bottom:8px" placeholder="🔍 搜尋流水編碼、暱稱、帳號、信箱、生日或動作紀錄" value="${esc(DV.q)}" oninput="DV.q=this.value;$('dvUL').innerHTML=dvUsers()"><div class="qchips">${chip('f','all','全部',DV.f)}${chip('f','admin','👑 管理員',DV.f)}${chip('f','muted','🔇 禁言',DV.f)}${chip('f','banned','🚫 停權',DV.f)}</div><div id="dvUL">${dvUsers()}</div></div>`;
   }
  }
  V.innerHTML=h;const th=$('dvTh');if(th)th.scrollTop=1e9}
@@ -3371,10 +3455,13 @@ function txt(n){const p=n.parentElement;if(!p||p.closest(SK))return;
 function attrs(el){if(el.closest&&el.closest(SK))return;el.__za=el.__za||{};ATTR.forEach(a=>{const v=el.getAttribute&&el.getAttribute(a),z=el.__za[a];
  if(lang==='en'){if(!v||(z&&z[1]===v)||!hz(v))return;const o=tr(v);if(o!==v){el.__za[a]=[v,o];el.setAttribute(a,o)}}else if(z){if(v===z[1])el.setAttribute(a,z[0]);delete el.__za[a]}})}
 function all(root){const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),a=[];let n;while(n=w.nextNode())a.push(n);a.forEach(txt);if(root.nodeType===1){attrs(root);root.querySelectorAll('[placeholder],[title],[aria-label]').forEach(attrs)}}
-function btn(){document.querySelectorAll('#langBtn,.langBtn2').forEach(b=>{b.textContent=lang==='en'?'🌐 中文':'🌐 EN'})}
-window.setLang=function(l){lang=l||(lang==='en'?'zh':'en');LS.setItem('lang',lang);document.documentElement.lang=lang==='en'?'en':'zh-Hant';all(document.body);btn()};
-new MutationObserver(ms=>{if(lang!=='en')return;ms.forEach(m=>{if(m.type==='characterData')txt(m.target);else if(m.type==='attributes')attrs(m.target);else m.addedNodes.forEach(n=>{if(n.nodeType===3)txt(n);else if(n.nodeType===1)all(n)})})}).observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:ATTR});
-btn();if(lang==='en'){document.documentElement.lang='en';all(document.body)}
+const ML={"ja": {"傻T學習網": "傻T学習サイト", "主控制台": "ホーム", "選課大廳": "コース選択", "商店": "ショップ", "開發者後台": "開発者管理", "我的課程": "マイコース", "測驗閃卡": "クイズ・暗記カード", "學習日曆": "学習カレンダー", "討論社群": "コミュニティ", "設定": "設定", "登入": "ログイン", "註冊": "登録", "登出": "ログアウト", "我的課表": "時間割", "記憶閃卡": "暗記カード", "模擬測驗": "模擬テスト", "公開大廳": "公開ロビー", "線上客服": "サポート", "意見回饋": "フィードバック", "外觀字體": "外観・フォント", "帳號資料": "アカウント", "首頁顯示": "ホーム表示", "安全性": "セキュリティ", "歡迎來到": "ようこそ", "已掌握": "習得済み", "返回我的課表": "時間割に戻る"}, "ko": {"傻T學習網": "傻T 학습 포털", "主控制台": "홈", "選課大廳": "수강 신청", "商店": "상점", "開發者後台": "개발자 콘솔", "我的課程": "내 강좌", "測驗閃卡": "퀴즈 & 플래시카드", "學習日曆": "학습 달력", "討論社群": "커뮤니티", "設定": "설정", "登入": "로그인", "註冊": "회원가입", "登出": "로그아웃", "我的課表": "내 시간표", "記憶閃卡": "플래시카드", "模擬測驗": "모의고사", "公開大廳": "공개 로비", "線上客服": "고객지원", "意見回饋": "피드백", "外觀字體": "외관 및 글꼴", "帳號資料": "계정 정보", "首頁顯示": "홈 표시", "安全性": "보안", "歡迎來到": "환영합니다", "已掌握": "완료", "返回我的課表": "시간표로 돌아가기"}, "es": {"傻T學習網": "Portal傻T", "主控制台": "Inicio", "選課大廳": "Catálogo de Cursos", "商店": "Tienda", "開發者後台": "Panel Dev", "我的課程": "Mis Cursos", "測驗閃卡": "Cuestionarios y Tarjetas", "學習日曆": "Calendario", "討論社群": "Comunidad", "設定": "Ajustes", "登入": "Iniciar sesión", "註冊": "Registrarse", "登出": "Salir", "我的課表": "Mi Horario", "記憶閃卡": "Tarjetas", "模擬測驗": "Examen", "公開大廳": "Sala Pública", "線上客服": "Soporte", "意見回饋": "Comentarios", "外觀字體": "Apariencia y Fuentes", "帳號資料": "Cuenta", "首頁顯示": "Inicio", "安全性": "Seguridad", "歡迎來到": "Bienvenido a", "已掌握": "Dominado", "返回我的課表": "Volver al Horario"}, "fr": {"傻T學習網": "Portail傻T", "主控制台": "Accueil", "選課大廳": "Catalogue des Cours", "商店": "Boutique", "開發者後台": "Console Dev", "我的課程": "Mes Cours", "測驗閃卡": "Quiz & Cartes", "學習日曆": "Calendrier", "討論社群": "Communauté", "設定": "Paramètres", "登入": "Connexion", "註冊": "Inscription", "登出": "Déconnexion", "我的課表": "Mon Emploi du Temps", "記憶閃卡": "Cartes Mémoire", "模擬測驗": "Examen", "公開大廳": "Salon Public", "線上客服": "Support", "意見回饋": "Avis", "外觀字體": "Apparence & Polices", "帳號資料": "Compte", "首頁顯示": "Accueil", "安全性": "Sécurité", "歡迎來到": "Bienvenue sur", "已掌握": "Maîtrisé", "返回我的課表": "Retour au programme"}};
+const _origTr=tr;
+tr=function(s){if(lang==='zh')return s;if(lang==='en')return _origTr(s);const m=ML[lang]||{};let out=s;Object.keys(m).sort((a,b)=>b.length-a.length).forEach(k=>{if(out.includes(k))out=out.split(k).join(m[k])});return out};
+function btn(){const s=$('langSel');if(s)s.value=lang||'zh'}
+window.setLang=function(l){lang=l||'zh';LS.setItem('lang',lang);document.documentElement.lang=lang==='zh'?'zh-Hant':lang;all(document.body);btn()};
+new MutationObserver(ms=>{if(lang==='zh')return;ms.forEach(m=>{if(m.type==='characterData')txt(m.target);else if(m.type==='attributes')attrs(m.target);else m.addedNodes.forEach(n=>{if(n.nodeType===3)txt(n);else if(n.nodeType===1)all(n)})})}).observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:ATTR});
+btn();if(lang!=='zh'){document.documentElement.lang=lang;all(document.body)}
 })();
 </script>
 
@@ -3459,47 +3546,9 @@ setInterval(badge,60000);setTimeout(badge,6000);
 /* ===== 外觀設定：字體大小、字體、是否顯示笑話（存在這台裝置）===== */
 (function(){
 const get=k=>{try{return LS.getItem('ui_'+k)}catch(e){return null}},put=(k,v)=>{try{LS.setItem('ui_'+k,String(v))}catch(e){}};
-const FF_ZH={
-  default:'',
-  msjh:'"Microsoft JhengHei","微軟正黑體","Noto Sans TC",sans-serif',
-  pming:'"PMingLiU","新細明體","Noto Serif TC",serif',
-  kai:'"LXGW WenKai TC","DFKai-SB","標楷體","BiauKai",serif',
-  notosans:'"Noto Sans TC","Microsoft JhengHei",sans-serif',
-  notoserif:'"Noto Serif TC","PMingLiU",serif',
-  round:'"Zen Maru Gothic","GenSenRounded","PingFang TC",sans-serif'
-};
-const FF_EN={
-  default:'',
-  calibri:'"Calibri","Carlito",sans-serif',
-  arial:'"Arial","Helvetica Neue",sans-serif',
-  times:'"Times New Roman","Times",serif',
-  georgia:'"Georgia",serif',
-  roboto:'"Roboto","Segoe UI",sans-serif',
-  courier:'"Courier New","Courier",monospace'
-};
-const FF_NUM={
-  default:'',
-  calibri:'"Calibri","Carlito",sans-serif',
-  arial:'"Arial","Helvetica Neue",sans-serif',
-  roboto:'"Roboto","Segoe UI",sans-serif',
-  consolas:'"Consolas","Menlo","Courier New",monospace',
-  times:'"Times New Roman","Times",serif'
-};
-const FF_LOCAL={
-  msjh:['Microsoft JhengHei','微軟正黑體','PingFang TC'],
-  pming:['PMingLiU','新細明體','MingLiU'],
-  kai:['DFKai-SB','標楷體','BiauKai','Kaiti TC'],
-  notosans:['Noto Sans TC','PingFang TC','Microsoft JhengHei'],
-  notoserif:['Noto Serif TC','Songti TC','PMingLiU'],
-  round:['Yuanti TC','Hiragino Maru Gothic ProN','Microsoft JhengHei'],
-  calibri:['Calibri','Carlito','Segoe UI'],
-  arial:['Arial','Helvetica Neue','Helvetica'],
-  times:['Times New Roman','Times'],
-  georgia:['Georgia'],
-  roboto:['Roboto','Segoe UI'],
-  courier:['Courier New','Courier'],
-  consolas:['Consolas','Menlo','Courier New']
-};
+const FF_ZH={"default": "", "notosans": "\"Noto Sans TC\",\"Microsoft JhengHei\",sans-serif", "notoserif": "\"Noto Serif TC\",\"PMingLiU\",serif", "kai": "\"LXGW WenKai TC\",\"DFKai-SB\",\"標楷體\",serif", "round": "\"Zen Maru Gothic\",\"GenSenRounded\",\"PingFang TC\",sans-serif", "msjh": "\"Microsoft JhengHei\",\"微軟正黑體\",\"Noto Sans TC\",sans-serif", "pming": "\"PMingLiU\",\"新細明體\",\"Noto Serif TC\",serif", "dfkai": "\"DFKai-SB\",\"標楷體\",\"LXGW WenKai TC\",serif", "mingliu": "\"MingLiU\",\"細明體\",\"Noto Serif TC\",serif", "pingfang": "\"PingFang TC\",\"Noto Sans TC\",sans-serif", "heititc": "\"Heiti TC\",\"Noto Sans TC\",sans-serif", "songtitc": "\"Songti TC\",\"Noto Serif TC\",serif", "kaititc": "\"Kaiti TC\",\"LXGW WenKai TC\",serif", "yuanti": "\"Yuanti TC\",\"Zen Maru Gothic\",sans-serif", "biaukai": "\"BiauKai\",\"LXGW WenKai TC\",serif", "hiragino": "\"Hiragino Sans\",\"Noto Sans TC\",sans-serif", "yugothic": "\"Yu Gothic\",\"Noto Sans TC\",sans-serif", "yumincho": "\"Yu Mincho\",\"Noto Serif TC\",serif", "meiryo": "\"Meiryo\",\"Microsoft YaHei\",\"Noto Sans TC\",sans-serif", "simhei": "\"SimHei\",\"Noto Sans TC\",sans-serif", "simsun": "\"SimSun\",\"Noto Serif TC\",serif", "fangsong": "\"FangSong\",\"Noto Serif TC\",serif", "kaiti_cn": "\"KaiTi\",\"LXGW WenKai TC\",serif", "lisu": "\"LiSu\",\"Noto Serif TC\",serif", "youyuan": "\"YouYuan\",\"Zen Maru Gothic\",sans-serif", "monospace_zh": "\"Noto Sans Mono\",\"Consolas\",\"Noto Sans TC\",monospace"};
+const FF_EN={"arial": "\"Arial\",sans-serif", "calibri": "\"Calibri\",sans-serif", "times": "\"Times New Roman\",sans-serif", "georgia": "\"Georgia\",sans-serif", "roboto": "\"Roboto\",sans-serif", "courier": "\"Courier New\",monospace", "verdana": "\"Verdana\",sans-serif", "tahoma": "\"Tahoma\",sans-serif", "trebuchet": "\"Trebuchet MS\",sans-serif", "helvetica": "\"Helvetica\",sans-serif", "segoe": "\"Segoe UI\",sans-serif", "cambria": "\"Cambria\",sans-serif", "garamond": "\"Garamond\",sans-serif", "palatino": "\"Palatino Linotype\",sans-serif", "bookman": "\"Bookman Old Style\",sans-serif", "century": "\"Century Gothic\",sans-serif", "candara": "\"Candara\",sans-serif", "optima": "\"Optima\",sans-serif", "futura": "\"Futura\",sans-serif", "impact": "\"Impact\",sans-serif", "comic": "\"Comic Sans MS\",sans-serif", "lucida": "\"Lucida Console\",monospace", "consolas": "\"Consolas\",monospace", "monaco": "\"Monaco\",monospace", "menlo": "\"Menlo\",monospace", "fira": "\"Fira Code\",monospace", "jetbrains": "\"JetBrains Mono\",monospace", "default": ""};
+const FF_LOCAL={"arial": ["Arial"], "calibri": ["Calibri"], "times": ["Times New Roman"], "georgia": ["Georgia"], "roboto": ["Roboto"], "courier": ["Courier New"], "verdana": ["Verdana"], "tahoma": ["Tahoma"], "trebuchet": ["Trebuchet MS"], "helvetica": ["Helvetica"], "segoe": ["Segoe UI"], "cambria": ["Cambria"], "garamond": ["Garamond"], "palatino": ["Palatino Linotype"], "bookman": ["Bookman Old Style"], "century": ["Century Gothic"], "candara": ["Candara"], "optima": ["Optima"], "futura": ["Futura"], "impact": ["Impact"], "comic": ["Comic Sans MS"], "lucida": ["Lucida Console"], "consolas": ["Consolas"], "monaco": ["Monaco"], "menlo": ["Menlo"], "fira": ["Fira Code"], "jetbrains": ["JetBrains Mono"]};
 const clamp=v=>Math.max(80,Math.min(160,Math.round(v/5)*5||100));
 function mkLocalSrc(k){return (FF_LOCAL[k]||[]).map(n=>`local("${n}")`).join(',')}
 function apply(){
@@ -3591,15 +3640,16 @@ setInterval(()=>{if(!document.hidden&&document.getElementById('newsCard')&&Date.
 const SUBJS=['math','chi','eng','soc','hist','geo','civ','ml','sec','crypto','rev','co','db','net'];
 const STAGES=['國小','國中','高中','大學'];
 const MATH_PUBS=['康軒','南一','翰林'];
-const EL_BASE=['小一數學','小二數學','小三數學','小四數學','小五數學','小六數學'];
-const JH_BASE=['國一數學','國二數學','國三數學'];
-const EL_MATH=EL_BASE.flatMap(g=>MATH_PUBS.map(p=>`${g}(${p})`));
-const JH_MATH=JH_BASE.flatMap(g=>MATH_PUBS.map(p=>`${g}(${p})`));
+const MATH_SEMS=['上','下'];
+const EL_BASE=['小一','小二','小三','小四','小五','小六'];
+const JH_BASE=['國一','國二','國三'];
+const EL_MATH=EL_BASE.flatMap(g=>MATH_SEMS.flatMap(sm=>MATH_PUBS.map(p=>`${g}${sm}數學(${p})`)));
+const JH_MATH=JH_BASE.flatMap(g=>MATH_SEMS.flatMap(sm=>MATH_PUBS.map(p=>`${g}${sm}數學(${p})`)));
 const HS_MATH=['高一數學','高二數A','高二數B','高三數甲','高三數乙'];
 const UNI_MATH=['大學・微積分','大學・線性代數','大學・機率與統計','大學・離散數學','大學・微分方程','大學・基礎與哲學'];
-const MATH_GR_MAP={};const MATH_PUB_MAP={};
-EL_BASE.forEach((g,i)=>MATH_PUBS.forEach(p=>{MATH_GR_MAP[`${g}(${p})`]=i+1;MATH_PUB_MAP[`${g}(${p})`]=p}));
-JH_BASE.forEach((g,i)=>MATH_PUBS.forEach(p=>{MATH_GR_MAP[`${g}(${p})`]=i+7;MATH_PUB_MAP[`${g}(${p})`]=p}));
+const MATH_GR_MAP={};const MATH_PUB_MAP={};const MATH_SEM_MAP={};
+EL_BASE.forEach((g,i)=>MATH_SEMS.forEach(sm=>MATH_PUBS.forEach(p=>{const k=`${g}${sm}數學(${p})`;MATH_GR_MAP[k]=i+1;MATH_PUB_MAP[k]=p;MATH_SEM_MAP[k]=sm})));
+JH_BASE.forEach((g,i)=>MATH_SEMS.forEach(sm=>MATH_PUBS.forEach(p=>{const k=`${g}${sm}數學(${p})`;MATH_GR_MAP[k]=i+7;MATH_PUB_MAP[k]=p;MATH_SEM_MAP[k]=sm})));
 const AVAIL={
   math:[...EL_MATH,...JH_MATH,...HS_MATH,...UNI_MATH],
   chi:['高中'],
@@ -3693,12 +3743,12 @@ const COURSE_POINTS={
 };
 
 const PRESETS=[
-  {n:'國小基礎（康軒）',c:[...EL_BASE.map(g=>'math:'+g+'(康軒)'),'eng:國小','hist:國小']},
-  {n:'國小基礎（翰林）',c:[...EL_BASE.map(g=>'math:'+g+'(翰林)'),'eng:國小','hist:國小']},
-  {n:'國小基礎（南一）',c:[...EL_BASE.map(g=>'math:'+g+'(南一)'),'eng:國小','hist:國小']},
-  {n:'國中會考（康軒）',c:[...JH_BASE.map(g=>'math:'+g+'(康軒)'),'eng:國中','soc:國中']},
-  {n:'國中會考（翰林）',c:[...JH_BASE.map(g=>'math:'+g+'(翰林)'),'eng:國中','soc:國中']},
-  {n:'國中會考（南一）',c:[...JH_BASE.map(g=>'math:'+g+'(南一)'),'eng:國中','soc:國中']},
+  {n:'國小基礎（康軒）',c:[...EL_MATH.filter(g=>g.includes('(康軒)')).map(g=>'math:'+g),'eng:國小','hist:國小']},
+  {n:'國小基礎（翰林）',c:[...EL_MATH.filter(g=>g.includes('(翰林)')).map(g=>'math:'+g),'eng:國小','hist:國小']},
+  {n:'國小基礎（南一）',c:[...EL_MATH.filter(g=>g.includes('(南一)')).map(g=>'math:'+g),'eng:國小','hist:國小']},
+  {n:'國中會考（康軒）',c:[...JH_MATH.filter(g=>g.includes('(康軒)')).map(g=>'math:'+g),'eng:國中','soc:國中']},
+  {n:'國中會考（翰林）',c:[...JH_MATH.filter(g=>g.includes('(翰林)')).map(g=>'math:'+g),'eng:國中','soc:國中']},
+  {n:'國中會考（南一）',c:[...JH_MATH.filter(g=>g.includes('(南一)')).map(g=>'math:'+g),'eng:國中','soc:國中']},
   {n:'高中學測（全科）',c:['math:高一數學','math:高二數A','math:高二數B','chi:高中','eng:高中','soc:高中']},
   {n:'高中分科（數甲＋英）',c:['math:高一數學','math:高二數A','math:高三數甲','eng:高中']},
   {n:'大學數學＋資工',c:[...UNI_MATH.map(u=>'math:'+u),'ml:大學','sec:大學','crypto:大學','rev:大學','co:大學','db:大學','net:大學']},
@@ -3716,9 +3766,10 @@ window.sanitizeCourses=function(arr){
   const add=x=>{if(OPEN_SET.has(x)&&!seen.has(x)){seen.add(x);out.push(x)}};
   arr.forEach(x=>{
     if(typeof x!=='string')return;
-    if(x==='math:國小'){EL_BASE.forEach(g=>add('math:'+g+'(康軒)'));return}
-    if(x==='math:國中'){JH_BASE.forEach(g=>add('math:'+g+'(康軒)'));return}
-    if(x.startsWith('math:')&&(EL_BASE.includes(x.slice(5))||JH_BASE.includes(x.slice(5)))){add(x+'(康軒)');return}
+    if(x==='math:國小'){EL_MATH.filter(g=>g.includes('(康軒)')).forEach(g=>add('math:'+g));return}
+    if(x==='math:國中'){JH_MATH.filter(g=>g.includes('(康軒)')).forEach(g=>add('math:'+g));return}
+    const mOld=/^math:([小國][一二三四五六])數學(?:\((康軒|南一|翰林)\))?$/.exec(x);
+    if(mOld){const p=mOld[2]||'康軒';add(`math:${mOld[1]}上數學(${p})`);add(`math:${mOld[1]}下數學(${p})`);return}
     if(x==='math:高中'){HS_MATH.forEach(g=>add('math:'+g));return}
     if(x==='math:大學'){UNI_MATH.forEach(g=>add('math:'+g));return}
     add(x);
@@ -3727,8 +3778,8 @@ window.sanitizeCourses=function(arr){
 };
 
 window.defaultCourses=function(stg){
-  if(stg==='國小')return [...EL_BASE.map(g=>'math:'+g+'(康軒)'),'eng:國小','hist:國小'];
-  if(stg==='國中')return [...JH_BASE.map(g=>'math:'+g+'(康軒)'),'eng:國中','soc:國中'];
+  if(stg==='國小')return [...EL_MATH.filter(g=>g.includes('(康軒)')).map(g=>'math:'+g),'eng:國小','hist:國小'];
+  if(stg==='國中')return [...JH_MATH.filter(g=>g.includes('(康軒)')).map(g=>'math:'+g),'eng:國中','soc:國中'];
   if(stg==='高中')return ['math:高一數學','math:高二數A','math:高二數B','chi:高中','eng:高中','soc:高中'];
   if(stg==='大學')return [...UNI_MATH.map(u=>'math:'+u),'ml:大學','sec:大學','crypto:大學','rev:大學','co:大學','db:大學','net:大學'];
   return ALL_OPEN.slice();
@@ -4109,7 +4160,7 @@ function buildHallBody(){
             ${cntTxt?`<div class="muted" style="font-size:.73rem">${cntTxt}</div>`:''}
           </div>
         </div>
-        <ul style="margin:1px 0 0 16px;padding:0;color:#94a3b8;font-size:.75rem;line-height:1.38;flex:1">${(COURSE_POINTS[s+':'+g]||[SUBJ_DESC[s]||'']).map(pt=>`<li>${esc(pt)}</li>`).join('')}</ul>
+        <ul style="margin:1px 0 0 16px;padding:0;color:#94a3b8;font-size:.75rem;line-height:1.38;flex:1">${(COURSE_POINTS[s+':'+g]||(s==='math'&&MATH_GR_MAP[g]&&typeof MATH_CH!=='undefined'&&MATH_CH[MATH_GR_MAP[g]]&&MATH_CH[MATH_GR_MAP[g]][MATH_SEM_MAP[g]]&&MATH_CH[MATH_GR_MAP[g]][MATH_SEM_MAP[g]][MATH_PUB_MAP[g]]?MATH_CH[MATH_GR_MAP[g]][MATH_SEM_MAP[g]][MATH_PUB_MAP[g]].slice(0,3):[SUBJ_DESC[s]||''])).map(pt=>`<li>${esc(pt)}</li>`).join('')}</ul>
         <div style="display:flex;justify-content:flex-end;margin-top:2px">
           <button type="button" class="btn${on?' alt':''}" style="padding:3px 11px;font-size:.78rem;${on?'background:#064e3b;color:#6ee7b7;border:1px solid #10b981':''}" onclick="hallEnroll('${s}','${g}')">${on?'✓ 已選（退選）':'＋ 加選'}</button>
         </div>
@@ -4260,20 +4311,13 @@ const MATH_CH={
 function mathSubBarHtml(stg){
   const gr=MATH_GR_MAP[stg];
   if(!gr)return '';
-  const pub=MATH_PUB_MAP[stg]||mPub||'康軒';
-  const a=(arr,cur,fn)=>arr.map(x=>`<a class="${cur===x[0]?'on':''}" onclick="${fn}('${x[0]}')">${x[1]}</a>`).join('');
-  const sems=[['all','上下學期'],['上','上學期'],['下','下學期']];
-  const chBox=(()=>{
-    const data=MATH_CH[gr];if(!data)return '';
-    const list=(mSem==='all'?[['上學期',data['上'][pub]],['下學期',data['下'][pub]]]:[[mSem+'學期',data[mSem][pub]]]);
-    return `<div class="card" style="padding:12px 14px;margin-bottom:10px;border-color:#38bdf866">
-      <div style="font-weight:bold;color:#38bdf8;font-size:.9rem;margin-bottom:6px">📘 ${esc(stg)} 課本章節</div>
-      ${list.map(([sn,chs])=>`<div style="margin-top:6px"><span class="qtag" style="margin-left:0;margin-right:6px">${sn}</span><span class="muted" style="line-height:1.75">${(chs||[]).map(c=>`<span style="display:inline-block;margin:2px 8px 2px 0;color:#e2e8f0">${esc(c)}</span>`).join('')}</span></div>`).join('')}
-    </div>`;
-  })();
-  return `<div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:6px 0 10px">
-    <div class="lvbar">學期：${a(sems,mSem,'mSemSet')}</div>
-  </div>${chBox}`;
+  const pub=MATH_PUB_MAP[stg]||'康軒',sem=MATH_SEM_MAP[stg]||'上';
+  const data=MATH_CH[gr];if(!data||!data[sem]||!data[sem][pub])return '';
+  const chs=data[sem][pub];
+  return `<div class="card" style="padding:12px 14px;margin-bottom:10px;border-color:#38bdf866">
+    <div style="font-weight:bold;color:#38bdf8;font-size:.92rem;margin-bottom:6px">📘 ${esc(stg)} 課本章節（共 ${chs.length} 章）</div>
+    <div style="display:flex;flex-wrap:wrap;gap:6px">${chs.map(c=>`<span style="background:#0f172a;border:1px solid #334155;border-radius:6px;padding:3px 9px;font-size:.82rem;color:#e2e8f0">${esc(c)}</span>`).join('')}</div>
+  </div>`;
 }
 
 window.renderSubj=function(s){
