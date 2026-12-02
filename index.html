@@ -240,8 +240,21 @@ summary{color:#38bdf8;cursor:pointer;font-size:.85rem;font-weight:bold}
 <div class="card" id="qCfg"></div>
 <div id="qArea"></div></div>
 
-<div class="view" id="v-cal"><div class="card"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
-<button class="btn" onclick="calMove(-1)">❮</button><h3 id="calT" style="margin:0"></h3><button class="btn" onclick="calMove(1)">❯</button></div>
+<div class="view" id="v-cal"><div class="card"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;gap:8px">
+<button class="btn" onclick="calMove(-1)">❮</button><h3 id="calT" style="margin:0;cursor:pointer;border-bottom:1px dashed #f59e0b;padding:2px 6px" title="點擊選擇年／月／日" onclick="calTogglePick()"></h3><button class="btn" onclick="calMove(1)">❯</button></div>
+<div id="calPick" style="display:none;background:#0f172a;border:1px solid #334155;border-radius:8px;padding:10px;margin-bottom:10px">
+  <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;justify-content:center">
+    <select class="in" id="calY" onchange="calSyncDays()" style="padding:4px 8px"></select>
+    <select class="in" id="calM" onchange="calSyncDays()" style="padding:4px 8px"></select>
+    <select class="in" id="calD" style="padding:4px 8px"></select>
+    <button class="btn" style="padding:5px 12px" onclick="calJump()">前往日期</button>
+    <button class="btn alt" style="padding:5px 10px" onclick="calToday()">回到今天</button>
+  </div>
+</div>
+<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;padding:6px 10px;background:#0f172a;border-radius:6px;border:1px solid #334155">
+  <label class="muted" style="display:flex;align-items:center;gap:6px;cursor:pointer;color:#e2e8f0"><input type="checkbox" id="calPubChk" onchange="calSetPublic(this.checked)"> 🌐 公開我的學習日曆（讓其他使用者查看打卡紀錄）</label>
+  <span id="calPubBadge" class="muted" style="font-size:.76rem"></span>
+</div>
 <div class="cal" role="row" style="text-align:center;color:#f59e0b;margin-bottom:6px"><div role="columnheader" aria-label="星期日">日</div><div role="columnheader" aria-label="星期一">一</div><div role="columnheader" aria-label="星期二">二</div><div role="columnheader" aria-label="星期三">三</div><div role="columnheader" aria-label="星期四">四</div><div role="columnheader" aria-label="星期五">五</div><div role="columnheader" aria-label="星期六">六</div></div>
 <div class="cal" id="calG"></div></div>
 <div class="card"><h3 id="selT"></h3><div id="selL"></div>
@@ -2946,8 +2959,44 @@ function showQ(){const _bkBtn='<div style="margin-bottom:10px;display:flex;justi
 /* ===== 學習日曆 ===== */
 let cy,cm,sel;
 function log(t){const d=today();(st.cal[d]=st.cal[d]||[]).push(t);save()}
+function calTogglePick(){
+  const p=$('calPick');if(!p)return;
+  const open=p.style.display==='none';
+  p.style.display=open?'block':'none';
+  if(open){
+    const sy=$('calY'),sm=$('calM');
+    if(sy&&!sy.options.length){for(let y=2020;y<=2035;y++){const o=document.createElement('option');o.value=y;o.textContent=y+' 年';sy.appendChild(o)}}
+    if(sm&&!sm.options.length){for(let m=0;m<12;m++){const o=document.createElement('option');o.value=m;o.textContent=(m+1)+' 月';sm.appendChild(o)}}
+    if(sy)sy.value=cy;if(sm)sm.value=cm;
+    calSyncDays(sel?+sel.split('-')[2]:1);
+  }
+}
+function calSyncDays(keepD){
+  const sy=$('calY'),sm=$('calM'),sd=$('calD');if(!sy||!sm||!sd)return;
+  const y=+sy.value,m=+sm.value,maxD=new Date(y,m+1,0).getDate(),curD=keepD||+sd.value||1;
+  sd.innerHTML='';
+  for(let d=1;d<=maxD;d++){const o=document.createElement('option');o.value=d;o.textContent=d+' 日';sd.appendChild(o)}
+  sd.value=Math.min(curD,maxD);
+}
+function calJump(){
+  const sy=$('calY'),sm=$('calM'),sd=$('calD');if(!sy||!sm||!sd)return;
+  cy=+sy.value;cm=+sm.value;sel=fmt(cy,cm,+sd.value);
+  $('calPick').style.display='none';
+  renderCal();
+}
+function calToday(){const n=new Date();cy=n.getFullYear();cm=n.getMonth();sel=today();if($('calPick'))$('calPick').style.display='none';renderCal()}
+function calSetPublic(on){
+  st.calPublic=!!on;
+  save();
+  const b=$('calPubBadge');if(b)b.textContent=st.calPublic?'🌐 目前狀態：公開':'🔒 目前狀態：僅自己可見';
+  showErr(st.calPublic?'🌐 已將學習日曆設為公開':'🔒 已將學習日曆設為僅自己可見');
+}
 function renderCal(){const n=new Date();if(cy===undefined){cy=n.getFullYear();cm=n.getMonth();sel=today()}
- $('calT').textContent=`${cy} 年 ${cm+1} 月`;const g=$('calG');g.innerHTML='';
+ $('calT').textContent=`${cy} 年 ${cm+1} 月 ▾`;
+ const chk=$('calPubChk'),bdg=$('calPubBadge');
+ if(chk)chk.checked=!!st.calPublic;
+ if(bdg)bdg.textContent=st.calPublic?'🌐 目前狀態：公開':'🔒 目前狀態：僅自己可見';
+ const g=$('calG');g.innerHTML='';
  const first=new Date(cy,cm,1).getDay(),days=new Date(cy,cm+1,0).getDate();
  for(let i=0;i<first;i++)g.appendChild(document.createElement('div'));
  for(let d=1;d<=days;d++){const ds=fmt(cy,cm,d),c=document.createElement('div');
@@ -4022,12 +4071,21 @@ const EL_MATH=EL_BASE.flatMap(g=>MATH_SEMS.flatMap(sm=>MATH_PUBS.map(p=>`${g}${s
 const JH_MATH=JH_BASE.flatMap(g=>MATH_SEMS.flatMap(sm=>MATH_PUBS.map(p=>`${g}${sm}數學(${p})`)));
 const HS_MATH=['高一數學','高二數A','高二數B','高三數甲','高三數乙'];
 const UNI_MATH=['大學・微積分','大學・線性代數','大學・機率與統計','大學・離散數學','大學・微分方程','大學・基礎與哲學'];
+const EL_CHI=EL_BASE.flatMap(g=>MATH_SEMS.flatMap(sm=>MATH_PUBS.map(p=>`${g}${sm}國文(${p})`)));
+const JH_CHI=JH_BASE.flatMap(g=>MATH_SEMS.flatMap(sm=>MATH_PUBS.map(p=>`${g}${sm}國文(${p})`)));
 const MATH_GR_MAP={};const MATH_PUB_MAP={};const MATH_SEM_MAP={};
-EL_BASE.forEach((g,i)=>MATH_SEMS.forEach(sm=>MATH_PUBS.forEach(p=>{const k=`${g}${sm}數學(${p})`;MATH_GR_MAP[k]=i+1;MATH_PUB_MAP[k]=p;MATH_SEM_MAP[k]=sm})));
-JH_BASE.forEach((g,i)=>MATH_SEMS.forEach(sm=>MATH_PUBS.forEach(p=>{const k=`${g}${sm}數學(${p})`;MATH_GR_MAP[k]=i+7;MATH_PUB_MAP[k]=p;MATH_SEM_MAP[k]=sm})));
+const CHI_GR_MAP={};const CHI_PUB_MAP={};const CHI_SEM_MAP={};
+EL_BASE.forEach((g,i)=>MATH_SEMS.forEach(sm=>MATH_PUBS.forEach(p=>{
+  const km=`${g}${sm}數學(${p})`;MATH_GR_MAP[km]=i+1;MATH_PUB_MAP[km]=p;MATH_SEM_MAP[km]=sm;
+  const kc=`${g}${sm}國文(${p})`;CHI_GR_MAP[kc]=i+1;CHI_PUB_MAP[kc]=p;CHI_SEM_MAP[kc]=sm;
+})));
+JH_BASE.forEach((g,i)=>MATH_SEMS.forEach(sm=>MATH_PUBS.forEach(p=>{
+  const km=`${g}${sm}數學(${p})`;MATH_GR_MAP[km]=i+7;MATH_PUB_MAP[km]=p;MATH_SEM_MAP[km]=sm;
+  const kc=`${g}${sm}國文(${p})`;CHI_GR_MAP[kc]=i+7;CHI_PUB_MAP[kc]=p;CHI_SEM_MAP[kc]=sm;
+})));
 const AVAIL={
   math:[...EL_MATH,...JH_MATH,...HS_MATH,...UNI_MATH],
-  chi:['高中'],
+  chi:[...EL_CHI,...JH_CHI,'高中'],
   eng:['國小','國中','高中'],
   soc:['國中','高中'],
   hist:['國小','國中','高中'],
@@ -4046,14 +4104,15 @@ SUBJS.forEach(s=>AVAIL[s].forEach(g=>ALL_OPEN.push(s+':'+g)));
 const OPEN_SET=new Set(ALL_OPEN);
 
 function stageBucket(g){
-  if(EL_MATH.includes(g))return '國小';
-  if(JH_MATH.includes(g))return '國中';
+  if(EL_MATH.includes(g)||EL_CHI.includes(g))return '國小';
+  if(JH_MATH.includes(g)||JH_CHI.includes(g))return '國中';
   if(HS_MATH.includes(g))return '高中';
   if(UNI_MATH.includes(g))return '大學';
   return g;
 }
 function courseLabel(s,g){
   if(s==='math')return g.replace('大學・','');
+  if(s==='chi'&&g!=='高中')return g;
   return SUBJ[s].split(' ')[1];
 }
 
@@ -4282,7 +4341,7 @@ window.openCourse=function(s,stg){
   go('subj',s);
 };
 
-window.toggleCourse=function(s,stg,fromHall){
+window.toggleCourse=function(s,stg,fromHall,force){
   if(!AVAIL[s]||!AVAIL[s].includes(stg)){
     showErr(`「${SUBJ[s].split(' ')[1]}・${stg}」課程正在籌備中，敬請期待！`);
     return;
@@ -4293,6 +4352,15 @@ window.toggleCourse=function(s,stg,fromHall){
     st.courses.splice(idx,1);
     showErr(`已退選「${SUBJ[s].split(' ')[1]}・${stg}」（原有學習進度已保留）`);
   }else{
+    if(!force&&st.courses.length>=10){
+      const oldM=$('mCourseWarn');if(oldM)oldM.remove();
+      const d=document.createElement('div');
+      d.id='mCourseWarn';d.className='modal on';d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');
+      const lb=courseLabel(s,stg);
+      d.innerHTML=`<div class="mc" style="border-color:#f59e0b"><h3 style="color:#f59e0b;margin-bottom:8px">⚠️ 選課數量提醒</h3><div class="muted" style="line-height:1.7;margin-bottom:14px">你目前已選修 <b style="color:#fbbf24">${st.courses.length}</b> 門課程，課程數量較多可能會分散學習時間與複習進度。<br>確定要繼續加選「<b style="color:#e2e8f0">${esc(lb)}</b>」嗎？</div><div class="cfg" style="margin:0;justify-content:flex-end"><button class="btn alt" onclick="$('mCourseWarn').remove()">暫不加選</button><button class="btn" onclick="$('mCourseWarn').remove();toggleCourse('${esc(s)}','${esc(stg)}',${!!fromHall},true)">✅ 確定繼續加選</button></div></div>`;
+      document.body.appendChild(d);
+      return;
+    }
     st.courses.push(ck);
     showErr(`✅ 已加選「${SUBJ[s].split(' ')[1]}・${stg}」`);
   }
@@ -4535,7 +4603,7 @@ function buildHallBody(){
             ${cntTxt?`<div class="muted" style="font-size:.73rem">${cntTxt}</div>`:''}
           </div>
         </div>
-        <ul style="margin:1px 0 0 16px;padding:0;color:#94a3b8;font-size:.75rem;line-height:1.38;flex:1">${(COURSE_POINTS[s+':'+g]||(s==='math'&&MATH_GR_MAP[g]&&typeof MATH_CH!=='undefined'&&MATH_CH[MATH_GR_MAP[g]]&&MATH_CH[MATH_GR_MAP[g]][MATH_SEM_MAP[g]]&&MATH_CH[MATH_GR_MAP[g]][MATH_SEM_MAP[g]][MATH_PUB_MAP[g]]?MATH_CH[MATH_GR_MAP[g]][MATH_SEM_MAP[g]][MATH_PUB_MAP[g]].slice(0,3):[SUBJ_DESC[s]||''])).map(pt=>`<li>${esc(pt)}</li>`).join('')}</ul>
+        <ul style="margin:1px 0 0 16px;padding:0;color:#94a3b8;font-size:.75rem;line-height:1.38;flex:1">${(COURSE_POINTS[s+':'+g]||(s==='math'&&MATH_GR_MAP[g]&&typeof MATH_CH!=='undefined'&&MATH_CH[MATH_GR_MAP[g]]&&MATH_CH[MATH_GR_MAP[g]][MATH_SEM_MAP[g]]&&MATH_CH[MATH_GR_MAP[g]][MATH_SEM_MAP[g]][MATH_PUB_MAP[g]]?MATH_CH[MATH_GR_MAP[g]][MATH_SEM_MAP[g]][MATH_PUB_MAP[g]].slice(0,3):(s==='chi'&&CHI_GR_MAP[g]&&CHI_CH[CHI_GR_MAP[g]]&&CHI_CH[CHI_GR_MAP[g]][CHI_SEM_MAP[g]]?CHI_CH[CHI_GR_MAP[g]][CHI_SEM_MAP[g]].slice(0,3):[SUBJ_DESC[s]||'']))).map(pt=>`<li>${esc(pt)}</li>`).join('')}</ul>
         <div style="display:flex;justify-content:flex-end;margin-top:2px">
           <button type="button" class="btn${on?' alt':''}" style="padding:3px 11px;font-size:.78rem;${on?'background:#064e3b;color:#6ee7b7;border:1px solid #10b981':''}" onclick="hallEnroll('${s}','${g}')">${on?'✓ 已選（退選）':'＋ 加選'}</button>
         </div>
@@ -4683,6 +4751,39 @@ const MATH_CH={
           '翰林':['第1章 二次函數','第2章 統計與機率','第3章 立體幾何圖形']}
   }
 };
+
+const CHI_CH={
+  1:{'上':['一、注音符號與拼音','二、校園生活與問候','三、自然觀察與兒歌','四、家庭與童話故事'],
+     '下':['一、春天與大自然','二、友誼與分享','三、生活好習慣','四、童詩與想像世界']},
+  2:{'上':['一、快樂的學習','二、動物好朋友','三、生活小發現','四、品格故事與寓言'],
+     '下':['一、季節與風景','二、動手做與觀察','三、傳統節慶文化','四、童話與創意閱讀']},
+  3:{'上':['一、成長與自我探索','二、臺灣鄉土風情','三、科學與好奇心','四、經典寓言與成語'],
+     '下':['一、自然生態保護','二、名人故事與夢想','三、閱讀策略與寫作','四、唐詩選讀與賞析']},
+  4:{'上':['一、走讀家鄉與旅行','二、藝術與美感體驗','三、問題解決與思辨','四、成語典故與短文'],
+     '下':['一、多元文化與尊重','二、科技與生活變遷','三、記敘文與描寫技巧','四、古典詩詞入門']},
+  5:{'上':['一、生命的韌性與關懷','二、人文歷史與古蹟','三、說明文與資訊統整','四、絕句與律詩賞析'],
+     '下':['一、環境永續與行動','二、文學名著導讀','三、議論文基礎與立論','四、古今短篇故事']},
+  6:{'上':['一、青春成長與夢想','二、世界視野與文化','三、讀書方法與筆記','四、古典散文入門'],
+     '下':['一、感恩與畢業季','二、思辨與媒體識讀','三、多元文本比較閱讀','四、國中小銜接文言選讀']},
+  7:{'上':['一、雅量／夏夜（現代詩與散文）','二、論語選／絕句選（古文入門）','三、背影／兒時記趣（記敘與觀察）','四、紙船印象／詞選'],
+     '下':['一、五柳先生傳／賣油翁','二、木蘭詩／樂府詩選','三、謝天／音樂家與職籃巨星','四、律詩選／動物生態文學']},
+  8:{'上':['一、田園之秋選／鳥（寫景抒情）','二、張釋之執法／愛蓮說','三、古詩十九首選／律詩賞析','四、大明湖／現代小說選讀'],
+     '下':['一、記承天夜遊／陋室銘','二、空城計／三國演義選','三、運動家的風度（議論文）','四、生命教育與臺灣文學選']},
+  9:{'上':['一、生於憂患死於安樂／孟子選','二、岳陽樓記／醉翁亭記','三、詞選（蘇軾、辛棄疾、李清照）','四、會考文言與白話閱讀統整'],
+     '下':['一、出師表選／古文名篇','二、現代散文與新詩賞析','三、會考寫作測驗與審題策略','四、跨文本與圖表閱讀總複習']}
+};
+function chiSubBarHtml(stg){
+  const gr=CHI_GR_MAP[stg];
+  if(!gr)return '';
+  const sem=CHI_SEM_MAP[stg]||'上';
+  const chs=(CHI_CH[gr]&&CHI_CH[gr][sem])||[];
+  if(!chs.length)return '';
+  return `<div class="card" style="padding:12px 14px;margin-bottom:10px;border-color:#38bdf866">
+    <div style="font-weight:bold;color:#38bdf8;font-size:.92rem;margin-bottom:6px">📖 ${esc(stg)} 課本單元（共 ${chs.length} 單元）</div>
+    <div style="display:flex;flex-wrap:wrap;gap:6px">${chs.map(c=>`<span style="background:#0f172a;border:1px solid #334155;border-radius:6px;padding:3px 9px;font-size:.82rem;color:#e2e8f0">${esc(c)}</span>`).join('')}</div>
+  </div>`;
+}
+
 function mathSubBarHtml(stg){
   const gr=MATH_GR_MAP[stg];
   if(!gr)return '';
@@ -4786,6 +4887,7 @@ window.renderSubj=function(s){
     mCat=null;mId=null;
     h+=mathSubBarHtml(stg)+mathView();
   }else{
+    if(s==='chi')h+=chiSubBarHtml(stg);
     const U=subjUnits(s);
     let last=null;
     U.forEach(u=>{
