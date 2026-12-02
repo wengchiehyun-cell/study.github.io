@@ -178,6 +178,14 @@ summary{color:#38bdf8;cursor:pointer;font-size:.85rem;font-weight:bold}
 .ufold-r{text-align:right;flex:none;font-size:.8rem;color:#94a3b8}
 .ssearch{display:flex;gap:8px;align-items:center;margin-bottom:10px;flex-wrap:wrap}
 .ssearch input{flex:1;min-width:180px}
+.hl-bar{display:flex;justify-content:flex-end;align-items:center;gap:6px;margin-top:10px;flex-wrap:wrap}
+.hl-btn{background:#0f172a;border:1px solid #475569;color:#cbd5e1;padding:4px 10px;border-radius:6px;font-size:.76rem;cursor:pointer;transition:.15s}
+.hl-btn:hover{border-color:#f59e0b;color:#fbbf24}
+.hl-btn.on{background:#78350f;border-color:#f59e0b;color:#fde68a;font-weight:bold}
+.hl-btn.note-on{background:#1e3a5f;border-color:#38bdf8;color:#bae6fd;font-weight:bold}
+.hl-card{background:rgba(245,158,11,.08)!important;border-left:3px solid #f59e0b!important;padding-left:10px!important;border-radius:6px}
+.note-box{margin-top:8px;padding:8px 10px;background:#0f172a;border-left:3px solid #38bdf8;border-radius:6px;font-size:.84rem;color:#e2e8f0;line-height:1.6;white-space:pre-wrap}
+
 </style></head><body><noscript><p style="padding:24px;color:#f8fafc;line-height:1.7">此網站（傻T學習網）需要啟用 JavaScript 才能使用。請使用最新版 Chrome、Edge、Safari 或 Firefox 並開啟 JavaScript 後重新整理頁面。</p></noscript>
 
 <div id="auth"><div class="card ac"><h2>傻T學習網</h2>
@@ -2137,7 +2145,7 @@ chi7:'晉太元中=東晉孝武帝太元年間|武陵人捕魚為業=武陵郡�
 Object.keys(ANNO_Y).forEach(id=>{ANNO_X[id]=(ANNO_X[id]?ANNO_X[id]+'|':'')+ANNO_Y[id]});
 /* ===== 古文閱讀頁：標題固定、只看紅筆／修辭、作者圖像 ===== */
 let txK=null,txMode='';
-const stMini=id=>{const m=st.m.includes(id),r=st.r.includes(id);return `<span class="stm"><button class="${m?'m':''}" onclick="tog('${id}','m')">${m?'✅ 已熟練':'標記熟練'}</button><button class="${r?'r':''}" onclick="tog('${id}','r')">${r?'❌ 待複習':'標記不熟'}</button></span>`};
+const stMini=id=>{ensureHlNotes();const on=st.hl.includes(id),note=st.notes[id]||'';return `<span class="stm"><button class="hl-btn${on?' on':''}" data-hl-btn="${esc(id)}" onclick="event.stopPropagation();toggleHl('${esc(id)}')">${on?'🖍️ 已畫重點':'🖍️ 螢光筆'}</button><button class="hl-btn${note?' note-on':''}" data-note-btn="${esc(id)}" onclick="event.stopPropagation();openNoteModal('${esc(id)}')">${note?'📝 編輯註解':'📝 註解'}</button></span>`};
 function txSt(){const e=$('txSt');if(e&&txK)e.innerHTML=stMini(txK.id)}
 const TX_HINT='虛線＝字詞注釋；藍色波浪線＝常見修辭解讀（非唯一判定）；紅字＝考點。原文底本依通行課本與維基文庫整理，逐句語譯與注釋為 AI 輔助編整，點選查看。';
 function txOnly(m){txMode=txMode===m?'':m;$('txB').className=txMode?'o-'+txMode:'';
@@ -2512,7 +2520,7 @@ function itemHtml(k,n){const F=(window.FULLTEXT||{})[k.id],chi=k.s==='chi'&&F;
  const tg=chi?`<span style="display:flex;gap:6px;flex:none;flex-wrap:wrap;align-items:center">${stMini(k.id)}<button class="btn alt" style="padding:3px 10px;font-size:.8rem" onclick="authOpen('${k.id}')">✍️ 作者說明</button><button class="btn" style="padding:3px 10px;font-size:.8rem" onclick="openTxt('${k.id}')">📜 全文</button></span>`:((k.ys||k.y)?`<span class="muted">${esc(k.ys||k.y)}</span>`:'');
  const hd=`<h3 style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;font-size:1.1rem;color:#f59e0b;margin-bottom:4px"><span>${n}. ${esc(k.t)}${k.s==='chi'&&window.chiBadge?chiBadge(k):''}</span>${tg}</h3>`;
  if(chi)return `<div class="sheet" id="it_${k.id}" style="margin-bottom:16px">${hd}</div>`;
- return `<div class="sheet" id="it_${k.id}" style="margin-bottom:18px">${hd}${k.cs!==undefined?histRich(k):`<div class="big">${mt(k,k.d)}</div><div class="proof" style="display:block">${mt(k,k.x)}</div>`}${k.svg?`<div style="margin:10px 0;overflow-x:auto;background:#0f172a;border:1px solid #334155;border-radius:8px;padding:10px">${k.svg}</div>`:''}${(k.tb&&Array.isArray(k.tb))?k.tb.map(t=>`<div style="margin:10px 0;overflow-x:auto"><div class="muted" style="margin-bottom:4px;font-weight:bold">📊 ${esc(t.cap||'')}</div><table class="tbl"><thead><tr>${t.head.map(h=>`<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${t.rows.map(r=>`<tr>${r.map(c=>`<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`).join(''):''}${statusHtml(k.id)}</div>`}
+ ensureHlNotes();const _hlc=st.hl.includes(k.id)?' hl-card':'';return `<div class="sheet${_hlc}" id="it_${k.id}" style="margin-bottom:18px">${hd}${k.cs!==undefined?histRich(k):`<div class="big">${mt(k,k.d)}</div><div class="proof" style="display:block">${mt(k,k.x)}</div>`}${k.svg?`<div style="margin:10px 0;overflow-x:auto;background:#0f172a;border:1px solid #334155;border-radius:8px;padding:10px">${k.svg}</div>`:''}${(k.tb&&Array.isArray(k.tb))?k.tb.map(t=>`<div style="margin:10px 0;overflow-x:auto"><div class="muted" style="margin-bottom:4px;font-weight:bold">📊 ${esc(t.cap||'')}</div><table class="tbl"><thead><tr>${t.head.map(h=>`<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${t.rows.map(r=>`<tr>${r.map(c=>`<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`).join(''):''}${hlNoteHtml(k.id)}</div>`}
 function studyHtml(){if(curSubj==='math')return mathView();if(curSubj==='mex')return exHtml();
  const U=curUnit!==null?subjUnits(curSubj)[curUnit]:null;
  if(U&&U.vocab)return vocabHub(U);
@@ -2596,7 +2604,71 @@ const lvOK=k=>{const l=lvOf(k);return prefOK(k)&&(!k.gd||mGr==='all'||k.gd===mGr
 function mGrSet(v){mGr=v;mCat=null;mId=null;($('v-subj').style.display==='block'?renderSubj('math'):renderStudy())}
 function mSetUc(v){mUc=v;mCat=null;mId=null;($('v-subj').style.display==='block'?renderSubj('math'):renderStudy())}
 function mSetLv(v){mLv=v;mGr='all';mUc='all';mCat=null;mId=null;($('v-subj').style.display==='block'?renderSubj('math'):renderStudy())}
-function mStatus(id){const m=st.m.includes(id),r=st.r.includes(id);return `<div class="st"><button class="${m?'m':''}" onclick="tog('${id}','m')">${m?'已標記為熟練':'標記為熟練'}</button><button class="${r?'r':''}" onclick="tog('${id}','r')">${r?'已標記為不熟':'標記為不熟'}</button></div>`}
+
+function ensureHlNotes(){
+  if(!Array.isArray(st.hl))st.hl=[];
+  if(!st.notes||typeof st.notes!=='object'||Array.isArray(st.notes))st.notes={};
+}
+window.toggleHl=function(id){
+  ensureHlNotes();
+  const i=st.hl.indexOf(id);
+  if(i>=0){st.hl.splice(i,1);showErr('已取消螢光筆標記');}
+  else{st.hl.push(id);showErr('🖍️ 已使用螢光筆標記重點');}
+  save();
+  const el=document.getElementById('it_'+id);
+  if(el)el.classList.toggle('hl-card',st.hl.includes(id));
+  document.querySelectorAll(`[data-hl-btn="${id}"]`).forEach(b=>{
+    const on=st.hl.includes(id);
+    b.classList.toggle('on',on);
+    b.textContent=on?'🖍️ 已畫重點':'🖍️ 螢光筆';
+  });
+};
+window.openNoteModal=function(id){
+  ensureHlNotes();
+  const k=KB.find(x=>x.id===id);
+  const old=$('mNoteEdit');if(old)old.remove();
+  const cur=st.notes[id]||'';
+  const d=document.createElement('div');
+  d.id='mNoteEdit';d.className='modal on';d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');
+  d.innerHTML=`<div class="mc" style="border-color:#38bdf8">
+    <h3 style="color:#38bdf8;margin-bottom:8px">📝 編輯個人註解${k?'：'+esc(k.t):''}</h3>
+    <textarea class="in" id="noteTx" rows="5" style="width:100%" placeholder="寫下你的記憶口訣、解題心得或老師補充…">${esc(cur)}</textarea>
+    <div class="cfg" style="margin:10px 0 0;justify-content:flex-end">
+      ${cur?`<button class="btn alt" onclick="saveNoteItem('${esc(id)}','')">🗑️ 刪除註解</button>`:''}
+      <button class="btn alt" onclick="$('mNoteEdit').remove()">取消</button>
+      <button class="btn" onclick="saveNoteItem('${esc(id)}',$('noteTx').value)">💾 儲存註解</button>
+    </div>
+  </div>`;
+  document.body.appendChild(d);
+  setTimeout(()=>{const tx=$('noteTx');if(tx)tx.focus()},50);
+};
+window.saveNoteItem=function(id,val){
+  ensureHlNotes();
+  const v=String(val||'').trim();
+  if(v)st.notes[id]=v; else delete st.notes[id];
+  save();
+  if($('mNoteEdit'))$('mNoteEdit').remove();
+  showErr(v?'📝 已儲存個人註解':'已刪除註解');
+  document.querySelectorAll(`[data-note-box="${id}"]`).forEach(box=>{
+    box.style.display=v?'block':'none';
+    box.innerHTML=v?`<b>📝 我的註解：</b>${esc(v)}`:'';
+  });
+  document.querySelectorAll(`[data-note-btn="${id}"]`).forEach(b=>{
+    b.classList.toggle('note-on',!!v);
+    b.textContent=v?'📝 編輯註解':'📝 註解';
+  });
+};
+function hlNoteHtml(id){
+  ensureHlNotes();
+  const on=st.hl.includes(id),note=st.notes[id]||'';
+  return `<div class="note-box" data-note-box="${esc(id)}" style="display:${note?'block':'none'}">${note?`<b>📝 我的註解：</b>${esc(note)}`:''}</div>
+  <div class="hl-bar">
+    <button type="button" class="hl-btn${on?' on':''}" data-hl-btn="${esc(id)}" onclick="event.stopPropagation();toggleHl('${esc(id)}')">${on?'🖍️ 已畫重點':'🖍️ 螢光筆'}</button>
+    <button type="button" class="hl-btn${note?' note-on':''}" data-note-btn="${esc(id)}" onclick="event.stopPropagation();openNoteModal('${esc(id)}')">${note?'📝 編輯註解':'📝 註解'}</button>
+  </div>`;
+}
+
+function mStatus(id){return hlNoteHtml(id)}
 /* 數學條目分類：定理（可證明的結論、公式、不等式）／定義（約定與名詞）／性質（運算律、單調、對稱等） */
 const PROP_IDS=new Set([2,3,4,8,10,57,196,89,101,102,103,110,120,121,172,173,180,189,201,202,203,204,205,210,211,212,213,228,241]);
 const KT={t:'定理',d:'定義',p:'性質'};
@@ -2605,8 +2677,19 @@ const DEF_IDS=new Set([31,85,122,124,218,245,246,248]);/* 表示法、標準式�
 const kindOf=k=>{if(k.kd)return k.kd;const n=+String(k.id).slice(4);if(PROP_IDS.has(n))return '性質';if(DEF_IDS.has(n)||k.df||/定義|意義|概念|名詞/.test(k.t)||/^為什麼這樣定義/.test(k.x||''))return '定義';if(/性質/.test(k.t)||/[\u4e00-\u9fff]/.test(String(k.d).split('\n')[0]))return '性質';return '定理'};
 const isDef=k=>kindOf(k)==='定義';
 const mExList=()=>KB.filter(k=>k.s==='mex'&&catName(k)===mThemes()[mCat][0]&&lvOK(k));
-function mTabs(all){const T=[...['t','d','p'].map(c=>[c,KT[c],all.filter(k=>kindOf(k)===KT[c]).length]),['e','例題',mExList().length]];
- return `<div class="lvbar" style="margin:8px 0">${T.map(x=>`<a class="${mTab===x[0]?'on':''}" onclick="mTabSet('${x[0]}')">${x[1]}（${x[2]}）</a>`).join('')}</div>`}
+function isElJhMath(){
+  const stg=typeof getSubjStage==='function'?getSubjStage('math'):'';
+  return !!(window.MATH_GR_MAP&&window.MATH_GR_MAP[stg]);
+}
+function mTabs(all){
+  if(isElJhMath()){
+    const cur=(mTab==='e')?'e':'k';
+    const T=[['k','重點整理',all.length],['e','例題',mExList().length]];
+    return `<div class="lvbar" style="margin:8px 0">${T.map(x=>`<a class="${cur===x[0]?'on':''}" onclick="mTabSet('${x[0]}')">${x[1]}（${x[2]}）</a>`).join('')}</div>`;
+  }
+  const T=[...['t','d','p'].map(c=>[c,KT[c],all.filter(k=>kindOf(k)===KT[c]).length]),['e','例題',mExList().length]];
+  return `<div class="lvbar" style="margin:8px 0">${T.map(x=>`<a class="${mTab===x[0]?'on':''}" onclick="mTabSet('${x[0]}')">${x[1]}（${x[2]}）</a>`).join('')}</div>`;
+}
 const UCATS=['大學・微積分','大學・線性代數','大學・機率與統計','大學・離散數學','大學・微分方程','大學・基礎與哲學'];
 function lvBars(){const top=PFC?(PFC.stage==='高中'?[['all','全部'],['H','高中'],['U','大學']]:[['all','全部']]):[['all','全部'],['E','國小'],['JH','國中'],['H','高中'],['U','大學']],inH=['H','A','B','J','Y','S'].includes(mLv),cur=inH?'H':mLv,
  a=(arr,on,fn)=>arr.map(x=>`<a class="${on(x[0])?'on':''}" onclick="${fn}('${x[0]}')">${x[1]}</a>`).join('');
@@ -2680,9 +2763,10 @@ function mScope(){let a=null;try{a=users()[user.name]}catch(e){}const f=a&&a.pf;
 function mathView(){const L=bySubj('math').slice().sort((a,b)=>(b.ex?1:0)-(a.ex?1:0)),TH=mThemes(),inCat=c=>L.filter(k=>catName(k)===TH[c][0]&&lvOK(k)).sort(mSort);
  if(mCat===null){
   return '<div class="folders">'+TH.map((th,i)=>{const g=inCat(i);if(!th[3]&&!g.length)return '';const sub=g.length?`${g.length} 個知識點`:'尚無知識點';return `<div class="fold" onclick="mOpen(${i})"><span><b>${esc(th[0])}</b>${th[1]?`<div class="muted" style="font-size:.78rem;font-weight:400;margin-top:2px">${esc(th[1])}</div>`:''}</span><span class="muted" style="font-size:.78rem;flex:none">${sub}</span></div>`}).join('')+'</div>'}
- const all=inCat(mCat),g=all.filter(k=>kindOf(k)===KT[mTab]),crumb=`<div class="crumb"><a onclick="mBack(0)">數學</a> › ${mId?`<a onclick="mBack(1)">${esc(TH[mCat][0])}</a>`:esc(TH[mCat][0])}</div>`;
- if(!mId&&!all.length&&mTab!=='e'){return crumb+'<div class="card muted" style="text-align:center;padding:24px">📭 本章目前尚無知識點。</div>'}
- if(!mId&&mTab==='e'){const E=mExList();return crumb+mTabs(all)+(E.length?exHtml(E):'<div class="muted">本章尚無例題。</div>')}
+ const eljh=isElJhMath();
+ const all=inCat(mCat),g=eljh?all:all.filter(k=>kindOf(k)===KT[mTab]),crumb=`<div class="crumb"><a onclick="mBack(0)">數學</a> › ${mId?`<a onclick="mBack(1)">${esc(TH[mCat][0])}</a>`:esc(TH[mCat][0])}</div>`;
+ if(!mId&&mTab==='e'){const E=mExList();return crumb+mTabs(all)+(E.length?exHtml(E):'<div class="card muted" style="text-align:center;padding:20px">📭 本章目前尚無例題。</div>')}
+ if(!mId&&!all.length){return crumb+mTabs(all)+'<div class="card muted" style="text-align:center;padding:20px">📭 本章目前尚無重點整理。</div>'}
  if(!mId&&!g.length)return crumb+mTabs(all)+'<div class="muted">本章尚無此類條目。</div>';
  if(!mId)return crumb+mTabs(all)+g.map(k=>`<div class="row mrow" onclick="mItem('${k.id}')"><span class="mn"><b>${esc(k.t)}</b><span class="lv">${lvTag(k)}</span>${st.m.includes(k.id)?'<span class="muted">　已熟練</span>':st.r.includes(k.id)?'<span class="muted">　待複習</span>':''}</span><span class="mfm">${mf(k.d.split('\n')[0])}</span></div>`).join('');
  const k=g.find(x=>x.id===mId),i=g.indexOf(k);
@@ -4615,12 +4699,17 @@ function renderHallDrop(){
   const hist=getHallHist();
   const presetsHtml=PRESETS.map((p,i)=>`<button type="button" class="chip" onclick="applyPreset(${i})">${esc(p.n)}</button>`).join('');
   const histHtml=hist.length
-    ? `<div style="margin-bottom:10px;padding-bottom:8px;border-bottom:1px solid #334155">
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px"><span class="muted" style="font-size:.76rem">🕒 歷史搜尋紀錄</span><button type="button" class="cdrop" onclick="clearHallHist(event)">清除紀錄</button></div>
-        <div style="display:flex;flex-direction:column;gap:2px">${hist.map(h=>`<div style="display:flex;justify-content:space-between;align-items:center;padding:5px 8px;border-radius:6px;cursor:pointer;background:#1e293b" onclick="pickHallHist('${esc(h).replace(/'/g,"&#39;")}')"><span>🔍 ${esc(h)}</span><button type="button" class="cdrop" style="border:0;padding:0 6px" onclick="delHallHist(event,'${esc(h).replace(/'/g,"&#39;")}')">✕</button></div>`).join('')}</div>
-      </div>`
-    : '';
-  d.innerHTML=`${histHtml}<div><div class="muted" style="font-size:.76rem;margin-bottom:6px">⚡ 一鍵套用推薦課表：</div><div class="qchips">${presetsHtml}</div></div>`;
+    ? `<div style="display:flex;flex-direction:column;gap:4px">${hist.map(h=>`<div style="display:flex;justify-content:space-between;align-items:center;padding:6px 10px;border-radius:6px;cursor:pointer;background:#1e293b;border:1px solid #334155" onclick="pickHallHist('${esc(h).replace(/'/g,"&#39;")}')"><span>🕒 ${esc(h)}</span><button type="button" class="cdrop" style="border:0;padding:0 6px" onclick="delHallHist(event,'${esc(h).replace(/'/g,"&#39;")}')">✕</button></div>`).join('')}</div>`
+    : '<div class="muted" style="font-size:.8rem;padding:4px 0">尚無歷史搜尋紀錄</div>';
+  d.innerHTML=`
+    <div style="background:#0f172a;border:1px solid #334155;border-radius:8px;padding:10px;margin-bottom:10px">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px"><b style="font-size:.8rem;color:#38bdf8">🕒 歷次搜尋紀錄</b>${hist.length?'<button type="button" class="cdrop" onclick="clearHallHist(event)">清除紀錄</button>':''}</div>
+      ${histHtml}
+    </div>
+    <div style="background:#0f172a;border:1px solid #f59e0b55;border-radius:8px;padding:10px">
+      <div style="margin-bottom:6px"><b style="font-size:.8rem;color:#f59e0b">⚡ 建議搜尋／推薦課表</b></div>
+      <div class="qchips">${presetsHtml}</div>
+    </div>`;
 }
 document.addEventListener('click',e=>{
   const w=$('hallSearchWrap'),d=$('hallDrop');
@@ -4690,7 +4779,7 @@ window.renderCourseHall=function(){
         <button class="btn alt" onclick="go('home')">← 返回我的課表</button>
       </div>
       <div id="hallSearchWrap" style="position:relative;margin-top:10px">
-        <input class="in" id="hallSearch" style="width:100%" value="${esc(hallQ)}" placeholder="🔍 搜尋課程名稱、出版社（康軒／南一／翰林）或重點知識" onfocus="openHallDrop()" onclick="openHallDrop()" oninput="setHallQ(this.value)" onkeydown="if(event.key==='Enter'){addHallHist(this.value);const d=$('hallDrop');if(d)d.style.display='none'}">
+        <input class="in" id="hallSearch" autocomplete="off" style="width:100%" value="${esc(hallQ)}" placeholder="🔍 搜尋課程名稱、出版社（康軒／南一／翰林）或重點知識" onfocus="openHallDrop()" onclick="openHallDrop()" oninput="setHallQ(this.value)" onkeydown="if(event.key==='Enter'){addHallHist(this.value);const d=$('hallDrop');if(d)d.style.display='none'}">
         <div id="hallDrop" style="display:none;position:absolute;left:0;right:0;top:100%;margin-top:4px;z-index:25;background:#0f172a;border:1px solid #f59e0b;border-radius:10px;padding:12px;box-shadow:0 10px 28px rgba(0,0,0,.6)"></div>
       </div>
     </div>
@@ -4814,34 +4903,202 @@ const MATH_CH=window.MATH_CH={
 };
 
 const CHI_CH=window.CHI_CH={
-  1:{'上':['一、注音符號與拼音','二、校園生活與問候','三、自然觀察與兒歌','四、家庭與童話故事'],
-     '下':['一、春天與大自然','二、友誼與分享','三、生活好習慣','四、童詩與想像世界']},
-  2:{'上':['一、快樂的學習','二、動物好朋友','三、生活小發現','四、品格故事與寓言'],
-     '下':['一、季節與風景','二、動手做與觀察','三、傳統節慶文化','四、童話與創意閱讀']},
-  3:{'上':['一、成長與自我探索','二、臺灣鄉土風情','三、科學與好奇心','四、經典寓言與成語'],
-     '下':['一、自然生態保護','二、名人故事與夢想','三、閱讀策略與寫作','四、唐詩選讀與賞析']},
-  4:{'上':['一、走讀家鄉與旅行','二、藝術與美感體驗','三、問題解決與思辨','四、成語典故與短文'],
-     '下':['一、多元文化與尊重','二、科技與生活變遷','三、記敘文與描寫技巧','四、古典詩詞入門']},
-  5:{'上':['一、生命的韌性與關懷','二、人文歷史與古蹟','三、說明文與資訊統整','四、絕句與律詩賞析'],
-     '下':['一、環境永續與行動','二、文學名著導讀','三、議論文基礎與立論','四、古今短篇故事']},
-  6:{'上':['一、青春成長與夢想','二、世界視野與文化','三、讀書方法與筆記','四、古典散文入門'],
-     '下':['一、感恩與畢業季','二、思辨與媒體識讀','三、多元文本比較閱讀','四、國中小銜接文言選讀']},
-  7:{'上':['一、雅量／夏夜（現代詩與散文）','二、論語選／絕句選（古文入門）','三、背影／兒時記趣（記敘與觀察）','四、紙船印象／詞選'],
-     '下':['一、五柳先生傳／賣油翁','二、木蘭詩／樂府詩選','三、謝天／音樂家與職籃巨星','四、律詩選／動物生態文學']},
-  8:{'上':['一、田園之秋選／鳥（寫景抒情）','二、張釋之執法／愛蓮說','三、古詩十九首選／律詩賞析','四、大明湖／現代小說選讀'],
-     '下':['一、記承天夜遊／陋室銘','二、空城計／三國演義選','三、運動家的風度（議論文）','四、生命教育與臺灣文學選']},
-  9:{'上':['一、生於憂患死於安樂／孟子選','二、岳陽樓記／醉翁亭記','三、詞選（蘇軾、辛棄疾、李清照）','四、會考文言與白話閱讀統整'],
-     '下':['一、出師表選／古文名篇','二、現代散文與新詩賞析','三、會考寫作測驗與審題策略','四、跨文本與圖表閱讀總複習']}
+  1:{
+    '上':{'康軒':['一、注音符號與聲調','二、拍拍手與兒歌','三、我的好朋友','四、動物樂園'],
+          '南一':['一、注音拼音入門','二、快樂上學去','三、自然小觀察','四、溫馨的家'],
+          '翰林':['一、認識注音符號','二、早安你好','三、生活小故事','四、童詩與兒歌']},
+    '下':{'康軒':['一、春天來了','二、一起玩遊戲','三、生活好習慣','四、童話世界'],
+          '南一':['一、美麗的季節','二、分享最快樂','三、動手做一做','四、想像小精靈'],
+          '翰林':['一、大自然的聲音','二、好朋友手牽手','三、禮貌小天使','四、快樂閱讀趣']}
+  },
+  2:{
+    '上':{'康軒':['一、快樂的校園','二、動物的秘密','三、生活中的發現','四、品格小寓言'],
+          '南一':['一、新學期新希望','二、大自然好朋友','三、觀察與記錄','四、誠實與勇敢'],
+          '翰林':['一、一起去郊遊','二、可愛的小動物','三、生活智慧王','四、伊索寓言選']},
+    '下':{'康軒':['一、四季風景畫','二、傳統節慶文化','三、動腦想辦法','四、創意童話'],
+          '南一':['一、臺灣節慶趣','二、小小科學家','三、閱讀與表達','四、奇幻故事屋'],
+          '翰林':['一、春夏秋冬','二、端午與中秋','三、觀察日記','四、故事接龍']}
+  },
+  3:{
+    '上':{'康軒':['一、成長與自我','二、家鄉的風光','三、好奇與探索','四、成語與寓言'],
+          '南一':['一、認識自己','二、臺灣鄉土情','三、科學小故事','四、經典成語入門'],
+          '翰林':['一、我的夢想','二、走讀臺灣','三、自然奧秘','四、寓言中的智慧']},
+    '下':{'康軒':['一、生態與環保','二、名人成長故事','三、記敘文入門','四、唐詩五絕賞析'],
+          '南一':['一、愛護地球','二、勇敢追夢的人','三、寫作好幫手','四、古典絕句選讀'],
+          '翰林':['一、自然守護者','二、人物特寫','三、閱讀理解策略','四、唐詩與生活']}
+  },
+  4:{
+    '上':{'康軒':['一、旅行的意義','二、藝術與美感','三、思辨與解決問題','四、成語典故'],
+          '南一':['一、發現家鄉美','二、生活藝術家','三、邏輯小偵探','四、短文與成語'],
+          '翰林':['一、行萬里路','二、音樂與繪畫','三、動腦解難題','四、古典故事選']},
+    '下':{'康軒':['一、多元文化尊重','二、科技改變生活','三、描寫與修辭','四、古典詩詞選'],
+          '南一':['一、世界文化之窗','二、發明與創新','三、修辭魔法師','四、唐宋詩選'],
+          '翰林':['一、包容與尊重','二、未來科技夢','三、生動寫景法','四、詩詞中的四季']}
+  },
+  5:{
+    '上':{'康軒':['一、生命的韌性','二、古蹟與歷史','三、說明文統整','四、絕句與律詩'],
+          '南一':['一、逆境中的力量','二、人文風景線','三、資訊整理術','四、唐詩格律入門'],
+          '翰林':['一、關懷與同理','二、走進歷史現場','三、圖表與說明文','四、古典詩歌賞析']},
+    '下':{'康軒':['一、環境永續行動','二、名著導讀','三、議論文基礎','四、古今短篇故事'],
+          '南一':['一、綠色地球村','二、經典小說選讀','三、觀點與論證','四、文言短篇初探'],
+          '翰林':['一、永續生活家','二、少年讀名著','三、說理有條理','四、世說新語選讀']}
+  },
+  6:{
+    '上':{'康軒':['一、青春與夢想','二、世界大視野','三、筆記與摘要法','四、古典散文入門'],
+          '南一':['一、少年心事','二、跨文化交流','三、高效閱讀法','四、文言文基礎句型'],
+          '翰林':['一、迎向成長','二、放眼看世界','三、摘要與提問','四、寓言文言選']},
+    '下':{'康軒':['一、感恩與畢業','二、媒體識讀與思辨','三、跨文本比較','四、國中小銜接古文'],
+          '南一':['一、珍重再見','二、獨立思考力','三、多文本閱讀','四、經典古文先修'],
+          '翰林':['一、友誼長存','二、資訊判讀力','三、主題統整閱讀','四、論語與短文選']}
+  },
+  7:{
+    '上':{'康軒':['一、夏夜／雅量（現代詩與散文）','二、論語選／絕句選','三、背影／兒時記趣','四、紙船印象／詞選'],
+          '南一':['一、夏夜／負荷（親情與詩歌）','二、論語選／近體詩選','三、兒時記趣／背影','四、賣油翁／現代散文'],
+          '翰林':['一、雅量／夏夜','二、絕句選／論語選','三、背影／大樹之歌','四、兒時記趣／寓言選']},
+    '下':{'康軒':['一、五柳先生傳／賣油翁','二、木蘭詩／樂府詩選','三、謝天／音樂家與職籃巨星','四、律詩選／自然書寫'],
+          '南一':['一、五柳先生傳／世說新語選','二、木蘭詩／古詩選','三、謝天／生命教育選文','四、律詩賞析／動物文學'],
+          '翰林':['一、賣油翁／五柳先生傳','二、木蘭詩／民歌選','三、謝天／人物專訪','四、近體詩格律／鄉土散文']}
+  },
+  8:{
+    '上':{'康軒':['一、田園之秋選／鳥','二、張釋之執法／愛蓮說','三、古詩十九首選／律詩','四、大明湖／現代小說'],
+          '南一':['一、鳥／田園之秋選','二、愛蓮說／張釋之執法','三、古詩選／唐詩賞析','四、大明湖／臺灣小說選'],
+          '翰林':['一、田園之秋選／聲音鐘','二、愛蓮說／世說新語選','三、張釋之執法／古詩選','四、大明湖／現代散文']},
+    '下':{'康軒':['一、記承天夜遊／陋室銘','二、空城計（三國演義選）','三、運動家的風度','四、生命與臺灣文學'],
+          '南一':['一、陋室銘／記承天夜遊','二、空城計／古典小說選','三、運動家的風度（議論文）','四、原住民與鄉土文學'],
+          '翰林':['一、記承天夜遊／陋室銘','二、空城計／水滸傳選','三、議論文寫作與論證','四、當代臺灣散文選']}
+  },
+  9:{
+    '上':{'康軒':['一、生於憂患死於安樂','二、岳陽樓記／醉翁亭記','三、宋詞選（蘇軾、辛棄疾）','四、會考文言與白話統整'],
+          '南一':['一、孟子選（生於憂患）','二、醉翁亭記／岳陽樓記','三、詞選（婉約與豪放）','四、會考長文閱讀策略'],
+          '翰林':['一、生於憂患死於安樂','二、岳陽樓記／記遊散文','三、宋詞名篇賞析','四、會考文言文實詞虛詞']},
+    '下':{'康軒':['一、出師表選／古文名篇','二、現代散文與新詩','三、會考寫作審題與立意','四、跨文本圖表總複習'],
+          '南一':['一、古文名篇總整理','二、現代文學鑑賞','三、會考作文高分結構','四、素養題與圖表判讀'],
+          '翰林':['一、經典古文回顧','二、新詩與散文比較','三、會考寫作實戰技巧','四、會考衝刺總複習']}
+  }
 };
-function chiSubBarHtml(stg){
+const CHI_AGE_NOTES={
+  1:[['注音聲調與拼音規則','一聲陰平、二聲陽平、三聲上聲、四聲去聲與輕聲；結合韻（ㄧ、ㄨ、ㄩ）的拼讀練習。','適合小一剛接觸國字與注音，透過兒歌與朗讀建立語感。']],
+  2:[['基本標點符號與短句造句','句號（。）、逗號（，）、問號（？）、驚嘆號（！）的正確使用，以及「因為…所以…」等基本句型。','幫助小二學生寫出完整通順的生活日記與短文。']],
+  3:[['常見修辭入門：譬喻與擬人','譬喻用「像、彷彿、如同」把事物比作另一種事物；擬人賦予動植物或物品人的動作與心情。','小三開始進入段落寫作，善用修辭可讓文章更生動。']],
+  4:[['記敘文四要素與成語運用','時間、地點、人物、事件（起因、經過、結果）；結合日常成語讓描寫更精準。','適合小四練習寫景與遊記，掌握段落起承轉合。']],
+  5:[['說明文與議論文基礎','說明文重在客觀介紹事物特徵（舉例、分類、比較）；議論文需有明確論點與支持理由。','小五高年級培養資訊統整與表達個人觀點的能力。']],
+  6:[['古典詩詞格律與文言入門','五言絕句、七言絕句的押韻與對仗概念，以及常見文言字詞（之、乎、者、也、曰）初探。','幫助小六順利銜接國中階段的文言文閱讀。']],
+  7:[['國一文言文基礎與近體詩','掌握古今詞義差異、主語省略與倒裝句；分辨絕句（4句）與律詩（8句，頷聯頸聯須對仗）。','對應國一核心選文（論語選、兒時記趣、五柳先生傳、木蘭詩）。']],
+  8:[['國二古文鑑賞與議論文架構','學習寫景抒情（記承天夜遊）、託物言志（愛蓮說、陋室銘）與議論文的論點、論據、論證。','深化閱讀理解，為國三會考長文閱讀奠基。']],
+  9:[['會考閱讀素養與寫作策略','文言文實詞虛詞推敲、非連續文本（圖表＋文章）跨段落統整，以及會考作文審題、立意與取材。','針對國中教育會考國文科核心題型進行系統複習。']]
+};
+let _chiUnitIdx=null;
+window.chiOpenUnit=function(i){_chiUnitIdx=i;renderSubj('chi')};
+window.chiBackUnits=function(){_chiUnitIdx=null;renderSubj('chi')};
+function chiElJhView(stg){
   const gr=CHI_GR_MAP[stg];
   if(!gr)return '';
-  const sem=CHI_SEM_MAP[stg]||'上';
-  const chs=(CHI_CH[gr]&&CHI_CH[gr][sem])||[];
-  if(!chs.length)return '';
-  return `<div class="card" style="padding:12px 14px;margin-bottom:10px;border-color:#38bdf866">
-    <div style="font-weight:bold;color:#38bdf8;font-size:.92rem;margin-bottom:6px">📖 ${esc(stg)} 課本單元（共 ${chs.length} 單元）</div>
-    <div style="display:flex;flex-wrap:wrap;gap:6px">${chs.map(c=>`<span style="background:#0f172a;border:1px solid #334155;border-radius:6px;padding:3px 9px;font-size:.82rem;color:#e2e8f0">${esc(c)}</span>`).join('')}</div>
+  const sem=CHI_SEM_MAP[stg]||'上',pub=CHI_PUB_MAP[stg]||'康軒';
+  const chs=(CHI_CH[gr]&&CHI_CH[gr][sem]&&CHI_CH[gr][sem][pub])||[];
+  const notes=CHI_AGE_NOTES[gr]||[];
+  if(_chiUnitIdx===null){
+    return `<div class="folders">`+chs.map((c,i)=>{
+      const cnt=i===0?notes.length:0;
+      const sub=cnt?`${cnt} 個適齡重點`:'尚無知識點';
+      return `<div class="fold" onclick="chiOpenUnit(${i})"><span><b>${esc(c)}</b></span><span class="muted" style="font-size:.78rem;flex:none">${sub}</span></div>`;
+    }).join('')+`</div>`;
+  }
+  const title=chs[_chiUnitIdx]||'單元';
+  const crumb=`<div class="crumb"><a onclick="chiBackUnits()">${esc(stg)}</a> › ${esc(title)}</div>`;
+  if(_chiUnitIdx===0&&notes.length){
+    return crumb+notes.map((r,idx)=>{
+      const id=`chi_g${gr}_${sem}_${idx}`;
+      ensureHlNotes();const hlc=st.hl.includes(id)?' hl-card':'';
+      return `<div class="sheet${hlc}" id="it_${id}" style="margin-bottom:16px"><h3 style="font-size:1.08rem;color:#f59e0b;margin-bottom:6px">${idx+1}. ${esc(r[0])}</h3><div class="big">${esc(r[1])}</div><div class="proof" style="display:block">${esc(r[2])}</div>${hlNoteHtml(id)}</div>`;
+    }).join('');
+  }
+  return crumb+`<div class="card muted" style="text-align:center;padding:24px">📭 本單元目前尚無知識點。</div>`;
+}
+
+window.cryptoLabTab=function(t){
+  ['caesar','xor','sha'].forEach(k=>{
+    const p=$('clab_'+k),b=$('clbt_'+k);
+    if(p)p.style.display=(k===t?'block':'none');
+    if(b)b.classList.toggle('on',k===t);
+  });
+  if(t==='caesar')clRunCaesar();
+  if(t==='xor')clRunXor();
+  if(t==='sha')clRunSha();
+};
+window.clRunCaesar=function(){
+  const txt=($('clCIn')&&$('clCIn').value)||'';
+  const sh=+($('clCSh')&&$('clCSh').value)||0;
+  if($('clCShV'))$('clCShV').textContent=sh;
+  const out=txt.replace(/[A-Za-z]/g,ch=>{
+    const base=ch<='Z'?65:97;
+    return String.fromCharCode(((ch.charCodeAt(0)-base+sh)%26+26)%26+base);
+  });
+  if($('clCOut'))$('clCOut').textContent=out;
+};
+window.clRunXor=function(){
+  const txt=($('clXIn')&&$('clXIn').value)||'';
+  const key=($('clXKey')&&$('clXKey').value)||'K';
+  let hex=[],dec='';
+  for(let i=0;i<txt.length;i++){
+    const c=txt.charCodeAt(i)^key.charCodeAt(i%key.length);
+    hex.push(c.toString(16).padStart(2,'0').toUpperCase());
+    dec+=String.fromCharCode(c^key.charCodeAt(i%key.length));
+  }
+  if($('clXHex'))$('clXHex').textContent=hex.join(' ')||'（空）';
+  if($('clXDec'))$('clXDec').textContent=dec;
+};
+window.clRunSha=async function(){
+  const a=($('clS1')&&$('clS1').value)||'',b=($('clS2')&&$('clS2').value)||'';
+  const o1=$('clSO1'),o2=$('clSO2'),stEl=$('clSStat');
+  if(!(window.crypto&&crypto.subtle)){if(stEl)stEl.textContent='⚠️ 目前環境不支援 Web Crypto SHA-256';return;}
+  const enc=new TextEncoder();
+  const [b1,b2]=await Promise.all([
+    crypto.subtle.digest('SHA-256',enc.encode(a)),
+    crypto.subtle.digest('SHA-256',enc.encode(b))
+  ]);
+  const u1=new Uint8Array(b1),u2=new Uint8Array(b2);
+  const toH=u=>Array.from(u,x=>x.toString(16).padStart(2,'0')).join('');
+  const h1=toH(u1),h2=toH(u2);
+  let diffBits=0;
+  for(let i=0;i<u1.length;i++){let x=u1[i]^u2[i];while(x){diffBits+=x&1;x>>=1;}}
+  if(o1)o1.textContent=h1;
+  if(o2)o2.innerHTML=h2.split('').map((ch,i)=>ch!==h1[i]?`<span style="color:#f59e0b;font-weight:bold">${ch}</span>`:ch).join('');
+  if(stEl)stEl.innerHTML=`位元差異：<b style="color:#38bdf8">${diffBits} / 256 bits</b>（翻轉率 <b style="color:#34d399">${(diffBits*100/256).toFixed(1)}%</b> — 理想雪崩效應約 50%）`;
+};
+function cryptoLabHtml(){
+  return `<div class="card" style="border-color:#38bdf8;margin-bottom:14px">
+    <h3 style="margin:0 0 8px">🧪 密碼學互動實驗室</h3>
+    <div class="tabs" style="margin-bottom:10px">
+      <button class="tab on" id="clbt_caesar" onclick="cryptoLabTab('caesar')">🔤 凱撒位移</button>
+      <button class="tab" id="clbt_xor" onclick="cryptoLabTab('xor')">⚡ XOR 串流加密</button>
+      <button class="tab" id="clbt_sha" onclick="cryptoLabTab('sha')">❄️ SHA-256 雪崩效應</button>
+    </div>
+    <div id="clab_caesar">
+      <div class="cfg" style="margin-bottom:8px">
+        <input class="in" id="clCIn" style="flex:1;min-width:160px" value="HELLO CRYPTO" oninput="clRunCaesar()" placeholder="輸入英文明文">
+        <label class="muted">位移量 Shift：<b id="clCShV" style="color:#f59e0b">3</b></label>
+        <input type="range" id="clCSh" min="0" max="25" value="3" oninput="clRunCaesar()">
+      </div>
+      <div class="box">密文輸出：<b id="clCOut" style="color:#34d399;letter-spacing:1px">KHOOR FUBSWR</b></div>
+    </div>
+    <div id="clab_xor" style="display:none">
+      <div class="cfg" style="margin-bottom:8px">
+        <input class="in" id="clXIn" style="flex:1;min-width:140px" value="Secret123" oninput="clRunXor()" placeholder="明文 P">
+        <input class="in" id="clXKey" style="width:140px" value="KEY" oninput="clRunXor()" placeholder="金鑰 K">
+      </div>
+      <div class="box">Hex 密文 (P ⊕ K)：<code id="clXHex" style="color:#fbbf24"></code><br>再次異或還原 (C ⊕ K)：<b id="clXDec" style="color:#34d399"></b></div>
+    </div>
+    <div id="clab_sha" style="display:none">
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px;margin-bottom:8px">
+        <input class="in" id="clS1" value="Hello Crypto" oninput="clRunSha()" placeholder="輸入 A">
+        <input class="in" id="clS2" value="Hello crypto" oninput="clRunSha()" placeholder="輸入 B（僅改 1 字元）">
+      </div>
+      <div class="box" style="word-break:break-all;font-family:monospace;font-size:.82rem">
+        <div>A：<span id="clSO1"></span></div>
+        <div>B：<span id="clSO2"></span></div>
+        <div id="clSStat" style="margin-top:6px;font-family:sans-serif"></div>
+      </div>
+    </div>
   </div>`;
 }
 
@@ -4940,6 +5197,7 @@ window.renderSubj=function(s){
     </div>
   </div>`;
 
+  if(s==='crypto'&&typeof cryptoLabHtml==='function'){h+=cryptoLabHtml();}
   if(s==='civ'){h+=`<div class="box" style="border-color:#64748b;font-size:.8rem">⚖️ <b>法規與現況說明（資料基準：2026 年）：</b>本區內容為高中公民課綱重點整理；條文與制度可能隨修法異動，實務細節請以<a href="https://law.moj.gov.tw/" target="_blank" rel="noopener">全國法規資料庫</a>與司法院最新公告為準。</div>`;if(typeof newsCard==='function')h+=newsCard();}
   if(s==='geo'){h+=`<div class="box" style="border-color:#64748b;font-size:.8rem">🌍 <b>數據基準說明：</b>氣候、人口、能源與災害比例隨年度變動，條目內數據為教學參考值，最新統計請查閱中央氣象署、內政部與經濟部能源署公告。</div>`;}
   if(s==='hist'){h+=`<div class="box" style="border-color:#64748b;font-size:.8rem">📜 <b>史學觀點與試題說明：</b>歷史事件的因果整理僅呈現常見解釋與主要因素之一，非單一定論；標註「115學測」等題號請以大考中心公布之正式試題與解答為準。</div>`;}
@@ -4947,8 +5205,9 @@ window.renderSubj=function(s){
   if(s==='math'){
     mCat=null;mId=null;
     h+=mathView();
+  }else if(s==='chi'&&window.CHI_GR_MAP&&window.CHI_GR_MAP[stg]){
+    h+=chiElJhView(stg);
   }else{
-    if(s==='chi')h+=chiSubBarHtml(stg);
     const U=subjUnits(s);
     let last=null;
     U.forEach(u=>{
@@ -4977,9 +5236,10 @@ window.renderSubj=function(s){
     if(last!==null)h+='</div>';
   }
 
-  if(typeof examCard==='function'&&stageBucket(stg)!=='大學')h+=examCard(s);
+  if(typeof examCard==='function'&&stageBucket(stg)!=='大學'&&!(s==='chi'&&stageBucket(stg)!=='高中'))h+=examCard(s);
   v.innerHTML=h;
   if(s==='civ'&&typeof newsInit==='function')newsInit();
+  if(s==='crypto'&&typeof clRunCaesar==='function'){clRunCaesar();}
 };
 
 /* ===== 優化 study 頁標題，附返回科目主頁麵包屑 ===== */
