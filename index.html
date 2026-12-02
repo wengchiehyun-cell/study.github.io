@@ -1547,6 +1547,37 @@ U_CS('net',[
   setSvg('net2',`<svg viewBox="0 0 460 120" style="width:100%;max-width:460px;height:auto;display:block;margin:0 auto" xmlns="http://www.w3.org/2000/svg"><text x="230" y="16" fill="#f59e0b" font-size="12" font-weight="bold" text-anchor="middle">TCP 三向交握（Three-Way Handshake）</text><rect x="30" y="26" width="80" height="24" rx="4" fill="#1e293b" stroke="#38bdf8"/><text x="70" y="42" fill="#38bdf8" font-size="11" text-anchor="middle">Client</text><rect x="350" y="26" width="80" height="24" rx="4" fill="#1e293b" stroke="#10b981"/><text x="390" y="42" fill="#34d399" font-size="11" text-anchor="middle">Server</text><line x1="70" y1="50" x2="70" y2="112" stroke="#475569" stroke-width="2"/><line x1="390" y1="50" x2="390" y2="112" stroke="#475569" stroke-width="2"/><line x1="70" y1="62" x2="386" y2="74" stroke="#38bdf8" stroke-width="2"/><text x="230" y="64" fill="#e2e8f0" font-size="10" text-anchor="middle">1. SYN (seq=x) →</text><line x1="390" y1="82" x2="74" y2="94" stroke="#10b981" stroke-width="2"/><text x="230" y="84" fill="#6ee7b7" font-size="10" text-anchor="middle">← 2. SYN-ACK (seq=y, ack=x+1)</text><line x1="70" y1="102" x2="386" y2="110" stroke="#f59e0b" stroke-width="2"/><text x="230" y="103" fill="#fbbf24" font-size="10" text-anchor="middle">3. ACK (ack=y+1) →</text></svg>`);
 })();
 
+
+/* ===== 大學課程深度擴編：補齊全 13 科 SVG 圖表與實務／範例解析 ===== */
+(function(){
+  const setSvg=(id,svg)=>{const k=KB.find(x=>x.id===id);if(k&&!k.svg)k.svg=svg};
+  // rev SVG: x86-64 Stack Frame
+  setSvg('rev1',`<svg viewBox="0 0 480 140" style="width:100%;max-width:480px;height:auto;display:block;margin:0 auto" xmlns="http://www.w3.org/2000/svg"><text x="240" y="16" fill="#f59e0b" font-size="12" font-weight="bold" text-anchor="middle">x86-64 函式堆疊框（Stack Frame，高位址 → 低位址向下生長）</text><rect x="130" y="24" width="220" height="24" fill="#1e293b" stroke="#38bdf8"/><text x="240" y="40" fill="#38bdf8" font-size="10" text-anchor="middle">呼叫者參數（第 7+ 個參數）</text><rect x="130" y="48" width="220" height="24" fill="#7f1d1d" stroke="#f87171"/><text x="240" y="64" fill="#fecaca" font-size="10" font-weight="bold" text-anchor="middle">返回位址（Saved RIP）← 溢位攻擊目標</text><rect x="130" y="72" width="220" height="24" fill="#1e293b" stroke="#f59e0b"/><text x="240" y="88" fill="#fbbf24" font-size="10" text-anchor="middle">舊基底指標（Saved RBP）← RBP</text><rect x="130" y="96" width="220" height="32" fill="#064e3b" stroke="#10b981"/><text x="240" y="116" fill="#6ee7b7" font-size="10" text-anchor="middle">區域變數與緩衝區（Local Vars）← RSP</text><text x="70" y="40" fill="#94a3b8" font-size="9" text-anchor="middle">高位址</text><text x="70" y="118" fill="#94a3b8" font-size="9" text-anchor="middle">低位址 ↓</text></svg>`);
+  // db SVG: B+ Tree structure
+  setSvg('db3',`<svg viewBox="0 0 520 125" style="width:100%;max-width:520px;height:auto;display:block;margin:0 auto" xmlns="http://www.w3.org/2000/svg"><text x="260" y="16" fill="#f59e0b" font-size="12" font-weight="bold" text-anchor="middle">B+ Tree 索引結構（內部節點僅存鍵值，葉節點雙向串連）</text><rect x="200" y="26" width="120" height="26" rx="4" fill="#1e293b" stroke="#f59e0b"/><text x="260" y="43" fill="#fbbf24" font-size="11" text-anchor="middle">Root: [ 20 | 50 ]</text><line x1="220" y1="52" x2="90" y2="82" stroke="#94a3b8" stroke-width="1.5"/><line x1="260" y1="52" x2="260" y2="82" stroke="#94a3b8" stroke-width="1.5"/><line x1="300" y1="52" x2="430" y2="82" stroke="#94a3b8" stroke-width="1.5"/><rect x="25" y="82" width="130" height="28" rx="4" fill="#064e3b" stroke="#10b981"/><text x="90" y="100" fill="#6ee7b7" font-size="10" text-anchor="middle">Leaf: [5, 12, 18] + Data</text><rect x="195" y="82" width="130" height="28" rx="4" fill="#064e3b" stroke="#10b981"/><text x="260" y="100" fill="#6ee7b7" font-size="10" text-anchor="middle">Leaf: [20, 35, 42] + Data</text><rect x="365" y="82" width="130" height="28" rx="4" fill="#064e3b" stroke="#10b981"/><text x="430" y="100" fill="#6ee7b7" font-size="10" text-anchor="middle">Leaf: [50, 68, 90] + Data</text><line x1="155" y1="96" x2="195" y2="96" stroke="#38bdf8" stroke-width="2"/><line x1="325" y1="96" x2="365" y2="96" stroke="#38bdf8" stroke-width="2"/></svg>`);
+  // University Math SVGs
+  setSvg('math5601',`<svg viewBox="0 0 480 120" style="width:100%;max-width:480px;height:auto;display:block;margin:0 auto" xmlns="http://www.w3.org/2000/svg"><text x="240" y="16" fill="#f59e0b" font-size="12" font-weight="bold" text-anchor="middle">ε-δ 極限定義幾何圖解</text><rect x="50" y="42" width="380" height="36" fill="#38bdf822"/><rect x="195" y="24" width="90" height="86" fill="#f59e0b22"/><line x1="50" y1="100" x2="430" y2="100" stroke="#64748b"/><line x1="70" y1="24" x2="70" y2="110" stroke="#64748b"/><path d="M80 92 Q240 60 410 34" fill="none" stroke="#34d399" stroke-width="2.5"/><circle cx="240" cy="60" r="4" fill="#0f172a" stroke="#fbbf24" stroke-width="2"/><text x="435" y="46" fill="#38bdf8" font-size="9">L+ε</text><text x="435" y="80" fill="#38bdf8" font-size="9">L−ε</text><text x="240" y="114" fill="#fbbf24" font-size="10" text-anchor="middle">a−δ　　a　　a+δ</text></svg>`);
+  setSvg('math5633',`<svg viewBox="0 0 500 115" style="width:100%;max-width:500px;height:auto;display:block;margin:0 auto" xmlns="http://www.w3.org/2000/svg"><text x="250" y="16" fill="#f59e0b" font-size="12" font-weight="bold" text-anchor="middle">線性代數四大基本子空間正交對應（A: ℝⁿ → ℝᵐ）</text><rect x="30" y="28" width="160" height="36" rx="6" fill="#1e293b" stroke="#38bdf8"/><text x="110" y="50" fill="#38bdf8" font-size="11" text-anchor="middle">Row(A)（維度 r）</text><rect x="30" y="68" width="160" height="36" rx="6" fill="#1e293b" stroke="#a78bfa"/><text x="110" y="90" fill="#c4b5fd" font-size="11" text-anchor="middle">Null(A)（維度 n−r）</text><rect x="310" y="28" width="160" height="36" rx="6" fill="#064e3b" stroke="#10b981"/><text x="390" y="50" fill="#6ee7b7" font-size="11" text-anchor="middle">Col(A)（維度 r）</text><rect x="310" y="68" width="160" height="36" rx="6" fill="#1e293b" stroke="#f87171"/><text x="390" y="90" fill="#fca5a5" font-size="11" text-anchor="middle">Null(Aᵀ)（維度 m−r）</text><line x1="190" y1="46" x2="310" y2="46" stroke="#f59e0b" stroke-width="2"/><text x="250" y="40" fill="#fbbf24" font-size="10" text-anchor="middle">A 一對一映成 →</text><line x1="190" y1="86" x2="310" y2="46" stroke="#64748b" stroke-dasharray="4 3"/><text x="250" y="92" fill="#94a3b8" font-size="9" text-anchor="middle">映至 0 向量</text></svg>`);
+  setSvg('math5691',`<svg viewBox="0 0 480 120" style="width:100%;max-width:480px;height:auto;display:block;margin:0 auto" xmlns="http://www.w3.org/2000/svg"><text x="240" y="16" fill="#f59e0b" font-size="12" font-weight="bold" text-anchor="middle">常見演算法時間複雜度成長曲線</text><line x1="50" y1="100" x2="440" y2="100" stroke="#64748b"/><line x1="50" y1="24" x2="50" y2="100" stroke="#64748b"/><path d="M50 96 L430 92" fill="none" stroke="#34d399" stroke-width="2"/><text x="435" y="95" fill="#34d399" font-size="9">O(log n)</text><path d="M50 96 L430 70" fill="none" stroke="#38bdf8" stroke-width="2"/><text x="435" y="73" fill="#38bdf8" font-size="9">O(n)</text><path d="M50 96 Q240 82 430 46" fill="none" stroke="#fbbf24" stroke-width="2"/><text x="435" y="49" fill="#fbbf24" font-size="9">O(n log n)</text><path d="M50 96 Q160 90 250 26" fill="none" stroke="#f87171" stroke-width="2"/><text x="258" y="34" fill="#f87171" font-size="9">O(2ⁿ)</text></svg>`);
+  setSvg('math5729',`<svg viewBox="0 0 480 115" style="width:100%;max-width:480px;height:auto;display:block;margin:0 auto" xmlns="http://www.w3.org/2000/svg"><text x="240" y="16" fill="#f59e0b" font-size="12" font-weight="bold" text-anchor="middle">二階阻尼振動響應比較（過阻尼／臨界阻尼／欠阻尼）</text><line x1="40" y1="68" x2="440" y2="68" stroke="#475569" stroke-dasharray="3 3"/><line x1="40" y1="24" x2="40" y2="105" stroke="#64748b"/><path d="M40 30 Q140 62 430 67" fill="none" stroke="#38bdf8" stroke-width="2"/><text x="380" y="54" fill="#38bdf8" font-size="9">過阻尼 Δ>0</text><path d="M40 30 Q100 66 430 68" fill="none" stroke="#34d399" stroke-width="2"/><text x="210" y="58" fill="#34d399" font-size="9">臨界阻尼 Δ=0</text><path d="M40 30 Q75 108 120 48 T210 78 T310 64 T420 68" fill="none" stroke="#fbbf24" stroke-width="2"/><text x="155" y="102" fill="#fbbf24" font-size="9">欠阻尼（衰減振盪）Δ<0</text></svg>`);
+
+  // Enrich university CS & Math explanations with structured exam/practice takeaways
+  const CS_TAG={
+    ml:'【實務調校重點】實作時建議搭配交叉驗證與特徵重要性分析，並留意訓練／驗證曲線是否出現過擬合。',
+    sec:'【攻防演練重點】同時從攻擊者視角理解利用條件，與防守者視角檢視最小權限、輸入驗證與日誌監控。',
+    crypto:'【密碼工程重點】實務開發切忌自行發明加密演算法（Don\'t roll your own crypto），應選用經 NIST／IETF 驗證之標準函式庫與常數時間實作。',
+    rev:'【逆向實戰重點】靜態分析（Ghidra / IDA）定位關鍵函式後，建議結合動態除錯（GDB / x64dbg / Frida）驗證暫存器與記憶體實際數值。',
+    co:'【硬體設計重點】效能分析應同時權衡晶片面積（Area）、功耗（Power）與延遲／吞吐量（Latency / Throughput）。',
+    db:'【系統調校重點】面對高併發與大表查詢，應以 EXPLAIN 檢查索引命中率、鎖競爭與隔離層級對吞吐量的影響。',
+    net:'【網路排錯重點】建議由下而上（實體→鏈結→IP→TCP/UDP→應用層）搭配 ping / traceroute / Wireshark 逐層隔離問題。'
+  };
+  KB.forEach(k=>{
+    if(CS_TAG[k.s]&&k.x&&!k.x.includes('重點】')){
+      k.x=k.x+'\n\n'+CS_TAG[k.s];
+    }
+  });
+})();
+
 /* 規則：知識點 id 一經發布就不可更動或重用（使用者進度以 id 儲存）。
    新增數學知識點請用新的號碼，並直接寫 cat（章節名）與 lv（AB/A/B/J）欄位，不要再依賴編號區間。
    已移除的 id：math15（與 math24、math25 重複）。 */
@@ -2573,7 +2604,58 @@ const T7=[['數與量','數的概念與計量。','🔢'],['空間與形狀','�
 const T3=[['離散數學','研究可數、不連續的對象：整數、數列、計數與圖。','🔢'],['結構','研究數系與運算的規則：代數、多項式、矩陣與線性代數。','🧩'],['空間','研究形狀、位置與坐標：幾何、向量、圓錐曲線與三角。','🔷'],['應用數學','把數學用在資料與現實問題：機率、統計、規劃與計量。','🛠️'],['變化','研究函數與連續變化：函數、指數對數、極限與微積分。','📈'],['基礎與哲學','研究數學本身的根基：邏輯、集合、證明、公理化與數學哲學。','🏛️']];
 const T7AREA={'數與量':0,'關係':0,'代數':0,'空間與形狀':1,'坐標幾何':1,'函數':2,'資料與不確定性':2};
 const mMode=()=>0;
-const mThemes=()=>{const seen=[],L=bySubj('math').filter(k=>lvOK(k));L.forEach(k=>{const c=k.cat||'其他';if(!seen.includes(c))seen.push(c)});seen.sort((a,b)=>{const ia=CATORDER.indexOf(a),ib=CATORDER.indexOf(b);return (ia<0?999:ia)-(ib<0?999:ib)});return seen.map(c=>[c,'','📘'])};
+function mathTextbookInfo(){
+  const stg=typeof getSubjStage==='function'?getSubjStage('math'):'';
+  if(typeof MATH_GR_MAP==='undefined'||!MATH_GR_MAP[stg])return null;
+  const gr=MATH_GR_MAP[stg],pub=MATH_PUB_MAP[stg]||'康軒',sem=MATH_SEM_MAP[stg]||'上';
+  const chs=(typeof MATH_CH!=='undefined'&&MATH_CH[gr]&&MATH_CH[gr][sem]&&MATH_CH[gr][sem][pub])||[];
+  return chs.length?{stg,gr,pub,sem,chs}:null;
+}
+const CH_KW_RULES=[
+  [/分數|約分|擴分|通分/, /分數|約分|擴分|通分|分子|分母/],
+  [/小數/, /小數/],
+  [/扇形|圓周|圓面積|圓形|圓與|圓的/, /圓|扇形|弧|弦|切線|π/],
+  [/體積|表面積|容積|容量|公升|毫升/, /體積|表面積|容積|容量|公升|毫升|立方/],
+  [/柱體|錐體|球|立體|方盒|正方體|長方體/, /柱|錐|球|立體|正方體|長方體|展開圖/],
+  [/比率|百分率|比與比值|比例|正比|反比|縮圖|比例尺/, /比|百分率|比例|縮放|相似/],
+  [/大單位|公噸|公頃|公畝|平方公里|長度|公分|公尺|毫米|公里|重量|公斤|公克/, /單位|長度|重量|公尺|公分|公里|公噸|公頃|面積/],
+  [/列式|未知數|代數|方程式|不等式|多項式|因式分解/, /列式|未知數|代數|方程|不等式|多項式|因式|配方法|公式解/],
+  [/整數|四則|加法|減法|乘法|除法|加一加|減一減|分與合|數到|以內的數|概數|因數|倍數|質數|最大公因|最小公倍/, /整數|四則|加|減|乘|除|因數|倍數|質數|公因|公倍|運算/],
+  [/面積|周長|三角形|四邊形|平行|垂直|角度|對稱|全等|相似|畢氏|勾股|商高|幾何|形狀/, /面積|周長|三角|四邊|平行|垂直|角|對稱|全等|相似|畢氏|幾何|形/],
+  [/統計|折線圖|長條圖|報讀|平均|機率|資料|次數分配|盒狀圖/, /統計|圖|機率|平均|中位數|眾數|四分位|資料/],
+  [/時間|鐘表|幾點鐘|幾月幾日|日曆|時刻|速率/, /時間|鐘|日曆|速率|距離/],
+  [/函數|坐標|線型|二次函數/, /函數|坐標|斜率|直線|拋物線|頂點/],
+  [/根號|平方根|方根/, /根|平方|無理數/],
+  [/數列|級數|規律/, /數列|級數|等差|等比|規律/],
+  [/三角比|銳角三角/, /三角|sin|cos|tan/]
+];
+function matchChapterItems(chTitle, gr, sem, pub, chIdx, pool){
+  const clean=chTitle.replace(/^[一二三四五六七八九十百0-9第章、.\s]+/,'').trim();
+  const baseLv=gr<=6?'E':'JH';
+  const cand=pool.filter(k=>k.lv===baseLv);
+  const matched=[];
+  for(const [chRe, itemRe] of CH_KW_RULES){
+    if(chRe.test(clean)){
+      cand.forEach(k=>{if(itemRe.test((k.t||'')+' '+(k.d||'')+' '+(k.cat||''))&&!matched.includes(k))matched.push(k)});
+    }
+  }
+  const synId=`ch_${gr}_${sem}_${pub}_${chIdx}`;
+  const syn={
+    id:synId,s:'math',cat:chTitle,kd:'定義',lv:baseLv,
+    t:`${clean}・本章核心重點`,
+    d:`【${gr<=6?'國小':'國中'} ${gr<=6?gr:gr-6} 年級${sem}學期（${pub}版）】${chTitle}`,
+    x:`本章聚焦「${clean}」的核心觀念、基本運算規則與生活應用題型。\n建議學習步驟：\n1. 先掌握「${clean}」的定義與單位／符號表示。\n2. 搭配下方相關知識點與例題，反覆練習計算流程與題意轉換。\n3. 遇到易錯步驟可標記為「不熟」，由閃卡系統自動安排複習。`
+  };
+  return matched.length?[syn,...matched]:[syn];
+}
+const mThemes=()=>{
+  const tb=mathTextbookInfo();
+  if(tb)return tb.chs.map(c=>[c,'','📘']);
+  const seen=[],L=bySubj('math').filter(k=>lvOK(k));
+  L.forEach(k=>{const c=k.cat||'其他';if(!seen.includes(c))seen.push(c)});
+  seen.sort((a,b)=>{const ia=CATORDER.indexOf(a),ib=CATORDER.indexOf(b);return (ia<0?999:ia)-(ib<0?999:ib)});
+  return seen.map(c=>[c,'','📘']);
+};
 let _mid=null;
 function t7(k){let b=k;if(k.s==='mex'){if(!_mid){_mid=new Map();KB.forEach(x=>{if(x.s==='math')_mid.set(x.id,x)})}b=_mid.get(k.fid||(k.fids||[])[0])||k}
  const c=b.cat,s=b.t||'',h=r=>r.test(s);
@@ -2618,15 +2700,20 @@ function mRadial(TH,cnt){const cx=190,cy=196,R=122,d=70,ang=[-90,-30,30,90,150,2
  s+=`<circle cx="${cx}" cy="${cy}" r="48" fill="rgba(245,158,11,.16)" stroke="#f59e0b" stroke-width="3"/><text x="${cx}" y="${cy+8}" text-anchor="middle" font-size="24" font-weight="bold" fill="#f59e0b">數學</text></svg>`;
  return s}
 function mScope(){let a=null;try{a=users()[user.name]}catch(e){}const f=a&&a.pf;if(!f||!f.stage||f.stage==='不分類')return '全部內容（不分類）';if(f.stage==='大學')return '大學（顯示全部內容）';return gradeLbl(f.stage,f.grade)+(f.stage==='高中'&&f.grp?'・'+({'一類':'第一類組','二類':'第二類組','三類':'第三類組','未分組':'尚未分組'})[f.grp]:'')+(f.use?(f.prev?'＋前一階段基礎':''):'（顯示全部）')}
-function mathView(){const L=bySubj('math').slice().sort((a,b)=>(b.ex?1:0)-(a.ex?1:0)),TH=mThemes(),inCat=c=>L.filter(k=>catName(k)===TH[c][0]&&lvOK(k)).sort(mSort);
+function mathView(){
+ const tb=mathTextbookInfo(),L=bySubj('math').slice().sort((a,b)=>(b.ex?1:0)-(a.ex?1:0)),TH=mThemes();
+ const inCat=c=>tb?matchChapterItems(TH[c][0],tb.gr,tb.sem,tb.pub,c,L):L.filter(k=>catName(k)===TH[c][0]&&lvOK(k)).sort(mSort);
  if(mCat===null){
-  return '<div class="folders">'+TH.map((th,i)=>{const g=inCat(i);if(!g.length)return '';return `<div class="fold" onclick="mOpen(${i})"><span><b>${th[0]}</b><div class="muted" style="font-size:.78rem;font-weight:400;margin-top:2px">${th[1]}</div></span></div>`}).join('')+'</div>'}
- const all=inCat(mCat),g=all.filter(k=>kindOf(k)===KT[mTab]),crumb=`<div class="crumb"><a onclick="mBack(0)">數學</a> › ${mId?`<a onclick="mBack(1)">${TH[mCat][0]}</a>`:TH[mCat][0]}</div>`;
+  return '<div class="folders">'+TH.map((th,i)=>{const g=inCat(i);if(!g.length)return '';return `<div class="fold" onclick="mOpen(${i})"><span><b>${esc(th[0])}</b>${th[1]?`<div class="muted" style="font-size:.78rem;font-weight:400;margin-top:2px">${esc(th[1])}</div>`:''}</span><span class="muted" style="font-size:.8rem">${g.length} 條 ❯</span></div>`}).join('')+'</div>'}
+ const all=inCat(mCat);
+ if(mTab!=='e'&&!all.some(k=>kindOf(k)===KT[mTab])){const firstT=['d','p','t'].find(x=>all.some(k=>kindOf(k)===KT[x]));if(firstT)mTab=firstT}
+ const g=all.filter(k=>kindOf(k)===KT[mTab]),crumb=`<div class="crumb"><a onclick="mBack(0)">數學</a> › ${mId?`<a onclick="mBack(1)">${esc(TH[mCat][0])}</a>`:esc(TH[mCat][0])}</div>`;
  if(!mId&&mTab==='e'){const E=mExList();return crumb+mTabs(all)+(E.length?exHtml(E):'<div class="muted">本章尚無例題。</div>')}
  if(!mId&&!g.length)return crumb+mTabs(all)+'<div class="muted">本章尚無此類條目。</div>';
  if(!mId)return crumb+mTabs(all)+g.map(k=>`<div class="row mrow" onclick="mItem('${k.id}')"><span class="mn"><b>${esc(k.t)}</b><span class="lv">${lvTag(k)}</span>${st.m.includes(k.id)?'<span class="muted">　已熟練</span>':st.r.includes(k.id)?'<span class="muted">　待複習</span>':''}</span><span class="mfm">${mf(k.d.split('\n')[0])}</span></div>`).join('');
- const k=g.find(x=>x.id===mId),i=g.indexOf(k);
- return crumb+`<div class="sheet"><div class="mhd"><h3 style="font-size:1.1rem;margin:0">${esc(k.t)}<span class="lv">${lvTag(k)}</span></h3><div class="big mbig">${mf(k.d)}</div></div>${k.gr?grSvg(k.gr):''}${k.tb?tbHtml(k.tb):''}<details open><summary>${kindOf(k)==='定義'?'說明':kindOf(k)==='性質'?'說明與證明':'證明'}</summary><div class="proof">${mf(k.x)}</div></details>${mStatus(k.id)}<div class="cfg" style="margin:12px 0 0"><button class="btn alt" ${i>0?'':'disabled'} onclick="mItem('${i>0?g[i-1].id:''}')">上一條</button><button class="btn alt" ${i<g.length-1?'':'disabled'} onclick="mItem('${i<g.length-1?g[i+1].id:''}')">下一條</button></div></div>`}
+ const k=g.find(x=>x.id===mId)||all.find(x=>x.id===mId),i=g.indexOf(k);
+ if(!k)return crumb+'<div class="muted">找不到此知識點。</div>';
+ return crumb+`<div class="sheet"><div class="mhd"><h3 style="font-size:1.1rem;margin:0">${esc(k.t)}<span class="lv">${lvTag(k)}</span></h3><div class="big mbig">${mf(k.d)}</div></div>${k.svg?`<div style="margin:10px 0;overflow-x:auto;background:#0f172a;border:1px solid #334155;border-radius:8px;padding:10px">${k.svg}</div>`:''}${k.gr?grSvg(k.gr):''}${k.tb?tbHtml(k.tb):''}<details open><summary>${kindOf(k)==='定義'?'說明':kindOf(k)==='性質'?'說明與證明':'證明'}</summary><div class="proof">${mf(k.x)}</div></details>${mStatus(k.id)}<div class="cfg" style="margin:12px 0 0"><button class="btn alt" ${i>0?'':'disabled'} onclick="mItem('${i>0?g[i-1].id:''}')">上一條</button><button class="btn alt" ${i>=0&&i<g.length-1?'':'disabled'} onclick="mItem('${i>=0&&i<g.length-1?g[i+1].id:''}')">下一條</button></div></div>`}
 function doSearch(q){q=q.trim().toLowerCase();
  if(!q){$('stList').innerHTML=studyHtml();return}
  const hits=KB.filter(k=>(k.t+' '+k.d+' '+k.x+' '+(k.code||'')).toLowerCase().includes(q)).slice(0,50);
@@ -2730,7 +2817,7 @@ const EXAM={數學:'對數運算與指數律、三角函數、數列級數、機
 const EXKEY={math:'數學',chi:'國文',eng:'英文',geo:'地理',civ:'公民',hist:'歷史'};
 const EXLINK=[['大考中心官網（試題與評分標準）','https://www.ceec.edu.tw/'],['參考試卷','https://www.ceec.edu.tw/xmdoc?xsmsid=0J018609919479141840'],['試題停看聽（試題解析影片）','https://www.ceec.edu.tw/xmdoc?xsmsid=0J177009711460336585']];
 const EXHINT={hist:'歷史知識點內也有「歷屆考題」欄位，標示該知識點曾出現的考法。',chi:'想針對選文練習，可使用上方「選文分類複習」。',math:'例題都有統一編號（EX-xxxx），可在搜尋欄直接搜尋。'};
-function examCard(s){const k=EXKEY[s];if(!k)return '';return `<div class="card" id="exCard"><h3 style="margin:0 0 6px">📝 歷屆試題與高頻考點</h3><div class="box"><b>高頻考點：</b>${esc(EXAM[k])}</div><div class="muted" style="margin:8px 0 6px;font-size:.85rem">歷屆試題與參考答案由大考中心提供，本站不重製試題，請至官方網站取得；連結會在新分頁開啟。${EXHINT[s]?'<br>'+EXHINT[s]:''}</div><div style="display:flex;gap:8px;flex-wrap:wrap">${EXLINK.map(x=>`<a class="btn alt" style="text-decoration:none" href="${x[1]}" target="_blank" rel="noopener">${x[0]} ↗</a>`).join('')}</div></div>`}
+function examCard(s){if(['ml','sec','crypto','rev','co','db','net'].includes(s))return '';const stg=typeof getSubjStage==='function'?getSubjStage(s):'';if(s==='math'&&typeof UNI_MATH!=='undefined'&&UNI_MATH.includes(stg))return '';if(s==='math'&&typeof MATH_GR_MAP!=='undefined'&&MATH_GR_MAP[stg])return '';const k=EXKEY[s];if(!k)return '';return `<div class="card" id="exCard"><h3 style="margin:0 0 6px">📝 歷屆試題與高頻考點</h3><div class="box"><b>高頻考點：</b>${esc(EXAM[k])}</div><div class="muted" style="margin:8px 0 6px;font-size:.85rem">歷屆試題與參考答案由大考中心提供，本站不重製試題，請至官方網站取得；連結會在新分頁開啟。${EXHINT[s]?'<br>'+EXHINT[s]:''}</div><div style="display:flex;gap:8px;flex-wrap:wrap">${EXLINK.map(x=>`<a class="btn alt" style="text-decoration:none" href="${x[1]}" target="_blank" rel="noopener">${x[0]} ↗</a>`).join('')}</div></div>`}
 
 /* ===== 測驗與閃卡 ===== */
 let qMode=1,pool=[],qi=0,score=0;
@@ -3972,6 +4059,7 @@ setInterval(badge,60000);setTimeout(badge,6000);
 const get=k=>{try{return LS.getItem('ui_'+k)}catch(e){return null}},put=(k,v)=>{try{LS.setItem('ui_'+k,String(v))}catch(e){}};
 const FF_ZH={"default": "", "notosans": "\"Noto Sans TC\",\"Microsoft JhengHei\",sans-serif", "notoserif": "\"Noto Serif TC\",\"PMingLiU\",serif", "kai": "\"LXGW WenKai TC\",\"DFKai-SB\",\"標楷體\",serif", "round": "\"Zen Maru Gothic\",\"GenSenRounded\",\"PingFang TC\",sans-serif", "msjh": "\"Microsoft JhengHei\",\"微軟正黑體\",\"Noto Sans TC\",sans-serif", "pming": "\"PMingLiU\",\"新細明體\",\"Noto Serif TC\",serif", "dfkai": "\"DFKai-SB\",\"標楷體\",\"LXGW WenKai TC\",serif", "mingliu": "\"MingLiU\",\"細明體\",\"Noto Serif TC\",serif", "pingfang": "\"PingFang TC\",\"Noto Sans TC\",sans-serif", "heititc": "\"Heiti TC\",\"Noto Sans TC\",sans-serif", "songtitc": "\"Songti TC\",\"Noto Serif TC\",serif", "kaititc": "\"Kaiti TC\",\"LXGW WenKai TC\",serif", "yuanti": "\"Yuanti TC\",\"Zen Maru Gothic\",sans-serif", "biaukai": "\"BiauKai\",\"LXGW WenKai TC\",serif", "hiragino": "\"Hiragino Sans\",\"Noto Sans TC\",sans-serif", "yugothic": "\"Yu Gothic\",\"Noto Sans TC\",sans-serif", "yumincho": "\"Yu Mincho\",\"Noto Serif TC\",serif", "meiryo": "\"Meiryo\",\"Microsoft YaHei\",\"Noto Sans TC\",sans-serif", "simhei": "\"SimHei\",\"Noto Sans TC\",sans-serif", "simsun": "\"SimSun\",\"Noto Serif TC\",serif", "fangsong": "\"FangSong\",\"Noto Serif TC\",serif", "kaiti_cn": "\"KaiTi\",\"LXGW WenKai TC\",serif", "lisu": "\"LiSu\",\"Noto Serif TC\",serif", "youyuan": "\"YouYuan\",\"Zen Maru Gothic\",sans-serif", "monospace_zh": "\"Noto Sans Mono\",\"Consolas\",\"Noto Sans TC\",monospace"};
 const FF_EN={"arial": "\"Arial\",sans-serif", "calibri": "\"Calibri\",sans-serif", "times": "\"Times New Roman\",sans-serif", "georgia": "\"Georgia\",sans-serif", "roboto": "\"Roboto\",sans-serif", "courier": "\"Courier New\",monospace", "verdana": "\"Verdana\",sans-serif", "tahoma": "\"Tahoma\",sans-serif", "trebuchet": "\"Trebuchet MS\",sans-serif", "helvetica": "\"Helvetica\",sans-serif", "segoe": "\"Segoe UI\",sans-serif", "cambria": "\"Cambria\",sans-serif", "garamond": "\"Garamond\",sans-serif", "palatino": "\"Palatino Linotype\",sans-serif", "bookman": "\"Bookman Old Style\",sans-serif", "century": "\"Century Gothic\",sans-serif", "candara": "\"Candara\",sans-serif", "optima": "\"Optima\",sans-serif", "futura": "\"Futura\",sans-serif", "impact": "\"Impact\",sans-serif", "comic": "\"Comic Sans MS\",sans-serif", "lucida": "\"Lucida Console\",monospace", "consolas": "\"Consolas\",monospace", "monaco": "\"Monaco\",monospace", "menlo": "\"Menlo\",monospace", "fira": "\"Fira Code\",monospace", "jetbrains": "\"JetBrains Mono\",monospace", "default": ""};
+const FF_NUM=FF_EN;
 const FF_LOCAL={"arial": ["Arial"], "calibri": ["Calibri"], "times": ["Times New Roman"], "georgia": ["Georgia"], "roboto": ["Roboto"], "courier": ["Courier New"], "verdana": ["Verdana"], "tahoma": ["Tahoma"], "trebuchet": ["Trebuchet MS"], "helvetica": ["Helvetica"], "segoe": ["Segoe UI"], "cambria": ["Cambria"], "garamond": ["Garamond"], "palatino": ["Palatino Linotype"], "bookman": ["Bookman Old Style"], "century": ["Century Gothic"], "candara": ["Candara"], "optima": ["Optima"], "futura": ["Futura"], "impact": ["Impact"], "comic": ["Comic Sans MS"], "lucida": ["Lucida Console"], "consolas": ["Consolas"], "monaco": ["Monaco"], "menlo": ["Menlo"], "fira": ["Fira Code"], "jetbrains": ["JetBrains Mono"]};
 const clamp=v=>Math.max(80,Math.min(160,Math.round(v/5)*5||100));
 function mkLocalSrc(k){return (FF_LOCAL[k]||[]).map(n=>`local("${n}")`).join(',')}
@@ -4790,10 +4878,7 @@ function mathSubBarHtml(stg){
   const pub=MATH_PUB_MAP[stg]||'康軒',sem=MATH_SEM_MAP[stg]||'上';
   const data=MATH_CH[gr];if(!data||!data[sem]||!data[sem][pub])return '';
   const chs=data[sem][pub];
-  return `<div class="card" style="padding:12px 14px;margin-bottom:10px;border-color:#38bdf866">
-    <div style="font-weight:bold;color:#38bdf8;font-size:.92rem;margin-bottom:6px">📘 ${esc(stg)} 課本章節（共 ${chs.length} 章）</div>
-    <div style="display:flex;flex-wrap:wrap;gap:6px">${chs.map(c=>`<span style="background:#0f172a;border:1px solid #334155;border-radius:6px;padding:3px 9px;font-size:.82rem;color:#e2e8f0">${esc(c)}</span>`).join('')}</div>
-  </div>`;
+  return `<div class="muted" style="margin:4px 0 8px">📘 ${esc(stg)}・共 ${chs.length} 個課本章節（點擊下方任一章節開始學習）</div>`;
 }
 
 window.renderSubj=function(s){
