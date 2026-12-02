@@ -1548,34 +1548,70 @@ U_CS('net',[
 })();
 
 
-/* ===== 大學課程深度擴編：補齊全 13 科 SVG 圖表與實務／範例解析 ===== */
+/* ===== 大學課程進階補充（每科額外圖表＋核心專題擴充）===== */
 (function(){
-  const setSvg=(id,svg)=>{const k=KB.find(x=>x.id===id);if(k&&!k.svg)k.svg=svg};
-  // rev SVG: x86-64 Stack Frame
-  setSvg('rev1',`<svg viewBox="0 0 480 140" style="width:100%;max-width:480px;height:auto;display:block;margin:0 auto" xmlns="http://www.w3.org/2000/svg"><text x="240" y="16" fill="#f59e0b" font-size="12" font-weight="bold" text-anchor="middle">x86-64 函式堆疊框（Stack Frame，高位址 → 低位址向下生長）</text><rect x="130" y="24" width="220" height="24" fill="#1e293b" stroke="#38bdf8"/><text x="240" y="40" fill="#38bdf8" font-size="10" text-anchor="middle">呼叫者參數（第 7+ 個參數）</text><rect x="130" y="48" width="220" height="24" fill="#7f1d1d" stroke="#f87171"/><text x="240" y="64" fill="#fecaca" font-size="10" font-weight="bold" text-anchor="middle">返回位址（Saved RIP）← 溢位攻擊目標</text><rect x="130" y="72" width="220" height="24" fill="#1e293b" stroke="#f59e0b"/><text x="240" y="88" fill="#fbbf24" font-size="10" text-anchor="middle">舊基底指標（Saved RBP）← RBP</text><rect x="130" y="96" width="220" height="32" fill="#064e3b" stroke="#10b981"/><text x="240" y="116" fill="#6ee7b7" font-size="10" text-anchor="middle">區域變數與緩衝區（Local Vars）← RSP</text><text x="70" y="40" fill="#94a3b8" font-size="9" text-anchor="middle">高位址</text><text x="70" y="118" fill="#94a3b8" font-size="9" text-anchor="middle">低位址 ↓</text></svg>`);
-  // db SVG: B+ Tree structure
-  setSvg('db3',`<svg viewBox="0 0 520 125" style="width:100%;max-width:520px;height:auto;display:block;margin:0 auto" xmlns="http://www.w3.org/2000/svg"><text x="260" y="16" fill="#f59e0b" font-size="12" font-weight="bold" text-anchor="middle">B+ Tree 索引結構（內部節點僅存鍵值，葉節點雙向串連）</text><rect x="200" y="26" width="120" height="26" rx="4" fill="#1e293b" stroke="#f59e0b"/><text x="260" y="43" fill="#fbbf24" font-size="11" text-anchor="middle">Root: [ 20 | 50 ]</text><line x1="220" y1="52" x2="90" y2="82" stroke="#94a3b8" stroke-width="1.5"/><line x1="260" y1="52" x2="260" y2="82" stroke="#94a3b8" stroke-width="1.5"/><line x1="300" y1="52" x2="430" y2="82" stroke="#94a3b8" stroke-width="1.5"/><rect x="25" y="82" width="130" height="28" rx="4" fill="#064e3b" stroke="#10b981"/><text x="90" y="100" fill="#6ee7b7" font-size="10" text-anchor="middle">Leaf: [5, 12, 18] + Data</text><rect x="195" y="82" width="130" height="28" rx="4" fill="#064e3b" stroke="#10b981"/><text x="260" y="100" fill="#6ee7b7" font-size="10" text-anchor="middle">Leaf: [20, 35, 42] + Data</text><rect x="365" y="82" width="130" height="28" rx="4" fill="#064e3b" stroke="#10b981"/><text x="430" y="100" fill="#6ee7b7" font-size="10" text-anchor="middle">Leaf: [50, 68, 90] + Data</text><line x1="155" y1="96" x2="195" y2="96" stroke="#38bdf8" stroke-width="2"/><line x1="325" y1="96" x2="365" y2="96" stroke="#38bdf8" stroke-width="2"/></svg>`);
-  // University Math SVGs
-  setSvg('math5601',`<svg viewBox="0 0 480 120" style="width:100%;max-width:480px;height:auto;display:block;margin:0 auto" xmlns="http://www.w3.org/2000/svg"><text x="240" y="16" fill="#f59e0b" font-size="12" font-weight="bold" text-anchor="middle">ε-δ 極限定義幾何圖解</text><rect x="50" y="42" width="380" height="36" fill="#38bdf822"/><rect x="195" y="24" width="90" height="86" fill="#f59e0b22"/><line x1="50" y1="100" x2="430" y2="100" stroke="#64748b"/><line x1="70" y1="24" x2="70" y2="110" stroke="#64748b"/><path d="M80 92 Q240 60 410 34" fill="none" stroke="#34d399" stroke-width="2.5"/><circle cx="240" cy="60" r="4" fill="#0f172a" stroke="#fbbf24" stroke-width="2"/><text x="435" y="46" fill="#38bdf8" font-size="9">L+ε</text><text x="435" y="80" fill="#38bdf8" font-size="9">L−ε</text><text x="240" y="114" fill="#fbbf24" font-size="10" text-anchor="middle">a−δ　　a　　a+δ</text></svg>`);
-  setSvg('math5633',`<svg viewBox="0 0 500 115" style="width:100%;max-width:500px;height:auto;display:block;margin:0 auto" xmlns="http://www.w3.org/2000/svg"><text x="250" y="16" fill="#f59e0b" font-size="12" font-weight="bold" text-anchor="middle">線性代數四大基本子空間正交對應（A: ℝⁿ → ℝᵐ）</text><rect x="30" y="28" width="160" height="36" rx="6" fill="#1e293b" stroke="#38bdf8"/><text x="110" y="50" fill="#38bdf8" font-size="11" text-anchor="middle">Row(A)（維度 r）</text><rect x="30" y="68" width="160" height="36" rx="6" fill="#1e293b" stroke="#a78bfa"/><text x="110" y="90" fill="#c4b5fd" font-size="11" text-anchor="middle">Null(A)（維度 n−r）</text><rect x="310" y="28" width="160" height="36" rx="6" fill="#064e3b" stroke="#10b981"/><text x="390" y="50" fill="#6ee7b7" font-size="11" text-anchor="middle">Col(A)（維度 r）</text><rect x="310" y="68" width="160" height="36" rx="6" fill="#1e293b" stroke="#f87171"/><text x="390" y="90" fill="#fca5a5" font-size="11" text-anchor="middle">Null(Aᵀ)（維度 m−r）</text><line x1="190" y1="46" x2="310" y2="46" stroke="#f59e0b" stroke-width="2"/><text x="250" y="40" fill="#fbbf24" font-size="10" text-anchor="middle">A 一對一映成 →</text><line x1="190" y1="86" x2="310" y2="46" stroke="#64748b" stroke-dasharray="4 3"/><text x="250" y="92" fill="#94a3b8" font-size="9" text-anchor="middle">映至 0 向量</text></svg>`);
-  setSvg('math5691',`<svg viewBox="0 0 480 120" style="width:100%;max-width:480px;height:auto;display:block;margin:0 auto" xmlns="http://www.w3.org/2000/svg"><text x="240" y="16" fill="#f59e0b" font-size="12" font-weight="bold" text-anchor="middle">常見演算法時間複雜度成長曲線</text><line x1="50" y1="100" x2="440" y2="100" stroke="#64748b"/><line x1="50" y1="24" x2="50" y2="100" stroke="#64748b"/><path d="M50 96 L430 92" fill="none" stroke="#34d399" stroke-width="2"/><text x="435" y="95" fill="#34d399" font-size="9">O(log n)</text><path d="M50 96 L430 70" fill="none" stroke="#38bdf8" stroke-width="2"/><text x="435" y="73" fill="#38bdf8" font-size="9">O(n)</text><path d="M50 96 Q240 82 430 46" fill="none" stroke="#fbbf24" stroke-width="2"/><text x="435" y="49" fill="#fbbf24" font-size="9">O(n log n)</text><path d="M50 96 Q160 90 250 26" fill="none" stroke="#f87171" stroke-width="2"/><text x="258" y="34" fill="#f87171" font-size="9">O(2ⁿ)</text></svg>`);
-  setSvg('math5729',`<svg viewBox="0 0 480 115" style="width:100%;max-width:480px;height:auto;display:block;margin:0 auto" xmlns="http://www.w3.org/2000/svg"><text x="240" y="16" fill="#f59e0b" font-size="12" font-weight="bold" text-anchor="middle">二階阻尼振動響應比較（過阻尼／臨界阻尼／欠阻尼）</text><line x1="40" y1="68" x2="440" y2="68" stroke="#475569" stroke-dasharray="3 3"/><line x1="40" y1="24" x2="40" y2="105" stroke="#64748b"/><path d="M40 30 Q140 62 430 67" fill="none" stroke="#38bdf8" stroke-width="2"/><text x="380" y="54" fill="#38bdf8" font-size="9">過阻尼 Δ>0</text><path d="M40 30 Q100 66 430 68" fill="none" stroke="#34d399" stroke-width="2"/><text x="210" y="58" fill="#34d399" font-size="9">臨界阻尼 Δ=0</text><path d="M40 30 Q75 108 120 48 T210 78 T310 64 T420 68" fill="none" stroke="#fbbf24" stroke-width="2"/><text x="155" y="102" fill="#fbbf24" font-size="9">欠阻尼（衰減振盪）Δ<0</text></svg>`);
-
-  // Enrich university CS & Math explanations with structured exam/practice takeaways
-  const CS_TAG={
-    ml:'【實務調校重點】實作時建議搭配交叉驗證與特徵重要性分析，並留意訓練／驗證曲線是否出現過擬合。',
-    sec:'【攻防演練重點】同時從攻擊者視角理解利用條件，與防守者視角檢視最小權限、輸入驗證與日誌監控。',
-    crypto:'【密碼工程重點】實務開發切忌自行發明加密演算法（Don\'t roll your own crypto），應選用經 NIST／IETF 驗證之標準函式庫與常數時間實作。',
-    rev:'【逆向實戰重點】靜態分析（Ghidra / IDA）定位關鍵函式後，建議結合動態除錯（GDB / x64dbg / Frida）驗證暫存器與記憶體實際數值。',
-    co:'【硬體設計重點】效能分析應同時權衡晶片面積（Area）、功耗（Power）與延遲／吞吐量（Latency / Throughput）。',
-    db:'【系統調校重點】面對高併發與大表查詢，應以 EXPLAIN 檢查索引命中率、鎖競爭與隔離層級對吞吐量的影響。',
-    net:'【網路排錯重點】建議由下而上（實體→鏈結→IP→TCP/UDP→應用層）搭配 ping / traceroute / Wireshark 逐層隔離問題。'
+  const addCS2=(s,rows)=>{
+    let idx=KB.filter(x=>x.s===s).length;
+    rows.forEach(r=>{idx++;KB.push({id:s+'p'+idx,s,cat:r[0],t:r[1],d:r[2],x:r[3],stg:'大學',tb:r[4]||null,svg:r[5]||null})});
   };
-  KB.forEach(k=>{
-    if(CS_TAG[k.s]&&k.x&&!k.x.includes('重點】')){
-      k.x=k.x+'\n\n'+CS_TAG[k.s];
-    }
-  });
+  const setSvg=(id,svg)=>{const k=KB.find(x=>x.id===id);if(k&&!k.svg)k.svg=svg};
+  const setTb=(id,tb)=>{const k=KB.find(x=>x.id===id);if(k&&!k.tb)k.tb=tb};
+
+  // Add SVG diagrams to rev, db, math(大學)
+  setSvg('rev2',`<svg viewBox="0 0 520 120" style="width:100%;max-width:520px;height:auto;display:block;margin:0 auto" xmlns="http://www.w3.org/2000/svg"><text x="260" y="16" fill="#f59e0b" font-size="12" font-weight="bold" text-anchor="middle">x86-64 函式堆疊框（Stack Frame，高→低位址）</text><rect x="20" y="30" width="110" height="58" rx="6" fill="#1e293b" stroke="#64748b"/><text x="75" y="54" fill="#cbd5e1" font-size="10" text-anchor="middle">Caller Stack</text><text x="75" y="70" fill="#94a3b8" font-size="9" text-anchor="middle">高記憶體位址</text><rect x="140" y="30" width="110" height="58" rx="6" fill="#7f1d1d" stroke="#ef4444"/><text x="195" y="54" fill="#fecaca" font-size="10" font-weight="bold" text-anchor="middle">Return Address</text><text x="195" y="70" fill="#fca5a5" font-size="9" text-anchor="middle">緩衝區溢位攻擊目標</text><rect x="260" y="30" width="110" height="58" rx="6" fill="#1e293b" stroke="#f59e0b"/><text x="315" y="54" fill="#fbbf24" font-size="10" font-weight="bold" text-anchor="middle">Saved RBP</text><text x="315" y="70" fill="#94a3b8" font-size="9" text-anchor="middle">← RBP 指向此處</text><rect x="380" y="30" width="120" height="58" rx="6" fill="#064e3b" stroke="#10b981"/><text x="440" y="54" fill="#6ee7b7" font-size="10" font-weight="bold" text-anchor="middle">Local Variables</text><text x="440" y="70" fill="#a7f3d0" font-size="9" text-anchor="middle">← RSP 向下生長</text><text x="260" y="108" fill="#38bdf8" font-size="10" text-anchor="middle">記憶體寫入方向（由低往高）→ 若無邊界檢查將覆蓋 Saved RBP 與 Return Address</text></svg>`);
+  setSvg('db3',`<svg viewBox="0 0 520 125" style="width:100%;max-width:520px;height:auto;display:block;margin:0 auto" xmlns="http://www.w3.org/2000/svg"><text x="260" y="16" fill="#f59e0b" font-size="12" font-weight="bold" text-anchor="middle">B+ Tree 索引結構（所有資料集中在葉節點並雙向串連）</text><rect x="200" y="26" width="120" height="24" rx="4" fill="#1e293b" stroke="#f59e0b"/><text x="260" y="42" fill="#fbbf24" font-size="10" font-weight="bold" text-anchor="middle">Root: [ 30 | 60 ]</text><line x1="220" y1="50" x2="100" y2="76" stroke="#94a3b8" stroke-width="1.5"/><line x1="260" y1="50" x2="260" y2="76" stroke="#94a3b8" stroke-width="1.5"/><line x1="300" y1="50" x2="420" y2="76" stroke="#94a3b8" stroke-width="1.5"/><rect x="30" y="76" width="130" height="28" rx="4" fill="#064e3b" stroke="#10b981"/><text x="95" y="94" fill="#6ee7b7" font-size="10" text-anchor="middle">Leaf: 10, 20, 25</text><rect x="195" y="76" width="130" height="28" rx="4" fill="#064e3b" stroke="#10b981"/><text x="260" y="94" fill="#6ee7b7" font-size="10" text-anchor="middle">Leaf: 30, 45, 55</text><rect x="360" y="76" width="130" height="28" rx="4" fill="#064e3b" stroke="#10b981"/><text x="425" y="94" fill="#6ee7b7" font-size="10" text-anchor="middle">Leaf: 60, 75, 90</text><line x1="160" y1="90" x2="195" y2="90" stroke="#38bdf8" stroke-width="2"/><line x1="325" y1="90" x2="360" y2="90" stroke="#38bdf8" stroke-width="2"/><text x="260" y="118" fill="#38bdf8" font-size="9" text-anchor="middle">⇄ 葉節點雙向鏈結：範圍查詢（BETWEEN / ORDER BY）無須回溯樹根</text></svg>`);
+  setSvg('co4',`<svg viewBox="0 0 500 120" style="width:100%;max-width:500px;height:auto;display:block;margin:0 auto" xmlns="http://www.w3.org/2000/svg"><text x="250" y="16" fill="#f59e0b" font-size="12" font-weight="bold" text-anchor="middle">記憶體階層（越上層越快越貴，越下層越大越便宜）</text><polygon points="250,24 190,46 310,46" fill="#f59e0b33" stroke="#f59e0b"/><text x="250" y="41" fill="#fbbf24" font-size="9" text-anchor="middle">Registers (~1 cycle)</text><polygon points="185,49 315,49 345,71 155,71" fill="#38bdf822" stroke="#38bdf8"/><text x="250" y="64" fill="#38bdf8" font-size="9" text-anchor="middle">L1 / L2 / L3 Cache (4–40 cycles)</text><polygon points="150,74 350,74 385,96 115,96" fill="#10b98122" stroke="#10b981"/><text x="250" y="89" fill="#34d399" font-size="9" text-anchor="middle">Main Memory DRAM (~200 cycles)</text><polygon points="110,99 390,99 425,116 75,116" fill="#a78bfa22" stroke="#a78bfa"/><text x="250" y="111" fill="#c4b5fd" font-size="9" text-anchor="middle">NVMe SSD / HDD (10⁵–10⁷ cycles)</text></svg>`);
+
+  // Add 5 deeper advanced topics to each CS course (30 -> 35 items each)
+  addCS2('ml',[
+    ['大型語言模型','詞元化（BPE / WordPiece）與詞嵌入','BPE 迭代合併最高頻字元對建構子詞表，平衡詞彙量與未登錄詞（OOV）問題','Token 經 Embedding 層映至高維連續向量空間，再疊加位置編碼（RoPE / Sinusoidal）。'],
+    ['大型語言模型','檢索增強生成（RAG）與向量資料庫','將外部文件切塊嵌入存入向量庫，推論時依餘弦相似度檢索相關段落注入 Prompt','有效緩解模型幻覺（Hallucination）並提供即時且可追溯的知識來源。'],
+    ['大型語言模型','RLHF 與 DPO 對齊技術','RLHF 先訓練獎勵模型再以 PPO 微調策略；DPO 省去獎勵模型直接以偏好對最佳化閉式損失','使語言模型輸出更符合人類安全性、誠實性與指令遵循偏好。'],
+    ['模型部署與系統','模型量化（Quantization）與知識蒸餾','將 FP16 權重壓縮至 INT8 / INT4（GPTQ、AWQ）大幅降低顯存與推論延遲；蒸餾以小模型擬合大模型軟標籤','是邊緣裝置與低成本推論部署的關鍵技術。'],
+    ['可解釋性與公平','SHAP 與 LIME 模型可解釋性','SHAP 基於賽局理論 Shapley Value 公平分配各特徵對預測值的邊際貢獻','在金融風控與醫療診斷中確保模型決策透明且可稽核。']
+  ]);
+  addCS2('sec',[
+    ['進階利用','ROP（Return-Oriented Programming）攻擊','在 DEP/NX 禁止執行堆疊時，串連程式既有片段（Gadgets，以 ret 結尾）拼出任意攻擊邏輯','防禦須搭配 ASLR、CFI（控制流完整性）與指標驗證（PAC）。'],
+    ['雲端與企業安全','Active Directory 橫向移動（Kerberoasting / Pass-the-Hash）','攻擊者竊取 NTLM 雜湊或服務票證離線破解，於企業內網擴張至網域管理員（Domain Admin）','防禦：啟用強密碼、gMSA 受控服務帳號、分層管理（Tiering）與 Kerberos Armoring。'],
+    ['Web 安全','原型鏈汙染（Prototype Pollution）與 SSTI','JavaScript 物件合併未過濾 __proto__ 汙染全域原型；伺服器端模板注入（SSTI）直接執行後端程式碼','防範原則：禁止不安全深拷貝、凍結 Object.prototype、永不將使用者輸入當作模板編譯。'],
+    ['安全開發','靜態／動態分析（SAST / DAST / Fuzzing）','SAST 掃描原始碼、DAST 黑箱探測執行中服務、模糊測試（AFL++ / libFuzzer）自動餵入變異輸入挖掘崩潰漏洞','結合覆蓋率導向 Fuzzing 可在發布前自動發現記憶體破壞漏洞。'],
+    ['合規與治理','ISO 27001 與風險管理（CIA 三要素）','機密性（Confidentiality）、完整性（Integrity）、可用性（Availability）為資安治理核心','依資產價值、威脅與弱點評估風險，選擇降低、轉移、規避或接受策略。']
+  ]);
+  addCS2('crypto',[
+    ['進階密碼協定','同態加密（FHE）概念與應用','允許直接對密文進行加法／乘法運算，解密後等同於對明文運算的結果：Dec(Enc(a) ⊕ Enc(b)) = a + b','實現雲端「資料可用不可見」的隱私計算（如 BGV / BFV / CKKS 方案）。'],
+    ['進階密碼協定','安全多方計算（MPC）與混淆電路','多方在不洩漏各自私有輸入下共同計算函數 f(x₁,…,xₙ)；Yao\'s Garbled Circuits 為兩方計算經典框架','廣泛用於跨機構聯合風控與分散式密鑰託管（MPC 錢包）。'],
+    ['後量子密碼','格密碼（Lattice-Based）與 LWE 難題','帶誤差學習（Learning With Errors）：給定 (A, As+e mod q) 難以反推秘密 s，具抗量子攻擊能力','為 NIST 標準化後量子金鑰封裝 ML-KEM（Kyber）與簽章 ML-DSA（Dilithium）的數學根基。'],
+    ['零知識證明','zk-SNARK 與 zk-STARK 比較','zk-SNARK 證明極小且驗證快但多需可信設置；zk-STARK 基於雜湊具抗量子性且不需可信設置但證明較大','用於區塊鏈擴容（ZK-Rollup）與隱私身分驗證。'],
+    ['實務密碼工程','金鑰生命週期管理與輪換（Key Rotation）','涵蓋金鑰產生、安全分發、使用、定期輪換（減少單一金鑰暴露量）、撤銷與安全銷毀','切勿將密鑰硬編碼於程式碼，應使用 KMS / Vault 搭配最小權限存取。']
+  ]);
+  addCS2('rev',[
+    ['進階逆向','反編譯器原理（SSA 形式與資料流分析）','將組合語言提升為中間表示（IR / P-Code）並轉為靜態單賦值（SSA），藉此消除死碼並還原高階表達式','理解 IR 與 SSA 有助於撰寫 Ghidra / Binary Ninja 自動化反混淆腳本。'],
+    ['進階逆向','惡意程式加密字串與 API 動態解析','惡意程式常將 API 名稱雜湊（API Hashing）並於執行期走訪 PEB InLoadOrderModuleList 動態取得函式位址','分析時可透過模擬執行（Unicorn / Qiling）或動態斷點批次還原所有 API 與字串。'],
+    ['進階逆向','韌體（Firmware）逆向分析基礎','使用 binwalk 解包路由器／IoT 韌體映像檔（SquashFS），分析 MIPS / ARM 架構服務並以 QEMU 模擬執行','常能挖掘硬編碼後門帳號與命令注入弱點。'],
+    ['進階逆向','WebAssembly（WASM）逆向分析','將 .wasm 轉為可讀文字格式（wasm2wat）或反編譯為 C 偽碼（wasm2c），分析前端加密或授權驗證邏輯','瀏覽器 DevTools 亦支援對 WASM 設斷點與檢視線性記憶體。'],
+    ['進階逆向','核心驅動（Kernel Driver）逆向與 IOCTL','分析 Windows .sys 或 Linux .ko 驅動程式的 IRP / IOCTL 分派函式，檢查使用者空間傳入緩衝區驗證','核心層漏洞（Ring 0）可直接導致系統藍屏（BSOD）或本機權限提升。']
+  ]);
+  addCS2('co',[
+    ['現代處理器','幽靈（Spectre）與熔斷（Meltdown）微架構側通道','利用推測執行（Speculative Execution）在權限檢查前將機密載入快取，再透過 Flush+Reload 時序量測竊取資料','顯示微架構效能最佳化亦會引入嚴重的硬體資訊安全風險。'],
+    ['現代處理器','同步原語硬體支援（CAS / LL-SC）','多核心鎖機制仰賴原子指令（x86 LOCK CMPXCHG、RISC-V LR/SC）保證讀改寫不被打斷','記憶體屏障（Memory Fence）則用來防止編譯器與亂序核心重排共享變數存取順序。'],
+    ['現代處理器','異質運算與 AI 加速器（TPU / NPU / 脈動陣列）','脈動陣列（Systolic Array）將資料流經二維乘加單元（MAC）高度重用權重，大幅降低記憶體頻寬消耗','為現代深度學習矩陣乘法（GEMM）推論與訓練的核心硬體架構。'],
+    ['系統與編譯','編譯器最佳化與硬體親和性（迴圈分塊）','透過迴圈展開、迴圈交換（Loop Interchange）與分塊（Tiling）提升快取空間與時間局部性','同樣 O(n³) 的矩陣乘法，快取友善寫法可比樸素寫法快上數十倍。'],
+    ['電源與可靠度','ECC 記憶體（漢明碼與 SECDED）','透過額外校驗位元達成單錯更正、雙錯偵測（Single-Error Correction, Double-Error Detection）','伺服器與資料中心必備，防止宇宙射線或雜訊造成記憶體位元翻轉（Bit Flip）。']
+  ]);
+  addCS2('db',[
+    ['進階索引與檢索','全文檢索與倒排索引（Inverted Index）','將文件斷詞後建立「詞彙 → 出現文件列表與位置」映射，支援毫秒級關鍵字搜尋與 BM25 排序','Elasticsearch 與 PostgreSQL GIN 索引皆以此為核心。'],
+    ['進階索引與檢索','向量索引（HNSW / IVF-Flat）','高維嵌入向量採近似最近鄰（ANN）檢索；HNSW 建構分層導航小世界圖達成極高召回率與低延遲','支撐現代 AI 語意搜尋與 RAG 知識庫底層檢索。'],
+    ['分散式一致性','共識演算法：Raft 與 Paxos','透過領導者選舉（Leader Election）與日誌複製（Log Replication）在多數節點存活下確保強一致狀態機','為 etcd、TiKV 與 CockroachDB 等分散式資料庫的核心引擎。'],
+    ['分散式資料庫','分散式快照與雪花演算法（Snowflake ID）','64-bit 趨勢遞增唯一 ID（時間戳＋機器碼＋序列號），避免 UUID v4 隨機寫入造成 B+ Tree 頁分裂','大幅提升分散式高併發寫入效能。'],
+    ['實務架構','快取一致性策略（Cache-Aside / 穿透／擊穿／雪崩）','穿透（布隆過濾器／空值快取）、擊穿（互斥鎖／邏輯過期）、雪崩（隨機 TTL 抖動＋多級快取）','搭配「先更新資料庫、再刪除快取」降低讀寫併發髒資料風險。']
+  ]);
+  addCS2('net',[
+    ['無線與行動網路','Wi-Fi 6 / 7（OFDMA 與 MU-MIMO）','OFDMA 將單一通道切分子載波同時服務多裝置降低延遲；Wi-Fi 7 引入 320MHz 頻寬與 MLO 多鏈路聚合','顯著提升高密度無線環境的吞吐與抗干擾能力。'],
+    ['無線與行動網路','5G 核心架構與網路切片（Network Slicing）','支援 eMBB（高頻寬）、URLLC（超低延遲）與 mMTC（海量物聯網），以虛擬化切出邏輯獨立專屬網路','搭配邊緣運算（MEC）將算力下沉至基地台近端。'],
+    ['安全傳輸','DNS 安全強化（DNSSEC / DoH / DoT）','DNSSEC 以數位簽章驗證 DNS 回應防範快取投毒；DoH / DoT 加密 DNS 查詢防止竊聽與攔截','現代瀏覽器與作業系統已預設支援 DoH。'],
+    ['雲端網路','服務網格（Service Mesh）與 mTLS','透過 Sidecar Proxy（如 Envoy）透明管理微服務間的流量路由、重試熔斷與雙向 TLS（mTLS）加密','實現零信任內網通訊與完整分散式鏈路追蹤。'],
+    ['多媒體傳輸','即時影音協定（WebRTC / RTP / RTCP / HLS）','WebRTC 以 UDP + SRTP 達成亞秒級互動通話；HLS / DASH 以 HTTP 分片自適應碼率（ABR）適合大規模直播','依互動延遲需求與觀眾規模選擇對應傳輸架構。']
+  ]);
 })();
 
 /* 規則：知識點 id 一經發布就不可更動或重用（使用者進度以 id 儲存）。
@@ -2604,58 +2640,41 @@ const T7=[['數與量','數的概念與計量。','🔢'],['空間與形狀','�
 const T3=[['離散數學','研究可數、不連續的對象：整數、數列、計數與圖。','🔢'],['結構','研究數系與運算的規則：代數、多項式、矩陣與線性代數。','🧩'],['空間','研究形狀、位置與坐標：幾何、向量、圓錐曲線與三角。','🔷'],['應用數學','把數學用在資料與現實問題：機率、統計、規劃與計量。','🛠️'],['變化','研究函數與連續變化：函數、指數對數、極限與微積分。','📈'],['基礎與哲學','研究數學本身的根基：邏輯、集合、證明、公理化與數學哲學。','🏛️']];
 const T7AREA={'數與量':0,'關係':0,'代數':0,'空間與形狀':1,'坐標幾何':1,'函數':2,'資料與不確定性':2};
 const mMode=()=>0;
-function mathTextbookInfo(){
+
+function curMathChapters(){
   const stg=typeof getSubjStage==='function'?getSubjStage('math'):'';
-  if(typeof MATH_GR_MAP==='undefined'||!MATH_GR_MAP[stg])return null;
+  if(!stg||typeof MATH_GR_MAP==='undefined'||!MATH_GR_MAP[stg])return null;
   const gr=MATH_GR_MAP[stg],pub=MATH_PUB_MAP[stg]||'康軒',sem=MATH_SEM_MAP[stg]||'上';
-  const chs=(typeof MATH_CH!=='undefined'&&MATH_CH[gr]&&MATH_CH[gr][sem]&&MATH_CH[gr][sem][pub])||[];
-  return chs.length?{stg,gr,pub,sem,chs}:null;
+  const chs=typeof MATH_CH!=='undefined'&&MATH_CH[gr]&&MATH_CH[gr][sem]&&MATH_CH[gr][sem][pub];
+  return Array.isArray(chs)&&chs.length?chs:null;
 }
-const CH_KW_RULES=[
-  [/分數|約分|擴分|通分/, /分數|約分|擴分|通分|分子|分母/],
-  [/小數/, /小數/],
-  [/扇形|圓周|圓面積|圓形|圓與|圓的/, /圓|扇形|弧|弦|切線|π/],
-  [/體積|表面積|容積|容量|公升|毫升/, /體積|表面積|容積|容量|公升|毫升|立方/],
-  [/柱體|錐體|球|立體|方盒|正方體|長方體/, /柱|錐|球|立體|正方體|長方體|展開圖/],
-  [/比率|百分率|比與比值|比例|正比|反比|縮圖|比例尺/, /比|百分率|比例|縮放|相似/],
-  [/大單位|公噸|公頃|公畝|平方公里|長度|公分|公尺|毫米|公里|重量|公斤|公克/, /單位|長度|重量|公尺|公分|公里|公噸|公頃|面積/],
-  [/列式|未知數|代數|方程式|不等式|多項式|因式分解/, /列式|未知數|代數|方程|不等式|多項式|因式|配方法|公式解/],
-  [/整數|四則|加法|減法|乘法|除法|加一加|減一減|分與合|數到|以內的數|概數|因數|倍數|質數|最大公因|最小公倍/, /整數|四則|加|減|乘|除|因數|倍數|質數|公因|公倍|運算/],
-  [/面積|周長|三角形|四邊形|平行|垂直|角度|對稱|全等|相似|畢氏|勾股|商高|幾何|形狀/, /面積|周長|三角|四邊|平行|垂直|角|對稱|全等|相似|畢氏|幾何|形/],
-  [/統計|折線圖|長條圖|報讀|平均|機率|資料|次數分配|盒狀圖/, /統計|圖|機率|平均|中位數|眾數|四分位|資料/],
-  [/時間|鐘表|幾點鐘|幾月幾日|日曆|時刻|速率/, /時間|鐘|日曆|速率|距離/],
-  [/函數|坐標|線型|二次函數/, /函數|坐標|斜率|直線|拋物線|頂點/],
-  [/根號|平方根|方根/, /根|平方|無理數/],
-  [/數列|級數|規律/, /數列|級數|等差|等比|規律/],
-  [/三角比|銳角三角/, /三角|sin|cos|tan/]
-];
-function matchChapterItems(chTitle, gr, sem, pub, chIdx, pool){
-  const clean=chTitle.replace(/^[一二三四五六七八九十百0-9第章、.\s]+/,'').trim();
-  const baseLv=gr<=6?'E':'JH';
-  const cand=pool.filter(k=>k.lv===baseLv);
-  const matched=[];
-  for(const [chRe, itemRe] of CH_KW_RULES){
-    if(chRe.test(clean)){
-      cand.forEach(k=>{if(itemRe.test((k.t||'')+' '+(k.d||'')+' '+(k.cat||''))&&!matched.includes(k))matched.push(k)});
-    }
+function matchMathChapter(ch,k){
+  const nm=String(ch||'').replace(/^[一二三四五六七八九十]+、|^第\d+章\s*/,'');
+  const txt=(k.t||'')+' '+(k.d||'')+' '+(k.cat||'');
+  const rules=[
+    [/分數/,/分數|約分|擴分|通分|倒數/],
+    [/小數/,/小數/],
+    [/整數|四則|加減|乘除|大數|數到|以內的數|分與合/,/四則|運算|分配律|結合律|交換律|整數|倍數|因數|質數/],
+    [/因數|倍數|質因數/,/因數|倍數|質數|最大公因數|最小公倍數/],
+    [/比|百分率|比例/,/比|比率|百分率|比例/],
+    [/扇形|圓|角度|角/,/圓|扇形|圓周|圓面積|角/],
+    [/體積|容積|容量|表面積|柱體|錐體|立體/,/體積|容積|表面積|柱體|錐體|球/],
+    [/面積|周長|多邊形|三角形|四邊形|圖形|平面|平行|垂直|對稱/,/面積|周長|三角形|四邊形|多邊形|對稱|相似|全等|畢氏|平行/],
+    [/統計|圖表|機率|資料|折線|長條|圓形圖/,/統計|平均|中位數|眾數|機率|資料|圖表/],
+    [/列式|未知數|方程式|不等式|代數|多項式|因式分解/,/方程式|不等式|未知數|列式|代數|多項式|因式|配方|公式解/],
+    [/函數|坐標|直角坐標|二元一次/,/函數|坐標|斜率|直線|拋物線/],
+    [/數列|級數/,/數列|級數|等差|等比/],
+    [/根式|平方根|畢氏/,/平方根|根式|畢氏|勾股/],
+    [/相似|三角比/,/相似|三角|正弦|餘弦|正切/],
+    [/時間|鐘表|日曆|長度|重量|單位|公畝|公頃|平方公里|速率/,/單位|速率|時間|長度|重量|換算/]
+  ];
+  for(const [reCh,reK] of rules){
+    if(reCh.test(nm)&&reK.test(txt))return true;
   }
-  const synId=`ch_${gr}_${sem}_${pub}_${chIdx}`;
-  const syn={
-    id:synId,s:'math',cat:chTitle,kd:'定義',lv:baseLv,
-    t:`${clean}・本章核心重點`,
-    d:`【${gr<=6?'國小':'國中'} ${gr<=6?gr:gr-6} 年級${sem}學期（${pub}版）】${chTitle}`,
-    x:`本章聚焦「${clean}」的核心觀念、基本運算規則與生活應用題型。\n建議學習步驟：\n1. 先掌握「${clean}」的定義與單位／符號表示。\n2. 搭配下方相關知識點與例題，反覆練習計算流程與題意轉換。\n3. 遇到易錯步驟可標記為「不熟」，由閃卡系統自動安排複習。`
-  };
-  return matched.length?[syn,...matched]:[syn];
+  return false;
 }
-const mThemes=()=>{
-  const tb=mathTextbookInfo();
-  if(tb)return tb.chs.map(c=>[c,'','📘']);
-  const seen=[],L=bySubj('math').filter(k=>lvOK(k));
-  L.forEach(k=>{const c=k.cat||'其他';if(!seen.includes(c))seen.push(c)});
-  seen.sort((a,b)=>{const ia=CATORDER.indexOf(a),ib=CATORDER.indexOf(b);return (ia<0?999:ia)-(ib<0?999:ib)});
-  return seen.map(c=>[c,'','📘']);
-};
+
+const mThemes=()=>{const chs=curMathChapters();if(chs)return chs.map(c=>[c,'','📘']);const seen=[],L=bySubj('math').filter(k=>lvOK(k));L.forEach(k=>{const c=k.cat||'其他';if(!seen.includes(c))seen.push(c)});seen.sort((a,b)=>{const ia=CATORDER.indexOf(a),ib=CATORDER.indexOf(b);return (ia<0?999:ia)-(ib<0?999:ib)});return seen.map(c=>[c,'','📘'])};
 let _mid=null;
 function t7(k){let b=k;if(k.s==='mex'){if(!_mid){_mid=new Map();KB.forEach(x=>{if(x.s==='math')_mid.set(x.id,x)})}b=_mid.get(k.fid||(k.fids||[])[0])||k}
  const c=b.cat,s=b.t||'',h=r=>r.test(s);
@@ -2700,20 +2719,16 @@ function mRadial(TH,cnt){const cx=190,cy=196,R=122,d=70,ang=[-90,-30,30,90,150,2
  s+=`<circle cx="${cx}" cy="${cy}" r="48" fill="rgba(245,158,11,.16)" stroke="#f59e0b" stroke-width="3"/><text x="${cx}" y="${cy+8}" text-anchor="middle" font-size="24" font-weight="bold" fill="#f59e0b">數學</text></svg>`;
  return s}
 function mScope(){let a=null;try{a=users()[user.name]}catch(e){}const f=a&&a.pf;if(!f||!f.stage||f.stage==='不分類')return '全部內容（不分類）';if(f.stage==='大學')return '大學（顯示全部內容）';return gradeLbl(f.stage,f.grade)+(f.stage==='高中'&&f.grp?'・'+({'一類':'第一類組','二類':'第二類組','三類':'第三類組','未分組':'尚未分組'})[f.grp]:'')+(f.use?(f.prev?'＋前一階段基礎':''):'（顯示全部）')}
-function mathView(){
- const tb=mathTextbookInfo(),L=bySubj('math').slice().sort((a,b)=>(b.ex?1:0)-(a.ex?1:0)),TH=mThemes();
- const inCat=c=>tb?matchChapterItems(TH[c][0],tb.gr,tb.sem,tb.pub,c,L):L.filter(k=>catName(k)===TH[c][0]&&lvOK(k)).sort(mSort);
+function mathView(){const L=bySubj('math').slice().sort((a,b)=>(b.ex?1:0)-(a.ex?1:0)),chs=curMathChapters(),TH=mThemes(),inCat=c=>chs?L.filter(k=>lvOK(k)&&matchMathChapter(TH[c][0],k)).sort(mSort):L.filter(k=>catName(k)===TH[c][0]&&lvOK(k)).sort(mSort);
  if(mCat===null){
-  return '<div class="folders">'+TH.map((th,i)=>{const g=inCat(i);if(!g.length)return '';return `<div class="fold" onclick="mOpen(${i})"><span><b>${esc(th[0])}</b>${th[1]?`<div class="muted" style="font-size:.78rem;font-weight:400;margin-top:2px">${esc(th[1])}</div>`:''}</span><span class="muted" style="font-size:.8rem">${g.length} 條 ❯</span></div>`}).join('')+'</div>'}
- const all=inCat(mCat);
- if(mTab!=='e'&&!all.some(k=>kindOf(k)===KT[mTab])){const firstT=['d','p','t'].find(x=>all.some(k=>kindOf(k)===KT[x]));if(firstT)mTab=firstT}
- const g=all.filter(k=>kindOf(k)===KT[mTab]),crumb=`<div class="crumb"><a onclick="mBack(0)">數學</a> › ${mId?`<a onclick="mBack(1)">${esc(TH[mCat][0])}</a>`:esc(TH[mCat][0])}</div>`;
+  return '<div class="folders">'+TH.map((th,i)=>{const g=inCat(i);if(!chs&&!g.length)return '';const cntTxt=g.length?`${g.length} 個知識點`:'尚無內容';return `<div class="fold" onclick="mOpen(${i})"><span><b>${esc(th[0])}</b>${th[1]?`<div class="muted" style="font-size:.78rem;font-weight:400;margin-top:2px">${esc(th[1])}</div>`:''}</span><span class="muted" style="font-size:.78rem;flex:none;margin-left:10px">${cntTxt}</span></div>`}).join('')+'</div>'}
+ const all=inCat(mCat),g=all.filter(k=>kindOf(k)===KT[mTab]),crumb=`<div class="crumb"><a onclick="mBack(0)">數學</a> › ${mId?`<a onclick="mBack(1)">${esc(TH[mCat][0])}</a>`:esc(TH[mCat][0])}</div>`;
+ if(!mId&&!all.length)return crumb+'<div class="card"><div class="muted" style="padding:10px 0">📭 本章節目前尚無內容（待補充）。</div></div>';
  if(!mId&&mTab==='e'){const E=mExList();return crumb+mTabs(all)+(E.length?exHtml(E):'<div class="muted">本章尚無例題。</div>')}
  if(!mId&&!g.length)return crumb+mTabs(all)+'<div class="muted">本章尚無此類條目。</div>';
  if(!mId)return crumb+mTabs(all)+g.map(k=>`<div class="row mrow" onclick="mItem('${k.id}')"><span class="mn"><b>${esc(k.t)}</b><span class="lv">${lvTag(k)}</span>${st.m.includes(k.id)?'<span class="muted">　已熟練</span>':st.r.includes(k.id)?'<span class="muted">　待複習</span>':''}</span><span class="mfm">${mf(k.d.split('\n')[0])}</span></div>`).join('');
- const k=g.find(x=>x.id===mId)||all.find(x=>x.id===mId),i=g.indexOf(k);
- if(!k)return crumb+'<div class="muted">找不到此知識點。</div>';
- return crumb+`<div class="sheet"><div class="mhd"><h3 style="font-size:1.1rem;margin:0">${esc(k.t)}<span class="lv">${lvTag(k)}</span></h3><div class="big mbig">${mf(k.d)}</div></div>${k.svg?`<div style="margin:10px 0;overflow-x:auto;background:#0f172a;border:1px solid #334155;border-radius:8px;padding:10px">${k.svg}</div>`:''}${k.gr?grSvg(k.gr):''}${k.tb?tbHtml(k.tb):''}<details open><summary>${kindOf(k)==='定義'?'說明':kindOf(k)==='性質'?'說明與證明':'證明'}</summary><div class="proof">${mf(k.x)}</div></details>${mStatus(k.id)}<div class="cfg" style="margin:12px 0 0"><button class="btn alt" ${i>0?'':'disabled'} onclick="mItem('${i>0?g[i-1].id:''}')">上一條</button><button class="btn alt" ${i>=0&&i<g.length-1?'':'disabled'} onclick="mItem('${i>=0&&i<g.length-1?g[i+1].id:''}')">下一條</button></div></div>`}
+ const k=g.find(x=>x.id===mId),i=g.indexOf(k);
+ return crumb+`<div class="sheet"><div class="mhd"><h3 style="font-size:1.1rem;margin:0">${esc(k.t)}<span class="lv">${lvTag(k)}</span></h3><div class="big mbig">${mf(k.d)}</div></div>${k.gr?grSvg(k.gr):''}${k.tb?tbHtml(k.tb):''}<details open><summary>${kindOf(k)==='定義'?'說明':kindOf(k)==='性質'?'說明與證明':'證明'}</summary><div class="proof">${mf(k.x)}</div></details>${mStatus(k.id)}<div class="cfg" style="margin:12px 0 0"><button class="btn alt" ${i>0?'':'disabled'} onclick="mItem('${i>0?g[i-1].id:''}')">上一條</button><button class="btn alt" ${i<g.length-1?'':'disabled'} onclick="mItem('${i<g.length-1?g[i+1].id:''}')">下一條</button></div></div>`}
 function doSearch(q){q=q.trim().toLowerCase();
  if(!q){$('stList').innerHTML=studyHtml();return}
  const hits=KB.filter(k=>(k.t+' '+k.d+' '+k.x+' '+(k.code||'')).toLowerCase().includes(q)).slice(0,50);
@@ -2817,7 +2832,7 @@ const EXAM={數學:'對數運算與指數律、三角函數、數列級數、機
 const EXKEY={math:'數學',chi:'國文',eng:'英文',geo:'地理',civ:'公民',hist:'歷史'};
 const EXLINK=[['大考中心官網（試題與評分標準）','https://www.ceec.edu.tw/'],['參考試卷','https://www.ceec.edu.tw/xmdoc?xsmsid=0J018609919479141840'],['試題停看聽（試題解析影片）','https://www.ceec.edu.tw/xmdoc?xsmsid=0J177009711460336585']];
 const EXHINT={hist:'歷史知識點內也有「歷屆考題」欄位，標示該知識點曾出現的考法。',chi:'想針對選文練習，可使用上方「選文分類複習」。',math:'例題都有統一編號（EX-xxxx），可在搜尋欄直接搜尋。'};
-function examCard(s){if(['ml','sec','crypto','rev','co','db','net'].includes(s))return '';const stg=typeof getSubjStage==='function'?getSubjStage(s):'';if(s==='math'&&typeof UNI_MATH!=='undefined'&&UNI_MATH.includes(stg))return '';if(s==='math'&&typeof MATH_GR_MAP!=='undefined'&&MATH_GR_MAP[stg])return '';const k=EXKEY[s];if(!k)return '';return `<div class="card" id="exCard"><h3 style="margin:0 0 6px">📝 歷屆試題與高頻考點</h3><div class="box"><b>高頻考點：</b>${esc(EXAM[k])}</div><div class="muted" style="margin:8px 0 6px;font-size:.85rem">歷屆試題與參考答案由大考中心提供，本站不重製試題，請至官方網站取得；連結會在新分頁開啟。${EXHINT[s]?'<br>'+EXHINT[s]:''}</div><div style="display:flex;gap:8px;flex-wrap:wrap">${EXLINK.map(x=>`<a class="btn alt" style="text-decoration:none" href="${x[1]}" target="_blank" rel="noopener">${x[0]} ↗</a>`).join('')}</div></div>`}
+function examCard(s){if(['ml','sec','crypto','rev','co','db','net'].includes(s))return '';if(typeof getSubjStage==='function'&&typeof stageBucket==='function'&&stageBucket(getSubjStage(s))==='大學')return '';const k=EXKEY[s];if(!k)return '';return `<div class="card" id="exCard"><h3 style="margin:0 0 6px">📝 歷屆試題與高頻考點</h3><div class="box"><b>高頻考點：</b>${esc(EXAM[k])}</div><div class="muted" style="margin:8px 0 6px;font-size:.85rem">歷屆試題與參考答案由大考中心提供，本站不重製試題，請至官方網站取得；連結會在新分頁開啟。${EXHINT[s]?'<br>'+EXHINT[s]:''}</div><div style="display:flex;gap:8px;flex-wrap:wrap">${EXLINK.map(x=>`<a class="btn alt" style="text-decoration:none" href="${x[1]}" target="_blank" rel="noopener">${x[0]} ↗</a>`).join('')}</div></div>`}
 
 /* ===== 測驗與閃卡 ===== */
 let qMode=1,pool=[],qi=0,score=0;
@@ -4873,12 +4888,7 @@ function chiSubBarHtml(stg){
 }
 
 function mathSubBarHtml(stg){
-  const gr=MATH_GR_MAP[stg];
-  if(!gr)return '';
-  const pub=MATH_PUB_MAP[stg]||'康軒',sem=MATH_SEM_MAP[stg]||'上';
-  const data=MATH_CH[gr];if(!data||!data[sem]||!data[sem][pub])return '';
-  const chs=data[sem][pub];
-  return `<div class="muted" style="margin:4px 0 8px">📘 ${esc(stg)}・共 ${chs.length} 個課本章節（點擊下方任一章節開始學習）</div>`;
+  return '';
 }
 
 window.renderSubj=function(s){
