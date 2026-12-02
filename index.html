@@ -2621,10 +2621,11 @@ const T7AREA={'數與量':0,'關係':0,'代數':0,'空間與形狀':1,'坐標幾
 const mMode=()=>0;
 const mThemes=()=>{
   const stg=typeof getSubjStage==='function'?getSubjStage('math'):'';
-  const gr=(typeof MATH_GR_MAP!=='undefined')?MATH_GR_MAP[stg]:0;
-  if(gr&&typeof MATH_CH!=='undefined'&&MATH_CH[gr]){
-    const sem=MATH_SEM_MAP[stg]||'上',pub=MATH_PUB_MAP[stg]||'康軒';
-    const chs=(MATH_CH[gr][sem]&&MATH_CH[gr][sem][pub])||[];
+  const gr=(window.MATH_GR_MAP&&window.MATH_GR_MAP[stg])||0;
+  if(gr&&window.MATH_CH&&window.MATH_CH[gr]){
+    const sem=(window.MATH_SEM_MAP&&window.MATH_SEM_MAP[stg])||'上';
+    const pub=(window.MATH_PUB_MAP&&window.MATH_PUB_MAP[stg])||'康軒';
+    const chs=(window.MATH_CH[gr][sem]&&window.MATH_CH[gr][sem][pub])||[];
     if(chs.length)return chs.map(c=>[c,'','📘',true]);
   }
   const seen=[],L=bySubj('math').filter(k=>lvOK(k));
@@ -4133,8 +4134,8 @@ const HS_MATH=['高一數學','高二數A','高二數B','高三數甲','高三�
 const UNI_MATH=['大學・微積分','大學・線性代數','大學・機率與統計','大學・離散數學','大學・微分方程','大學・基礎與哲學'];
 const EL_CHI=EL_BASE.flatMap(g=>MATH_SEMS.flatMap(sm=>MATH_PUBS.map(p=>`${g}${sm}國文(${p})`)));
 const JH_CHI=JH_BASE.flatMap(g=>MATH_SEMS.flatMap(sm=>MATH_PUBS.map(p=>`${g}${sm}國文(${p})`)));
-const MATH_GR_MAP={};const MATH_PUB_MAP={};const MATH_SEM_MAP={};
-const CHI_GR_MAP={};const CHI_PUB_MAP={};const CHI_SEM_MAP={};
+const MATH_GR_MAP=window.MATH_GR_MAP={};const MATH_PUB_MAP=window.MATH_PUB_MAP={};const MATH_SEM_MAP=window.MATH_SEM_MAP={};
+const CHI_GR_MAP=window.CHI_GR_MAP={};const CHI_PUB_MAP=window.CHI_PUB_MAP={};const CHI_SEM_MAP=window.CHI_SEM_MAP={};
 EL_BASE.forEach((g,i)=>MATH_SEMS.forEach(sm=>MATH_PUBS.forEach(p=>{
   const km=`${g}${sm}數學(${p})`;MATH_GR_MAP[km]=i+1;MATH_PUB_MAP[km]=p;MATH_SEM_MAP[km]=sm;
   const kc=`${g}${sm}國文(${p})`;CHI_GR_MAP[kc]=i+1;CHI_PUB_MAP[kc]=p;CHI_SEM_MAP[kc]=sm;
@@ -4737,7 +4738,7 @@ function stageBarHtml(s,stg){
 let mSem='all',mPub='康軒';
 window.mSemSet=v=>{mSem=v;mCat=null;mId=null;renderSubj('math')};
 window.mPubSet=v=>{mPub=v;mCat=null;mId=null;renderSubj('math')};
-const MATH_CH={
+const MATH_CH=window.MATH_CH={
   1:{
     '上':{'康軒':['一、10以內的數','二、比長短','三、排順序、比多少','四、分與合','五、方盒、圓罐、球','六、30以內的數','七、10以內的加法','八、10以內的減法','九、幾點鐘'],
           '南一':['一、數到10','二、比長短','三、分與合','四、順序與多少','五、數到30','六、加一加','七、認識形狀','八、減一減','九、讀鐘表'],
@@ -4812,7 +4813,7 @@ const MATH_CH={
   }
 };
 
-const CHI_CH={
+const CHI_CH=window.CHI_CH={
   1:{'上':['一、注音符號與拼音','二、校園生活與問候','三、自然觀察與兒歌','四、家庭與童話故事'],
      '下':['一、春天與大自然','二、友誼與分享','三、生活好習慣','四、童詩與想像世界']},
   2:{'上':['一、快樂的學習','二、動物好朋友','三、生活小發現','四、品格故事與寓言'],
