@@ -185,6 +185,23 @@ summary{color:#38bdf8;cursor:pointer;font-size:.85rem;font-weight:bold}
 .hl-btn.note-on{background:#1e3a5f;border-color:#38bdf8;color:#bae6fd;font-weight:bold}
 .hl-card{background:rgba(245,158,11,.08)!important;border-left:3px solid #f59e0b!important;padding-left:10px!important;border-radius:6px}
 .note-box{margin-top:8px;padding:8px 10px;background:#0f172a;border-left:3px solid #38bdf8;border-radius:6px;font-size:.84rem;color:#e2e8f0;line-height:1.6;white-space:pre-wrap}
+#pdfDock{position:fixed;right:18px;bottom:18px;z-index:55;display:none;flex-direction:column;align-items:flex-end;gap:8px;pointer-events:none}
+#pdfDock>*{pointer-events:auto}
+.pdf-fab-row{display:flex;align-items:center;gap:6px;background:rgba(15,23,42,.95);border:1px solid #475569;border-radius:999px;padding:6px 10px;box-shadow:0 8px 24px rgba(0,0,0,.5)}
+.pdf-fab{background:#1e293b;border:1px solid #475569;color:#e2e8f0;border-radius:999px;padding:6px 12px;font-size:.82rem;font-weight:bold;cursor:pointer;display:inline-flex;align-items:center;gap:5px;transition:.15s}
+.pdf-fab:hover{border-color:#f59e0b;color:#fbbf24}
+.pdf-fab.on{background:#f59e0b;color:#0f172a;border-color:#f59e0b}
+.pdf-colors{display:flex;gap:5px;align-items:center;background:#0f172a;border:1px solid #475569;border-radius:999px;padding:4px 8px}
+.pdf-dot{width:18px;height:18px;border-radius:50%;cursor:pointer;border:2px solid transparent}
+.pdf-dot.on{border-color:#fff;transform:scale(1.15)}
+mark.pdf-hl{border-radius:3px;padding:0 2px;cursor:pointer;color:#0f172a;font-weight:inherit}
+mark.pdf-hl-y{background:#fde047}
+mark.pdf-hl-p{background:#f9a8d4}
+mark.pdf-hl-g{background:#86efac}
+mark.pdf-hl-b{background:#7dd3fc}
+#pdfPanel{width:min(340px,90vw);max-height:58vh;overflow-y:auto;background:#1e293b;border:1px solid #38bdf8;border-radius:12px;padding:12px;box-shadow:0 12px 30px rgba(0,0,0,.6);display:none}
+body.pdf-hl-mode{cursor:text}
+
 
 </style></head><body><noscript><p style="padding:24px;color:#f8fafc;line-height:1.7">此網站（傻T學習網）需要啟用 JavaScript 才能使用。請使用最新版 Chrome、Edge、Safari 或 Firefox 並開啟 JavaScript 後重新整理頁面。</p></noscript>
 
@@ -323,8 +340,8 @@ summary{color:#38bdf8;cursor:pointer;font-size:.85rem;font-weight:bold}
       <div><label class="muted" style="display:block;margin-bottom:4px">英文字體（25 種）</label><select class="in" id="ffEn" onchange="uiFfPart('en',this.value)" style="width:100%"><option value="arial">Arial</option><option value="calibri">Calibri</option><option value="times">Times New Roman</option><option value="georgia">Georgia</option><option value="roboto">Roboto</option><option value="courier">Courier New</option><option value="verdana">Verdana</option><option value="tahoma">Tahoma</option><option value="trebuchet">Trebuchet MS</option><option value="helvetica">Helvetica</option><option value="segoe">Segoe UI</option><option value="cambria">Cambria</option><option value="garamond">Garamond</option><option value="palatino">Palatino Linotype</option><option value="bookman">Bookman Old Style</option><option value="century">Century Gothic</option><option value="candara">Candara</option><option value="optima">Optima</option><option value="futura">Futura</option><option value="impact">Impact</option><option value="comic">Comic Sans MS</option><option value="lucida">Lucida Sans Unicode</option><option value="consolas">Consolas</option><option value="monaco">Monaco</option><option value="menlo">Menlo</option></select></div>
       <div><label class="muted" style="display:block;margin-bottom:4px">數字字體（25 種）</label><select class="in" id="ffNum" onchange="uiFfPart('num',this.value)" style="width:100%"><option value="consolas">Consolas（等寬數字）</option><option value="arial">Arial</option><option value="calibri">Calibri</option><option value="roboto">Roboto</option><option value="times">Times New Roman</option><option value="courier">Courier New（等寬）</option><option value="monaco">Monaco（等寬）</option><option value="menlo">Menlo（等寬）</option><option value="fira">Fira Code（等寬）</option><option value="jetbrains">JetBrains Mono（等寬）</option><option value="segoe">Segoe UI</option><option value="helvetica">Helvetica</option><option value="verdana">Verdana</option><option value="tahoma">Tahoma</option><option value="trebuchet">Trebuchet MS</option><option value="georgia">Georgia</option><option value="cambria">Cambria</option><option value="garamond">Garamond</option><option value="palatino">Palatino Linotype</option><option value="century">Century Gothic</option><option value="candara">Candara</option><option value="optima">Optima</option><option value="futura">Futura</option><option value="impact">Impact</option><option value="lucida">Lucida Console（等寬）</option></select></div>
     </div>
-    <div class="box" id="uiPrev" style="margin-top:10px;line-height:1.8">預覽：<span class="pv-zh">臨渴掘井，不如未雨綢繆。</span> <span class="pv-en">The quick brown fox jumps over</span> <span class="pv-num">0123456789</span>。</div>
-    <div id="uiPersStat" class="muted" style="margin-top:8px;font-size:.82rem">✅ 目前已套用全站設定</div>
+    <div class="box" id="uiPrev" style="margin-top:10px;line-height:1.8">預覽：<span class="pv-zh">一二三四五</span>　<span class="pv-en">One Two Three Four Five</span>　<span class="pv-num">12345</span></div>
+    <div id="uiPersStat" class="muted" style="margin-top:8px;font-size:.82rem;display:none"></div>
     <button class="btn" style="width:100%;margin-top:6px" onclick="uiSavePers()">💾 儲存並套用</button>
   </div>
 </div>
@@ -353,6 +370,20 @@ summary{color:#38bdf8;cursor:pointer;font-size:.85rem;font-weight:bold}
 
 <div id="tourHL"></div><div id="tourTip"><div class="muted" id="tourStep"></div><div id="tourTxt" style="margin:6px 0 10px;line-height:1.6"></div><div class="cfg" style="margin:0;justify-content:flex-end"><button class="btn alt" onclick="tourEnd()">結束導覽</button><button class="btn blue" id="tourNext" onclick="tourNext()">下一步</button></div></div>
 <div class="toast" id="toast"></div>
+<div id="pdfDock" aria-label="全站螢光筆與註解工具列">
+  <div id="pdfPanel"></div>
+  <div id="pdfColorBar" class="pdf-colors" style="display:none">
+    <span class="muted" style="font-size:.72rem;margin-right:2px">拖曳選取文字即畫重點：</span>
+    <span class="pdf-dot on" data-col="y" style="background:#fde047" title="黃色螢光筆" onclick="pdfSetColor('y')"></span>
+    <span class="pdf-dot" data-col="p" style="background:#f9a8d4" title="粉色螢光筆" onclick="pdfSetColor('p')"></span>
+    <span class="pdf-dot" data-col="g" style="background:#86efac" title="綠色螢光筆" onclick="pdfSetColor('g')"></span>
+    <span class="pdf-dot" data-col="b" style="background:#7dd3fc" title="藍色螢光筆" onclick="pdfSetColor('b')"></span>
+  </div>
+  <div class="pdf-fab-row">
+    <button type="button" class="pdf-fab" id="pdfHlBtn" onclick="pdfToggleHl()" title="開啟後可直接拖曳選取網頁任意文字畫重點">🖍️ 螢光筆</button>
+    <button type="button" class="pdf-fab" id="pdfNoteBtn" onclick="pdfTogglePanel()" title="新增或查看全站註解與畫線重點">📝 註解 <span id="pdfCnt" style="font-size:.72rem;opacity:.85"></span></button>
+  </div>
+</div>
 <div id="sideBg" onclick="side()"></div>
 <div id="side"><div class="mi" onclick="go('home');side()">🏠 主控制台</div><div class="mi" onclick="go('course');side()">🎓 選課大廳</div><div class="mi" onclick="go('shop');side()">🛒 商店</div><div class="mi" id="devMi" style="display:none" onclick="go('dev');side()">🛠️ 開發者後台</div>
 <details id="sideCourses" style="margin:0 0 6px;padding:0;background:#1e293b;border:1px solid #334155;border-radius:6px"><summary style="padding:10px 14px;color:#f8fafc;font-size:.85rem;list-style:none;display:flex;justify-content:space-between;align-items:center;cursor:pointer"><span>📚 我的課程</span><span id="sideCourseCnt" class="muted" style="font-size:.75rem">▾</span></summary><div id="sideSubj" style="padding:4px 8px 8px;border-top:1px solid #334155"></div></details>
@@ -1938,7 +1969,7 @@ function logout(){const b=$('loBtn');
  if($('side').classList.contains('on'))side();
  ['mGuide','mTxt','mUse'].forEach(i=>$(i).classList.remove('on'));regPend=null;
  $('ct3').textContent='🛡️ 管理';
- $('app').style.display='none';$('auth').style.display='flex';$('authMsg').textContent='';
+ $('app').style.display='none';$('auth').style.display='flex';if($('pdfDock'))$('pdfDock').style.display='none';$('authMsg').textContent='';
  ['lu','lp','ru','rn','rp','rp2'].forEach(i=>$(i).value='');authTab('l')}
 
 /* ===== 導覽 ===== */
@@ -1950,7 +1981,125 @@ function go(v,arg){
 }
 function side(){const on=$('side').classList.toggle('on');$('sideBg').style.display=on?'block':'none'}
 function guide(){$('mGuide').classList.add('on')}
-function stats(){const ids=new Set(KB.map(k=>k.id));$('sM').textContent=st.m.filter(x=>ids.has(x)).length;$('sR').textContent=st.r.filter(x=>ids.has(x)).length;$('sD').textContent=KB.filter(k=>{const b=st.box[k.id];return b?b.due<=today():st.r.includes(k.id)}).length;$('kbN').textContent=KB.length}
+
+/* ===== 全站 PDF 風格自由螢光筆與註解 ===== */
+let _pdfHlOn=false,_pdfCol='y',_pdfPanelOpen=false;
+function ensurePdfStore(){
+  if(!st)return;
+  if(!Array.isArray(st.pdfHl))st.pdfHl=[];
+  if(!Array.isArray(st.pdfNotes))st.pdfNotes=[];
+}
+function pdfUpdateBadge(){
+  const d=$('pdfDock');if(d)d.style.display=user?'flex':'none';
+  if(!user)return;
+  ensurePdfStore();
+  const c=$('pdfCnt');
+  const tot=st.pdfHl.length+st.pdfNotes.length;
+  if(c)c.textContent=tot?`(${tot})`:'';
+}
+window.pdfSetColor=function(col){
+  _pdfCol=col;
+  document.querySelectorAll('#pdfColorBar .pdf-dot').forEach(el=>el.classList.toggle('on',el.dataset.col===col));
+};
+window.pdfToggleHl=function(){
+  _pdfHlOn=!_pdfHlOn;
+  document.body.classList.toggle('pdf-hl-mode',_pdfHlOn);
+  const b=$('pdfHlBtn'),cb=$('pdfColorBar');
+  if(b)b.classList.toggle('on',_pdfHlOn);
+  if(cb)cb.style.display=_pdfHlOn?'flex':'none';
+  showErr(_pdfHlOn?'🖍️ 螢光筆模式已開啟：直接拖曳選取任意文字即可畫重點（點畫線處可清除）':'已關閉螢光筆模式');
+};
+window.pdfTogglePanel=function(){
+  _pdfPanelOpen=!_pdfPanelOpen;
+  const p=$('pdfPanel'),b=$('pdfNoteBtn');
+  if(b)b.classList.toggle('on',_pdfPanelOpen);
+  if(p){p.style.display=_pdfPanelOpen?'block':'none';if(_pdfPanelOpen)pdfRenderPanel();}
+};
+window.pdfRenderPanel=function(){
+  const p=$('pdfPanel');if(!p)return;
+  ensurePdfStore();
+  const selTxt=(window.getSelection?window.getSelection().toString().trim():'').slice(0,120);
+  const notesHtml=st.pdfNotes.length?st.pdfNotes.slice().reverse().map(n=>`
+    <div style="background:#0f172a;border:1px solid #334155;border-left:3px solid #38bdf8;border-radius:6px;padding:7px 9px;margin-bottom:6px;font-size:.82rem">
+      ${n.quote?`<div style="color:#fbbf24;font-size:.76rem;margin-bottom:3px">「${esc(n.quote)}」</div>`:''}
+      <div style="white-space:pre-wrap;color:#e2e8f0">${esc(n.text)}</div>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-top:4px">
+        <span class="muted" style="font-size:.7rem">${esc(n.time||'')}</span>
+        <button type="button" class="cdrop" onclick="pdfDelNote('${n.id}')">刪除</button>
+      </div>
+    </div>`).join(''):'<div class="muted" style="font-size:.78rem;margin:4px 0">尚無註解</div>';
+  const hlsHtml=st.pdfHl.length?st.pdfHl.slice().reverse().map(h=>`
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;background:#0f172a;border:1px solid #334155;border-radius:6px;padding:5px 8px;margin-bottom:4px;font-size:.78rem">
+      <span><mark class="pdf-hl pdf-hl-${esc(h.c||'y')}">${esc(h.t)}</mark></span>
+      <button type="button" class="cdrop" style="flex:none" onclick="pdfDelHl('${h.id}')">✕</button>
+    </div>`).join(''):'<div class="muted" style="font-size:.78rem;margin:4px 0">尚無畫線重點</div>';
+  p.innerHTML=`
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+      <b style="color:#38bdf8;font-size:.9rem">📝 全站筆記與螢光筆重點</b>
+      <button type="button" class="cdrop" onclick="pdfTogglePanel()">✕</button>
+    </div>
+    ${selTxt?`<div style="font-size:.76rem;color:#fbbf24;margin-bottom:4px">已選取文字：「${esc(selTxt)}」</div>`:''}
+    <textarea class="in" id="pdfNoteIn" rows="2" style="width:100%;font-size:.85rem" placeholder="輸入註解（可先反白頁面文字再點新增）…"></textarea>
+    <div style="display:flex;justify-content:flex-end;margin:6px 0 10px">
+      <button type="button" class="btn" style="padding:4px 12px;font-size:.78rem" onclick="pdfAddNote('${esc(selTxt).replace(/'/g,"&#39;")}')">➕ 新增註解</button>
+    </div>
+    <div class="muted" style="font-size:.76rem;font-weight:bold;margin-bottom:4px">📝 我的註解（${st.pdfNotes.length}）</div>
+    ${notesHtml}
+    <div class="muted" style="font-size:.76rem;font-weight:bold;margin:8px 0 4px">🖍️ 螢光筆畫線紀錄（${st.pdfHl.length}）</div>
+    ${hlsHtml}`;
+};
+window.pdfAddNote=function(quote){
+  ensurePdfStore();
+  const tx=$('pdfNoteIn'),val=tx?tx.value.trim():'';
+  if(!val){showErr('請先輸入註解內容');return;}
+  const now=new Date(),tm=`${now.getMonth()+1}/${now.getDate()} ${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}`;
+  st.pdfNotes.push({id:'n'+Date.now(),quote:quote||'',text:val,time:tm});
+  save();pdfUpdateBadge();pdfRenderPanel();
+  showErr('📝 已新增註解');
+};
+window.pdfDelNote=function(id){
+  ensurePdfStore();
+  st.pdfNotes=st.pdfNotes.filter(x=>x.id!==id);
+  save();pdfUpdateBadge();pdfRenderPanel();
+};
+window.pdfDelHl=function(id){
+  ensurePdfStore();
+  st.pdfHl=st.pdfHl.filter(x=>x.id!==id);
+  document.querySelectorAll(`mark[data-pdf-hl="${id}"]`).forEach(mk=>{
+    const parent=mk.parentNode;if(!parent)return;
+    while(mk.firstChild)parent.insertBefore(mk.firstChild,mk);
+    parent.removeChild(mk);parent.normalize();
+  });
+  save();pdfUpdateBadge();pdfRenderPanel();
+};
+document.addEventListener('mouseup',function(e){
+  if(!_pdfHlOn||!user)return;
+  if(e.target&&e.target.closest&&e.target.closest('#pdfDock'))return;
+  const sel=window.getSelection();
+  if(!sel||sel.isCollapsed||!sel.rangeCount)return;
+  const txt=sel.toString().trim();
+  if(!txt||txt.length>300)return;
+  const range=sel.getRangeAt(0);
+  if(range.commonAncestorContainer&&range.commonAncestorContainer.nodeType===1&&range.commonAncestorContainer.closest('input,textarea,button,select'))return;
+  try{
+    ensurePdfStore();
+    const id='h'+Date.now();
+    const mark=document.createElement('mark');
+    mark.className='pdf-hl pdf-hl-'+_pdfCol;
+    mark.dataset.pdfHl=id;
+    mark.title='點擊可移除此螢光筆畫線';
+    mark.onclick=function(ev){ev.stopPropagation();pdfDelHl(id);showErr('已移除螢光筆畫線');};
+    const frag=range.extractContents();
+    mark.appendChild(frag);
+    range.insertNode(mark);
+    sel.removeAllRanges();
+    st.pdfHl.push({id,t:txt.slice(0,120),c:_pdfCol});
+    save();pdfUpdateBadge();
+    if(_pdfPanelOpen)pdfRenderPanel();
+  }catch(err){}
+});
+
+function stats(){if(typeof pdfUpdateBadge==='function')pdfUpdateBadge();const ids=new Set(KB.map(k=>k.id));$('sM').textContent=st.m.filter(x=>ids.has(x)).length;$('sR').textContent=st.r.filter(x=>ids.has(x)).length;$('sD').textContent=KB.filter(k=>{const b=st.box[k.id];return b?b.due<=today():st.r.includes(k.id)}).length;$('kbN').textContent=KB.length}
 
 /* ===== 冷笑話 ===== */
 function renderJoke(){const c=$('jCard');if(!c)return;let off=false,pref='auto';try{off=LS.getItem('ui_joke')==='0';pref=LS.getItem('ui_joke_subj')||'auto'}catch(e){}c.style.display=off?'none':'';if(off)return;
@@ -2658,7 +2807,7 @@ window.saveNoteItem=function(id,val){
     b.textContent=v?'📝 編輯註解':'📝 註解';
   });
 };
-function hlNoteHtml(id){
+function _cardHlNoteOld(id){
   ensureHlNotes();
   const on=st.hl.includes(id),note=st.notes[id]||'';
   return `<div class="note-box" data-note-box="${esc(id)}" style="display:${note?'block':'none'}">${note?`<b>📝 我的註解：</b>${esc(note)}`:''}</div>
@@ -2668,7 +2817,8 @@ function hlNoteHtml(id){
   </div>`;
 }
 
-function mStatus(id){return hlNoteHtml(id)}
+function hlNoteHtml(id){return ''}
+function mStatus(id){return ''}
 /* 數學條目分類：定理（可證明的結論、公式、不等式）／定義（約定與名詞）／性質（運算律、單調、對稱等） */
 const PROP_IDS=new Set([2,3,4,8,10,57,196,89,101,102,103,110,120,121,172,173,180,189,201,202,203,204,205,210,211,212,213,228,241]);
 const KT={t:'定理',d:'定義',p:'性質'};
@@ -3685,26 +3835,27 @@ function dvUserExtra(u){
 async function dvLoad(silent){
  if(DV.busy)return;DV.busy=true;
  try{
-  DV.e='';const r=await sb.rpc('admin_stats');if(r.error){DV.e=r.error.message;DV.d=null}else DV.d=r.data;
+  DV.e='';
   const daysMap={'7d':7,'30d':30,'90d':90,'365d':365};
   const span=daysMap[DV.range]||30;
-  const since=new Date(Date.now()-span*864e5).toISOString().slice(0,10),v=await sb.from('visits').select('vid,day,kind').gte('day',since).order('day',{ascending:false}).limit(5000);
-  DV.v=v.error?{err:v.error.message}:{rows:v.data};
-  const sp=await sb.from('support_msgs').select('id,user_id,nick,body,from_admin').order('id',{ascending:false}).limit(400);DV.sp=sp.error?{err:sp.error.message}:{rows:sp.data.reverse()};
-  try{
-    let pr=await sb.from('profiles').select('id,username,nick,stage,grade,is_admin,muted,banned,created_at,avatar,bday,email').order('created_at',{ascending:false}).range(0,9999);
-    if(pr.error)pr=await sb.from('profiles').select('id,username,nick,stage,grade,is_admin,muted,banned,created_at').order('created_at',{ascending:false}).range(0,9999);
+  const since=new Date(Date.now()-span*864e5).toISOString().slice(0,10);
+  const [rRes,vRes,spRes,prRes,lgRes]=await Promise.allSettled([
+    sb.rpc('admin_stats'),
+    sb.from('visits').select('vid,day,kind').gte('day',since).order('day',{ascending:false}).limit(1500),
+    sb.from('support_msgs').select('id,user_id,nick,body,from_admin').order('id',{ascending:false}).limit(150),
+    sb.from('profiles').select('id,username,nick,stage,grade,is_admin,muted,banned,created_at,avatar,bday,email').order('created_at',{ascending:false}).limit(500),
+    sb.from('activity_log').select('id,user_id,nick,action,detail,created_at').order('id',{ascending:false}).limit(300)
+  ]);
+  if(rRes.status==='fulfilled'){const r=rRes.value;if(r.error){DV.e=r.error.message;DV.d=null}else DV.d=r.data;}
+  if(vRes.status==='fulfilled'){const v=vRes.value;DV.v=v.error?{err:v.error.message}:{rows:v.data};}
+  if(spRes.status==='fulfilled'){const sp=spRes.value;DV.sp=sp.error?{err:sp.error.message}:{rows:(sp.data||[]).slice().reverse()};}
+  if(prRes.status==='fulfilled'){
+    let pr=prRes.value;
+    if(pr.error){try{pr=await sb.from('profiles').select('id,username,nick,stage,grade,is_admin,muted,banned,created_at').order('created_at',{ascending:false}).limit(500);}catch(e){}}
     if(!pr.error&&Array.isArray(pr.data)&&pr.data.length)DV.allUsers=pr.data;
-  }catch(e){}
-  try{
-    const pg=await sb.from('progress').select('user_id,data').range(0,9999);
-    if(!pg.error&&Array.isArray(pg.data)){
-      const cm={};pg.data.forEach(row=>{if(row.user_id)cm[row.user_id]=(row.data&&typeof row.data.coins==='number')?row.data.coins:0});
-      DV.coins=cm;
-    }
-  }catch(e){}
-  try{
-    const lg=await sb.from('activity_log').select('id,user_id,nick,action,detail,created_at').order('id',{ascending:false}).range(0,4999);
+  }
+  if(lgRes.status==='fulfilled'){
+    const lg=lgRes.value;
     if(!lg.error&&Array.isArray(lg.data)){
       DV.allActs=lg.data;
       const lm={};
@@ -3719,7 +3870,18 @@ async function dvLoad(silent){
       });
       DV.logMeta=lm;
     }
-  }catch(e){}
+  }
+  if(!DV._coinsLoading&&(!DV.coins||!Object.keys(DV.coins).length)){
+    DV._coinsLoading=true;
+    sb.from('progress').select('user_id,data').limit(500).then(pg=>{
+      DV._coinsLoading=false;
+      if(!pg.error&&Array.isArray(pg.data)){
+        const cm={};pg.data.forEach(row=>{if(row.user_id)cm[row.user_id]=(row.data&&typeof row.data.coins==='number')?row.data.coins:0});
+        DV.coins=cm;
+        if($('v-dev')&&$('v-dev').style.display==='block'&&DV.tab==='us')dvDraw();
+      }
+    }).catch(()=>{DV._coinsLoading=false});
+  }
   DV.ts=Date.now();
   const busyUI=silent&&(DV.techOpen||DV.viewUser||DV.selDay||(document.activeElement&&$('v-dev').contains(document.activeElement)&&/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName)));
   if(!busyUI){
@@ -3989,7 +4151,7 @@ function dvActHtml(){const F=DV.af,c=(k,v,l)=>`<button class="chip${F[k]===v?' o
  ${F.user?`<div class="box">目前只看一位對象　<button class="btn alt" style="padding:2px 8px" onclick="dvAcUser(null)">✕ 看全部</button></div>`:''}
  <div id="dvAcL">${dvActList()}</div></div>`}
 window.dvActList=dvActList;window.dvSupHtml=dvSupHtml;window.dvActHtml=dvActHtml;
-window.renderDev=async function(){if(!isDev()){go('home');return}$('v-dev').innerHTML='<div class="card">載入全站統計中…</div>';await dvLoad(false);dvStartLoop()};
+window.renderDev=async function(){if(!isDev()){go('home');return}if(DV.d){dvDraw();dvLoad(true);}else{$('v-dev').innerHTML='<div class="card">⚡ 快速載入全站統計中…</div>';await dvLoad(false);}dvStartLoop()};
 /* ===== 國文複習：上下篇、字級、續讀、練習 ===== */
 window.txList=()=>bySubj('chi').filter(k=>(window.FULLTEXT||{})[k.id]);
 const txFsV=()=>+LS.getItem('txFs')||0,txApplyFs=()=>{$('txB').style.fontSize=txFsV()?txFsV()+'px':''};
@@ -4158,7 +4320,8 @@ function uiPreview(){
   if(stEl){
     const curFs=clamp(+get('fs')||100),cZ=get('ff_zh')||'',cE=get('ff_en')||'',cN=get('ff_num')||'';
     const dirty=(_pFs!==curFs||_pZh!==cZ||_pEn!==cE||_pNum!==cN);
-    stEl.innerHTML=dirty?`<span style="color:#fbbf24">⚠️ 目前預覽 <b>${_pFs}%</b>（尚未套用至全站，請按下方「儲存並套用」）</span>`:`<span style="color:#34d399">✅ 目前已套用：<b>${curFs}%</b></span>`;
+    stEl.style.display=dirty?'block':'none';
+    stEl.innerHTML=dirty?`<span style="color:#fbbf24">⚠️ 注意：你已修改字體設定，尚未套用至全站，請記得按下方「💾 儲存並套用」！</span>`:'';
   }
 }
 window.uiFs=(v,abs)=>{_pFs=(v===0?100:abs?clamp(v):clamp(_pFs+v));uiPreview()};
@@ -4177,7 +4340,7 @@ apply();
 /* ===== 公民時事：讀取 news.json（由 GitHub Actions 定時抓取各媒體公開 RSS 的標題與連結）===== */
 (function(){
 const CATS=[['all','全部'],['politics','政治'],['society','社會'],['economy','經濟'],['world','國際']],CN={politics:'政治',society:'社會',economy:'經濟',world:'國際',other:'其他'};
-const SITES=[['中央社','https://www.cna.com.tw/'],['公視新聞網','https://news.pts.org.tw/'],['自由時報','https://news.ltn.com.tw/'],['聯合新聞網','https://udn.com/news/index'],['報導者','https://www.twreporter.org/']];
+const SITES=[['中央社','https://www.cna.com.tw/'],['公視新聞網','https://news.pts.org.tw/'],['自由時報','https://news.ltn.com.tw/'],['聯合新聞網','https://udn.com/news/index'],['報導者','https://www.twreporter.org/'],['中時新聞網','https://www.chinatimes.com/'],['ETtoday新聞雲','https://www.ettoday.net/'],['TVBS新聞網','https://news.tvbs.com.tw/'],['華視新聞網','https://news.cts.com.tw/'],['風傳媒','https://www.storm.mg/']];
 const ST={cat:'all',src:'all',n:12,data:null,err:'',t:0,busy:false};
 const E=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const ago=iso=>{const m=Math.max(0,Math.round((Date.now()-new Date(iso))/6e4));return m<1?'剛剛':m<60?m+' 分鐘前':m<1440?Math.floor(m/60)+' 小時前':Math.floor(m/1440)+' 天前'};
@@ -4186,7 +4349,8 @@ window.newsCard=()=>`<div class="card" id="newsCard"><style>.nws{display:block;t
 <div id="newsB"><div class="muted" style="margin:8px 0">載入中…</div></div></div>`;
 function draw(){const c=document.getElementById('newsB');if(!c)return;const D=ST.data,items=D&&Array.isArray(D.items)?D.items:[];
  const tt=document.getElementById('newsT');if(tt)tt.textContent=items.length?'最新一則：'+ago(items[0].p):'';
- const foot=`<div class="muted" style="font-size:.78rem;margin-top:8px;line-height:1.6">標題與連結來自各媒體公開的 RSS，點擊後會前往原網站閱讀；本站不儲存新聞內文，也不代表任何媒體的立場。資料約每 30 分鐘更新一次。建議對照不同來源，練習媒體識讀（見「媒體素養」知識點）。</div>`;
+ const mediaLinks=`<div style="margin-top:10px;padding-top:8px;border-top:1px solid #334155"><div class="muted" style="font-size:.76rem;margin-bottom:6px">🌐 各大新聞媒體直達（共 ${SITES.length} 家）：</div><div style="display:flex;gap:6px;flex-wrap:wrap">${SITES.map(x=>`<a class="chip" style="text-decoration:none" href="${x[1]}" target="_blank" rel="noopener noreferrer">${x[0]} ↗</a>`).join('')}</div></div>`;
+ const foot=mediaLinks+`<div class="muted" style="font-size:.78rem;margin-top:8px;line-height:1.6">標題與連結來自各媒體公開的 RSS，點擊後會前往原網站閱讀；本站不儲存新聞內文，也不代表任何媒體的立場。資料約每 30 分鐘更新一次。建議對照不同來源，練習媒體識讀（見「媒體素養」知識點）。</div>`;
  if(!items.length&&ST.busy){c.innerHTML='<div class="muted" style="margin:8px 0">載入中…</div>';return}
  if(!items.length){c.innerHTML=`<div class="box" style="margin:8px 0">${ST.err?'🔴 暫時無法取得新聞資料。':'尚未有新聞資料，等待第一次自動更新。'}</div><div class="muted" style="margin-bottom:6px">你可以直接前往各媒體：</div><div style="display:flex;gap:8px;flex-wrap:wrap">${SITES.map(x=>`<a class="btn alt" style="text-decoration:none" href="${x[1]}" target="_blank" rel="noopener noreferrer">${x[0]} ↗</a>`).join('')}</div>${foot}`;return}
  const srcs=[...new Set(items.map(i=>i.s))],chip=(k,v,l)=>`<button class="chip${ST[k]===v?' on':''}" onclick="newsSet('${k}','${E(v).replace(/'/g,'')}')">${E(l)}</button>`;
@@ -4753,7 +4917,7 @@ function buildHallBody(){
             ${cntTxt?`<div class="muted" style="font-size:.73rem">${cntTxt}</div>`:''}
           </div>
         </div>
-        <ul style="margin:1px 0 0 16px;padding:0;color:#94a3b8;font-size:.75rem;line-height:1.38;flex:1">${(COURSE_POINTS[s+':'+g]||(s==='math'&&MATH_GR_MAP[g]&&typeof MATH_CH!=='undefined'&&MATH_CH[MATH_GR_MAP[g]]&&MATH_CH[MATH_GR_MAP[g]][MATH_SEM_MAP[g]]&&MATH_CH[MATH_GR_MAP[g]][MATH_SEM_MAP[g]][MATH_PUB_MAP[g]]?MATH_CH[MATH_GR_MAP[g]][MATH_SEM_MAP[g]][MATH_PUB_MAP[g]].slice(0,3):(s==='chi'&&CHI_GR_MAP[g]&&CHI_CH[CHI_GR_MAP[g]]&&CHI_CH[CHI_GR_MAP[g]][CHI_SEM_MAP[g]]?CHI_CH[CHI_GR_MAP[g]][CHI_SEM_MAP[g]].slice(0,3):[SUBJ_DESC[s]||'']))).map(pt=>`<li>${esc(pt)}</li>`).join('')}</ul>
+        <ul style="margin:1px 0 0 16px;padding:0;color:#94a3b8;font-size:.75rem;line-height:1.38;flex:1">${(COURSE_POINTS[s+':'+g]||(s==='math'&&MATH_GR_MAP[g]&&typeof MATH_CH!=='undefined'&&MATH_CH[MATH_GR_MAP[g]]&&MATH_CH[MATH_GR_MAP[g]][MATH_SEM_MAP[g]]&&MATH_CH[MATH_GR_MAP[g]][MATH_SEM_MAP[g]][MATH_PUB_MAP[g]]?MATH_CH[MATH_GR_MAP[g]][MATH_SEM_MAP[g]][MATH_PUB_MAP[g]].slice(0,3):(s==='chi'&&CHI_GR_MAP[g]&&CHI_CH[CHI_GR_MAP[g]]&&CHI_CH[CHI_GR_MAP[g]][CHI_SEM_MAP[g]]&&Array.isArray(CHI_CH[CHI_GR_MAP[g]][CHI_SEM_MAP[g]][CHI_PUB_MAP[g]])?CHI_CH[CHI_GR_MAP[g]][CHI_SEM_MAP[g]][CHI_PUB_MAP[g]].slice(0,3):[SUBJ_DESC[s]||'']))).map(pt=>`<li>${esc(pt)}</li>`).join('')}</ul>
         <div style="display:flex;justify-content:flex-end;margin-top:2px">
           <button type="button" class="btn${on?' alt':''}" style="padding:3px 11px;font-size:.78rem;${on?'background:#064e3b;color:#6ee7b7;border:1px solid #10b981':''}" onclick="hallEnroll('${s}','${g}')">${on?'✓ 已選（退選）':'＋ 加選'}</button>
         </div>
@@ -5346,7 +5510,7 @@ window.logoutNow=function(tab){
   st={m:[],r:[],cal:{},chat:[],hideChat:false,box:{}};cy=undefined;mCat=null;mId=null;cMsgs=[];cTh=[];
   if($('side').classList.contains('on'))side();
   ['mGuide','mTxt','mUse'].forEach(i=>$(i).classList.remove('on'));regPend=null;
-  $('app').style.display='none';$('auth').style.display='flex';$('authMsg').textContent='';
+  $('app').style.display='none';$('auth').style.display='flex';if($('pdfDock'))$('pdfDock').style.display='none';$('authMsg').textContent='';
   authTab(tab==='r'?'r':'l');
 };
 
