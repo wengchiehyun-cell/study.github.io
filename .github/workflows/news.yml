@@ -20,6 +20,10 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
+      - name: Keep Supabase alive (prevent 7-day auto-pause)
+        run: |
+          curl -sf "https://excsdoltzmmushgsnddy.supabase.co/rest/v1/visits?select=day&limit=1" \
+            -H "apikey: sb_publishable_VGucs4XugE6Yz3Ld_WTx-A_XWfAyhXX" > /dev/null && echo "Supabase keepalive OK" || echo "Supabase ping skipped"
       - name: Fetch headlines from RSS
         run: node scripts/fetch-news.mjs
       - name: Commit if changed
