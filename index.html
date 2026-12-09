@@ -207,10 +207,10 @@ body.pdf-hl-mode{cursor:text}
 #pdfDock{z-index:85!important}
 .dev-utbl{width:100%;border-collapse:collapse;font-size:.82rem;margin-top:8px}
 .dev-utbl th,.dev-utbl td{padding:9px 10px;border-bottom:1px solid #334155;text-align:left;vertical-align:middle}
-.dev-utbl th{background:#0f172a;color:#f59e0b;font-weight:bold;white-space:nowrap;position:sticky;top:0}
+.dev-utbl th{background:#0f172a;color:#f59e0b;font-weight:bold;white-space:nowrap;position:sticky;top:0;z-index:2}
 .dev-utbl tr:nth-child(even){background:rgba(15,23,42,.45)}
 .dev-utbl tr:hover{background:#1e293b}
-.hall-filter-bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:space-between;background:#1e293b;border:1px solid #334155;border-radius:10px;padding:10px 12px;margin-bottom:12px}
+.hall-filter-bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;background:#1e293b;border:1px solid #334155;border-radius:10px;padding:10px 12px;margin-bottom:12px}
 .hall-sec{background:#1e293b;border:1px solid #334155;border-radius:12px;padding:14px;margin-bottom:14px}
 .hall-sec-hd{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;padding-bottom:8px;margin-bottom:10px;border-bottom:1px solid #334155}
 .hall-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px}
@@ -451,8 +451,18 @@ const LS=mk('localStorage'),SS=mk('sessionStorage');
 function showErr(m){const a=document.getElementById('authMsg'),au=document.getElementById('auth');
  if(a&&au&&au.style.display!=='none'){a.textContent=m;return}
  const t=document.getElementById('toast');if(!t)return;t.textContent=m;t.style.display='block';clearTimeout(showErr.t);showErr.t=setTimeout(()=>{t.style.display='none'},4000)}
-window.addEventListener('error',e=>showErr('發生錯誤：'+e.message));
-window.addEventListener('unhandledrejection',e=>showErr('發生錯誤：'+((e.reason&&e.reason.message)||e.reason)));
+function _recSiteErr(msg,src,ln,col){
+ try{
+  const a=JSON.parse(LS.getItem('site_err_log')||'[]');
+  const item={id:'err_'+Date.now()+'_'+Math.random().toString(36).slice(2,6),msg:String(msg||'未知錯誤').slice(0,300),src:String(src||'').slice(0,120),line:ln||0,col:col||0,user:(typeof user!=='undefined'&&user)?(user.nickname+'('+user.name+')'):'未登入',ts:new Date().toISOString(),read:false};
+  a.push(item);LS.setItem('site_err_log',JSON.stringify(a.slice(-300)));
+  if(typeof sb!=='undefined'&&sb&&typeof user!=='undefined'&&user&&!user.guest){
+   sb.auth.getSession().then(({data})=>{const id=data&&data.session&&data.session.user&&data.session.user.id;if(id)sb.from('activity_log').insert({user_id:id,nick:user.nickname||user.name,action:'js_error',detail:item.msg+(item.line?' (L'+item.line+')':'')}).then(()=>{},()=>{})}).catch(()=>{});
+  }
+ }catch(ex){}
+}
+window.addEventListener('error',e=>{showErr('發生錯誤：'+e.message);_recSiteErr(e.message,e.filename,e.lineno,e.colno)});
+window.addEventListener('unhandledrejection',e=>{const m=(e.reason&&e.reason.message)||String(e.reason||'Unhandled Rejection');showErr('發生錯誤：'+m);_recSiteErr(m,'Promise',0,0)});
 const $=id=>document.getElementById(id),esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const AV_DATA=[
  {id:'av1',n:'小柴學徒',c:0,bg:['#f59e0b','#b45309'],svg:'<circle cx="32" cy="36" r="17" fill="#fcd34d"/><polygon points="16,24 22,12 29,22" fill="#d97706"/><polygon points="48,24 42,12 35,22" fill="#d97706"/><ellipse cx="32" cy="41" rx="11" ry="8" fill="#fef3c7"/><circle cx="25" cy="34" r="2.5" fill="#1e293b"/><circle cx="39" cy="34" r="2.5" fill="#1e293b"/><polygon points="29,39 35,39 32,42" fill="#1e293b"/><path d="M28 45Q32 48 36 45" stroke="#1e293b" stroke-width="1.8" fill="none" stroke-linecap="round"/>'},
@@ -1994,7 +2004,7 @@ let mapObj=null;
 function go(v,arg){
  ['home','course','subj','study','quiz','cal','chat','map','time','dev','set','shop'].forEach(x=>{const e=$('v-'+x);if(e)e.style.display=x===v?'block':'none'});
  if(v==='home'){renderJoke();if(typeof renderHomeNews==='function')renderHomeNews();if(typeof buildSubjMenus==='function')buildSubjMenus();stats()}if(v==='course'&&typeof renderCourseHall==='function')renderCourseHall();if(v==='study')renderStudy(arg);if(v==='subj')renderSubj(arg);if(v==='quiz')quizInit();
- if(v==='cal')renderCal();if(v!=='chat')chatStop();if(v==='chat')chatTab('pub');if(v==='time')renderTime();if(v==='dev')renderDev();if(v==='shop')renderShop();if(v==='map')initMap();
+ if(v==='cal'){if($('v-cal'))$('v-cal').style.display='none';if($('v-chat'))$('v-chat').style.display='block';chatTab('cal');return}if(v!=='chat')chatStop();if(v==='chat')chatTab(arg||'pub');if(v==='time')renderTime();if(v==='dev')renderDev();if(v==='shop')renderShop();if(v==='map')initMap();
 }
 function side(){const on=$('side').classList.toggle('on');$('sideBg').style.display=on?'block':'none'}
 function guide(){$('mGuide').classList.add('on')}
@@ -3066,20 +3076,56 @@ function qLoad(){try{const o=JSON.parse(LS.getItem('qcfg')||'null');if(!o||!Arra
  const rows=o.r.filter(r=>r&&ok.includes(r.d)).slice(0,8).map(r=>{const ts=Array.isArray(r.ts)?r.ts.filter(x=>x==='mix'||QT[x]):[];return{d:r.d,u:r.u==null?'':r.u,ts:ts.length?ts:['mix'],n:[5,10,20,30].includes(r.n)?r.n:10}});
  if(rows.length){qRows=rows;if(o.m===1||o.m===2)qMode=o.m;qAdv=rows.length>1||rows[0].ts[0]!=='mix'}}catch(e){}}
 function qQuick(d,n){qRows=[{d,u:'',ts:['mix'],n}];renderQCfg();startQuiz()}
+function ensureSavedQuizzes(){
+ if(!st)return [];
+ if(!Array.isArray(st.savedQuizzes)){
+  try{st.savedQuizzes=JSON.parse(LS.getItem('saved_quizzes_'+(user?user.name:'g'))||'[]')}catch(e){st.savedQuizzes=[]}
+ }
+ return st.savedQuizzes;
+}
+function saveQuizPreset(){
+ const inp=$('qPresetName'),nm=(inp?inp.value.trim():'')||('我的測驗 '+(ensureSavedQuizzes().length+1));
+ const list=ensureSavedQuizzes();
+ list.push({id:'qp_'+Date.now(),name:nm.slice(0,24),mode:qMode,rows:JSON.parse(JSON.stringify(qRows))});
+ st.savedQuizzes=list.slice(-20);
+ try{LS.setItem('saved_quizzes_'+(user?user.name:'g'),JSON.stringify(st.savedQuizzes))}catch(e){}
+ save();if(inp)inp.value='';renderQCfg();showErr('✅ 已儲存測驗設定：「'+nm+'」');
+}
+function applyQuizPreset(id,autoStart){
+ const p=ensureSavedQuizzes().find(x=>x.id===id);if(!p)return;
+ qMode=p.mode||2;qRows=JSON.parse(JSON.stringify(p.rows||[{d:'ALL',u:'',ts:['mix'],n:10}]));
+ if($('qt1'))$('qt1').classList.toggle('on',qMode==1);
+ if($('qt2'))$('qt2').classList.toggle('on',qMode==2);
+ renderQCfg();if(autoStart)startQuiz();else showErr('已套用測驗設定：「'+p.name+'」');
+}
+function delQuizPreset(id){
+ st.savedQuizzes=ensureSavedQuizzes().filter(x=>x.id!==id);
+ try{LS.setItem('saved_quizzes_'+(user?user.name:'g'),JSON.stringify(st.savedQuizzes))}catch(e){}
+ save();renderQCfg();
+}
 function renderQCfg(){
  const D=QDOM(),isR=x=>['UNM','DUE'].includes(x[0]);
  const dsel=(i,v)=>{const o=a=>a.map(x=>`<option value="${x[0]}"${x[0]==v?' selected':''}>${x[1]}</option>`).join('');return `<select class="in" onchange="qSet(${i},'d',this.value)"><optgroup label="學科">${o(D.filter(x=>!isR(x)))}</optgroup><optgroup label="複習">${o(D.filter(isR))}</optgroup></select>`};
- const cnt=d=>qItems({d,u:'',ts:['mix'],n:1}).length,qb=(l,d,n)=>{const c=cnt(d);return `<button class="btn${c?'':' alt'}" ${c?'':'disabled style="opacity:.45;cursor:not-allowed"'} onclick="qQuick('${d}',${n})">${l}${d==='DUE'||d==='UNM'?`（${c}）`:''}</button>`};
- const quick=`<div class="muted" style="margin-bottom:8px"><b>快速開始</b>：點一下就開始${qMode==1?'翻閃卡':'測驗'}</div><div style="display:flex;gap:8px;flex-wrap:wrap">${qb('🎲 全科 10 題','ALL',10)}${qb('⏰ 今日複習','DUE',20)}${qb('❌ 不熟的','UNM',20)}${qb('📐 數學','math',10)}${qb('📖 國文','chi',10)}${qb('🔤 英文','eng',10)}${qb('📜 歷史','hist',10)}${qb('🌍 地理','geo',10)}${qb('⚖️ 公民','civ',10)}${qb('🌏 社會三科','soc',10)}</div>`;
+ const saved=ensureSavedQuizzes();
+ const savedHtml=`<div class="q-preset-bar">
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px">
+   <b style="color:#38bdf8;font-size:.9rem">⭐ 我儲存的愛用測驗（${saved.length}）</b>
+   <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
+    <input class="in" id="qPresetName" style="padding:4px 8px;font-size:.82rem;width:190px" maxlength="24" placeholder="命名目前設定（如：高二數A考前）">
+    <button class="btn blue" style="padding:5px 10px;font-size:.8rem" onclick="saveQuizPreset()">💾 儲存目前設定</button>
+   </div>
+  </div>
+  ${saved.length?`<div>${saved.map(p=>`<span class="q-preset-item"><b>${esc(p.name)}</b><span class="muted" style="font-size:.72rem">(${p.mode==1?'閃卡':'測驗'})</span><button class="btn" style="padding:2px 8px;font-size:.72rem" onclick="applyQuizPreset('${p.id}',true)">▶ 開始</button><button class="btn alt" style="padding:2px 7px;font-size:.72rem" onclick="applyQuizPreset('${p.id}',false)">套用</button><button class="cdrop" onclick="delQuizPreset('${p.id}')">✕</button></span>`).join('')}</div>`:'<div class="muted" style="font-size:.8rem">尚未儲存任何愛用設定。請先在下方自由設定範圍、題型與題數，再按「💾 儲存目前設定」即可隨時一鍵重用！</div>'}
+ </div>`;
  const rows=qRows.map((r,i)=>{const U=qUnits(r.d),tys=qTypesFor(r.d),ts=r.ts||['mix'],gs=[...new Set(U.map(u=>u.g))],n=qItems(r).length;
   const chip=(x,l)=>`<button class="chip${ts.includes(x)?' on':''}" onclick="qTog(${i},'${x}')">${l}</button>`;
   const grp=[['通用',['t2d','d2t','tf','unit']],['歷史',['year','order','cause','effect','place','kw']],['國文古文',['auth','yi','gloss','rhet']],['數學例題',['ex']],['多選題',['ms_tf','ms_unit','ms_kw','ms_desc']],['填空題',['fill_t','fill_year','fill_kw','fill_cloze','fill_ex']]];
-  const tyh=qMode==2?`<details class="qd"${ts[0]!=='mix'?' open':''}><summary>題型：${ts[0]==='mix'?'綜合（自動搭配）':'已選 '+ts.length+' 種'}</summary><div class="qs"><span class="qchips">${chip('mix','🎲 綜合（自動搭配）')}</span></div>`+grp.map(([gn,ids])=>{const a=ids.filter(x=>tys.includes(x));return a.length?`<div class="qs"><span class="qn" style="color:#94a3b8">${gn}</span><span class="qchips">${a.map(x=>chip(x,QT[x].l)).join('')}</span></div>`:''}).join('')+`</details>`:'';
-  return `<div class="card" style="margin-bottom:10px"><div class="muted" style="margin-bottom:6px"><b style="color:#f59e0b">第 ${i+1} 組</b>${qRows.length>1?`<button class="btn alt" style="float:right;padding:2px 8px" onclick="qDel(${i})">✕ 刪除</button>`:''}</div>
+  const tyh=qMode==2?`<details class="qd" open><summary>題型：${ts[0]==='mix'?'綜合（自動搭配）':'已選 '+ts.length+' 種'}</summary><div class="qs"><span class="qchips">${chip('mix','🎲 綜合（自動搭配）')}</span></div>`+grp.map(([gn,ids])=>{const a=ids.filter(x=>tys.includes(x));return a.length?`<div class="qs"><span class="qn" style="color:#94a3b8">${gn}</span><span class="qchips">${a.map(x=>chip(x,QT[x].l)).join('')}</span></div>`:''}).join('')+`</details>`:'';
+  return `<div class="card" style="margin-bottom:10px;background:#0f172a"><div class="muted" style="margin-bottom:6px"><b style="color:#f59e0b">第 ${i+1} 組</b>${qRows.length>1?`<button class="btn alt" style="float:right;padding:2px 8px" onclick="qDel(${i})">✕ 刪除</button>`:''}</div>
   <div class="qs"><span class="qn">範圍</span>${dsel(i,r.d)}${U.length?`<select class="in" onchange="qSet(${i},'u',this.value)"><option value="">全部單元</option>${gs.map(g=>`<optgroup label="${esc(g)}">${U.map((u,j)=>u.g===g?`<option value="${j}"${String(r.u)===String(j)?' selected':''}>${esc(u.name)}</option>`:'').join('')}</optgroup>`).join('')}</select>`:''}</div>
   ${tyh}<div class="qs"><span class="qn">題數</span><select class="in" onchange="qSet(${i},'n',+this.value)">${[5,10,20,30].map(x=>`<option${x==r.n?' selected':''}>${x}</option>`).join('')}</select><span class="muted">題　（此範圍可出 <b>${n}</b> 題${n===0?'，請換個範圍':''}）</span></div></div>`}).join('');
  const tot=qRows.reduce((a,r)=>a+Math.min(r.n,qItems(r).length),0),lab=qRows.map(r=>(D.find(x=>x[0]===r.d)||['',''])[1].replace(/^\S+\s/,'').split('－')[0]+' '+r.n).join('、');
- $('qCfg').innerHTML=quick+`<details class="qd" style="margin-top:12px"${qAdv?' open':''} ontoggle="qAdv=this.open"><summary>⚙️ 自訂範圍${qMode==2?'、題型':''}與題數（進階，可混合多組）</summary><div style="margin-top:8px">${rows}<button class="btn alt" onclick="qAdd()"${qRows.length>=8?' disabled':''}>➕ 新增一組混合出題</button></div></details>
+ $('qCfg').innerHTML=savedHtml+`<div style="margin-bottom:8px"><b style="color:#f59e0b">⚙️ 自訂測驗範圍${qMode==2?'、題型':''}與題數</b><span class="muted" style="margin-left:8px;font-size:.8rem">（可自由組合多組混合出題）</span></div>${rows}<button class="btn alt" onclick="qAdd()"${qRows.length>=8?' disabled':''}>➕ 新增一組混合出題</button>
  <div class="qbar"><span class="muted">目前設定：${esc(lab)}</span><button class="btn" ${tot?'':'disabled style="opacity:.45"'} onclick="startQuiz()">▶ 開始（共 ${tot} 題）</button></div>`;
  qSave()}
 function qSet(i,k,v){qRows[i][k]=v;if(k==='d'){qRows[i].u='';qRows[i].ts=['mix'];delete qRows[i].ids}renderQCfg()}
@@ -3088,7 +3134,7 @@ function qTog(i,t){const r=qRows[i];let ts=(r.ts||['mix']).slice();
  r.ts=ts;renderQCfg()}
 function qAdd(){if(qRows.length>=8)return;qRows.push({d:'ALL',u:'',ts:['mix'],n:10});renderQCfg()}
 function qDel(i){qRows.splice(i,1);renderQCfg()}
-function quizInit(){qLoad();$('qt1').classList.toggle('on',qMode==1);$('qt2').classList.toggle('on',qMode==2);renderQCfg();$('qArea').innerHTML='<div class="muted">點上方「快速開始」，或按下方「開始」使用目前設定。</div>'}
+function quizInit(){qLoad();$('qt1').classList.toggle('on',qMode==1);$('qt2').classList.toggle('on',qMode==2);renderQCfg();$('qArea').innerHTML='<div class="muted">請先自行設定測驗範圍、題型與題數（或套用已儲存的愛用設定），再點擊「▶ 開始」。</div>'}
 function exitQuizView(){if($('qCfg'))$('qCfg').style.display='';if($('qTabs'))$('qTabs').style.display='';$('qArea').innerHTML='<div class="muted">請選擇科目與設定後，點擊「開始」。</div>'}
 function quizTab(n){qMode=n;$('qt1').classList.toggle('on',n==1);$('qt2').classList.toggle('on',n==2);if($('qCfg'))$('qCfg').style.display='';if($('qTabs'))$('qTabs').style.display='';renderQCfg();$('qArea').innerHTML='<div class="muted">請選擇科目與設定後，點擊「開始」。</div>'}
 function getPool(){const used=new Set(),out=[];qT={};
@@ -3332,7 +3378,12 @@ async function ident(){const j=await api('/join',{method:'POST',body:{nick:user.
 const mh=(s,t,me,id)=>`<div class="msg ${me?'me':''}"><small>${esc(s)}${adm&&id?` <a style="cursor:pointer" onclick="admDel(${+id})">🗑</a>`:''}</small>${esc(t)}</div>`;
 function chatStop(){clearInterval(cTimer);cTimer=0}
 function chatTab(m){cMode=m;cSig='';chatStop();
+ const calSlot=$('calInChat'),vCal=$('v-cal');
+ if(calSlot&&vCal&&!calSlot.dataset.mounted){while(vCal.firstChild)calSlot.appendChild(vCal.firstChild);calSlot.dataset.mounted='1';}
  ['pub','bot','adm','fb'].forEach((x,i)=>{const e=$('ct'+(i+1));if(e)e.classList.toggle('on',m==x)});
+ if($('ctCal'))$('ctCal').classList.toggle('on',m==='cal');
+ if(calSlot)calSlot.style.display=m==='cal'?'block':'none';
+ if(m==='cal'){['gBan','admBox','fbBox','chatMain','annBox','pubNote'].forEach(id=>{if($(id))$(id).style.display='none'});renderCal();return}
  $('ct3').style.display=CHAT_API?'':'none';
  $('gBan').style.display=user.guest&&m=='pub'?'block':'none';
  $('admBox').style.display=m=='adm'?'block':'none';
@@ -3729,7 +3780,7 @@ window.visLog=[];window.cloudVisit=function(kind){try{let id=LS.getItem('vid');i
  const log=(ok,msg)=>{visLog.push({t:Date.now(),kind,ok,msg:msg||''});visLog=visLog.slice(-10)};
  return sb.from('visits').upsert({vid:id,day:day(),kind},{onConflict:'vid,day,kind',ignoreDuplicates:true}).then(r=>log(!r.error,r.error&&(r.error.message||r.error.code)),e=>log(false,String(e&&e.message||e)))}catch(e){visLog.push({t:Date.now(),kind,ok:false,msg:String(e)})}};
 let pT=0,sv=0;const dk=n=>'dirty:'+n;const push=()=>{clearTimeout(pT);pT=setTimeout(async()=>{const id=await uid();if(!id||!user||user.guest)return;const v=sv,nm=user.name;sb.from('progress').upsert({user_id:id,data:st,updated_at:new Date().toISOString()}).then(r=>{if(!r.error&&v===sv)LS.setItem(dk(nm),'0')},()=>{})},1500)};
-async function openSession(p){mirror(p);enter({name:p.username,nickname:p.nick,avatar:p.av,guest:false,admin:!!p.is_admin});cloudVisit('member');
+async function openSession(p){mirror(p);enter({name:p.username,nickname:p.nick,avatar:p.av,guest:false,admin:!!p.is_admin});cloudVisit('member');if(p.is_admin)setTimeout(()=>{if(typeof devAlertErrorsNow==='function')devAlertErrorsNow()},500);
  const r=await sb.from('progress').select('data').maybeSingle();
  if(r.data&&r.data.data&&LS.getItem(dk(p.username))==='0'){LS.setItem(key(),JSON.stringify(r.data.data));load();stats();go('home')}
  else if(r.data&&r.data.data){let L={};try{L=JSON.parse(LS.getItem(key())||'{}')}catch(e){}const R=r.data.data,A=x=>Array.isArray(x)?x:[],M={};
@@ -4008,6 +4059,55 @@ function dvUserDetailPage(){
     <div style="max-height:55vh;overflow-y:auto;padding:0 4px">${actsBody}</div>
   </div>`;
 }
+function dvGetErrors(cloudRows){
+ let local=[];try{local=JSON.parse(LS.getItem('site_err_log')||'[]');if(!Array.isArray(local))local=[]}catch(e){local=[]}
+ const acts=Array.isArray(cloudRows)?cloudRows:(DV.allActs||[]);
+ const cloud=acts.filter(r=>r.action==='js_error').map(r=>({id:'cl_'+r.id,msg:String(r.detail||'雲端回報錯誤'),src:'雲端紀錄',line:0,col:0,user:r.nick||r.user_id||'使用者',ts:r.created_at||'',read:false,cloud:true}));
+ const all=[...local,...cloud];
+ const map={};
+ all.forEach(e=>{
+  const k=e.msg;
+  if(!map[k])map[k]={msg:k,count:0,users:new Set(),first:e.ts,last:e.ts};
+  const g=map[k];g.count++;g.users.add(e.user);
+  if(e.ts&&(!g.first||e.ts<g.first))g.first=e.ts;
+  if(e.ts&&(!g.last||e.ts>g.last))g.last=e.ts;
+ });
+ const groups=Object.values(map).sort((a,b)=>b.count-a.count);
+ return {all,groups};
+}
+window.devAlertErrorsNow=async function(){
+ if(!isDev())return;
+ let cloudRows=DV.allActs||[];
+ try{
+  const r=await sb.from('activity_log').select('id,user_id,nick,action,detail,created_at').eq('action','js_error').order('id',{ascending:false}).limit(100);
+  if(!r.error&&Array.isArray(r.data))cloudRows=r.data;
+ }catch(e){}
+ const agg=dvGetErrors(cloudRows);
+ const lastSeen=LS.getItem('dev_err_seen_ts')||'';
+ const fresh=agg.all.filter(x=>!lastSeen||String(x.ts||'')>lastSeen);
+ if(!fresh.length)return;
+ if($('mDevErr'))$('mDevErr').remove();
+ const d=document.createElement('div');
+ d.id='mDevErr';d.className='modal on';d.setAttribute('role','dialog');d.style.zIndex=9998;
+ d.innerHTML=`<div class="mc" style="border-color:#ef4444">
+  <h3 style="color:#f87171;margin-bottom:8px">🚨 開發者即時警示：偵測到 ${fresh.length} 筆新網頁錯誤！</h3>
+  <div class="muted" style="margin-bottom:8px">系統已自動依錯誤類型打包統計（累計 ${agg.all.length} 筆 / ${agg.groups.length} 類）：</div>
+  <div style="max-height:220px;overflow-y:auto;margin-bottom:12px">${agg.groups.slice(0,5).map(g=>`<div class="box" style="border-color:#ef4444;font-size:.82rem"><b>${esc(g.msg)}</b><div class="muted">發生 ${g.count} 次・影響 ${g.users.size} 位使用者・最近 ${esc(String(g.last).slice(0,16).replace('T',' '))}</div></div>`).join('')}</div>
+  <div class="cfg" style="margin:0;justify-content:flex-end">
+   <button class="btn alt" onclick="LS.setItem('dev_err_seen_ts',new Date().toISOString());$('mDevErr').remove()">標記已讀</button>
+   <button class="btn" style="background:#ef4444;color:#fff" onclick="LS.setItem('dev_err_seen_ts',new Date().toISOString());$('mDevErr').remove();DV.tab='err';go('dev')">🛠️ 立即查看並打包</button>
+  </div>
+ </div>`;
+ document.body.appendChild(d);
+};
+window.devExportErrors=function(){
+ const agg=dvGetErrors();
+ const payload={exportedAt:new Date().toISOString(),totalErrors:agg.all.length,uniqueTypes:agg.groups.length,summary:agg.groups.map(g=>({msg:g.msg,count:g.count,users:[...g.users],first:g.first,last:g.last})),rawLogs:agg.all};
+ const b=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}),a=document.createElement('a');
+ a.href=URL.createObjectURL(b);a.download='site-errors-package-'+today()+'.json';a.click();
+ showErr('📦 已打包下載錯誤統計 JSON');
+};
+window.devClearLocalErrors=function(){LS.setItem('site_err_log','[]');dvDraw();showErr('✅ 已清除本機錯誤紀錄')};
 function dvUsers(){
  const d=DV.d,q=DV.q.trim().toLowerCase(),c=dvSupConvs();
  const rawList=(DV.allUsers&&DV.allUsers.length)?DV.allUsers:(d&&d.users?d.users:[]);
@@ -4025,38 +4125,39 @@ function dvUsers(){
    const serial=(smap[u.id||u.username]||'').toLowerCase(),ex=dvUserExtra(u);
    if(((u.nick||'')+' '+(u.username||'')+' '+serial+' '+ex.email+' '+ex.bday).toLowerCase().includes(q))return true;
    return actMatch(u).length>0;
- });
+ }).sort((a,b)=>String(smap[a.id||a.username]||'').localeCompare(String(smap[b.id||b.username]||'')));
  const waitIds=new Set((c.list||[]).filter(x=>!x.from_admin).map(x=>x.user_id));
- return `<div class="muted" style="margin:6px 0">共 ${L.length} / ${rawList.length} 位使用者（點選任一列進入獨立詳細頁查看動作紀錄）</div>`+(L.map(u=>{
+ if(!L.length)return '<div class="muted" style="padding:12px 0">沒有符合的使用者或動作</div>';
+ const rowsHtml=L.map(u=>{
   const k=encodeURIComponent(u.username).replace(/'/g,'%27'),uid0=u.id||'',rowKey=uid0||u.username,serial=smap[rowKey]||'#----',cn=dvUserCoins(u),ex=dvUserExtra(u),hasWait=uid0&&waitIds.has(uid0);
   const lm=(uid0&&DV.logMeta[uid0])||(u.nick&&DV.logMeta['n:'+u.nick])||{};
-  const b=(a,x)=>`<button class="btn alt" style="padding:2px 7px;font-size:.74rem" onclick="event.stopPropagation();admUser('${k}','${a}')">${x}</button>`;
-  const chatBtn=uid0?`<button class="btn blue" style="padding:2px 7px;font-size:.74rem;min-width:60px" onclick="event.stopPropagation();dvSupOpen('${esc(uid0)}')">${hasWait?'🔴 ':''}💬 客服</button>`:`<span style="display:inline-block;min-width:60px"></span>`;
-  const coinEd=`<span onclick="event.stopPropagation()" style="display:inline-flex;align-items:center;gap:3px;background:#1e293b;border:1px solid #f59e0b55;border-radius:6px;padding:1px 5px;font-size:.74rem;color:#fbbf24">🪙<input type="number" min="0" max="999999" value="${cn}" style="width:58px;background:#0f172a;color:#fbbf24;border:1px solid #475569;border-radius:4px;padding:1px 3px;font-size:.74rem" id="dvc_${esc(u.username)}"><button class="btn" style="padding:1px 6px;font-size:.72rem" onclick="dvSetCoins('${esc(u.username)}','${esc(uid0)}',$('dvc_${esc(u.username)}').value)">改</button></span>`;
+  const b=(a,x)=>`<button class="btn alt" style="padding:3px 8px;font-size:.74rem" onclick="event.stopPropagation();admUser('${k}','${a}')">${x}</button>`;
+  const chatBtn=uid0?`<button class="btn blue" style="padding:3px 8px;font-size:.74rem;white-space:nowrap" onclick="event.stopPropagation();dvSupOpen('${esc(uid0)}')">${hasWait?'🔴 ':''}💬 客服</button>`:'—';
+  const coinEd=`<div onclick="event.stopPropagation()" style="display:inline-flex;align-items:center;gap:4px"><input type="number" min="0" max="999999" value="${cn}" style="width:68px;background:#0f172a;color:#fbbf24;border:1px solid #475569;border-radius:4px;padding:3px 5px;font-size:.78rem" id="dvc_${esc(u.username)}"><button class="btn" style="padding:3px 8px;font-size:.74rem" onclick="dvSetCoins('${esc(u.username)}','${esc(uid0)}',$('dvc_${esc(u.username)}').value)">改</button></div>`;
   const modBtns=u.is_admin
-    ? `<span style="display:inline-flex;align-items:center;justify-content:center;width:166px;font-size:.74rem;color:#fbbf24;background:#1e293b;border:1px dashed #f59e0b55;border-radius:6px;padding:2px 8px">👑 開發者帳號</span>`
-    : `<span style="display:inline-flex;align-items:center;gap:5px;width:166px;justify-content:flex-end">${b(u.muted?'unmute':'mute',u.muted?'解禁':'禁言')}${b(u.banned?'unban':'ban',u.banned?'解停':'停權')}${b('kick','刪除帳號')}</span>`;
+    ? `<span style="display:inline-block;font-size:.74rem;color:#fbbf24;background:#1e293b;border:1px dashed #f59e0b55;border-radius:6px;padding:3px 8px;white-space:nowrap">👑 開發者帳號</span>`
+    : `<div style="display:flex;gap:4px;flex-wrap:wrap">${b(u.muted?'unmute':'mute',u.muted?'解禁':'禁言')}${b(u.banned?'unban':'ban',u.banned?'解停':'停權')}${b('kick','刪除')}</div>`;
   const matchedActs=actMatch(u);
-  const matchHint=(q&&matchedActs.length)?`<div class="muted" style="font-size:.74rem;margin-top:4px;color:#38bdf8">🔍 符合 ${matchedActs.length} 筆動作（點此進入獨立頁查看）</div>`:'';
+  const matchHint=(q&&matchedActs.length)?`<div style="font-size:.72rem;color:#38bdf8;margin-top:2px">🔍 符合 ${matchedActs.length} 筆動作</div>`:'';
   const nkEsc=esc(u.nick||'').replace(/'/g,"&#39;");
-  return `<div class="box" style="cursor:pointer;padding:7px 10px" onclick="dvOpenUser('${esc(rowKey)}','${esc(uid0)}','${nkEsc}')">
-    <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap">
-      <div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap;min-width:0;flex:1">
-        <span class="muted" style="font-family:Consolas,monospace;font-size:.74rem;color:#38bdf8">${serial}</span>
-        ${avHtml(ex.av,26)}
-        <b>${esc(u.nick)}</b>${u.is_admin?' 👑':''}${u.banned?' 🚫':u.muted?' 🔇':''}
-        <span class="muted" style="font-size:.75rem">${esc(u.username)}・🎂 ${esc(ex.bday)}・✉️ ${esc(ex.email)}・註冊 ${esc(String(u.created_at).slice(0,10))}・登入 ${esc(dvFmtDT(lm.in))}</span>
-      </div>
-      <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:flex-end">
-        ${coinEd}
-        ${modBtns}
-        ${chatBtn}
-      </div>
-    </div>
-    ${matchHint}
-  </div>`}).join('')||'<div class="muted">沒有符合的使用者或動作</div>')}
+  return `<tr style="cursor:pointer" onclick="dvOpenUser('${esc(rowKey)}','${esc(uid0)}','${nkEsc}')">
+    <td style="font-family:Consolas,monospace;color:#38bdf8;font-weight:bold;white-space:nowrap">${serial}</td>
+    <td><div style="display:flex;align-items:center;gap:8px">${avHtml(ex.av,28)}<div><div style="font-weight:bold;color:#f8fafc">${esc(u.nick)}${u.is_admin?' 👑':''}${u.banned?' 🚫':u.muted?' 🔇':''}</div><div class="muted" style="font-size:.74rem">${esc(u.username)}</div>${matchHint}</div></div></td>
+    <td><div style="font-size:.78rem">🎂 ${esc(ex.bday)}</div><div class="muted" style="font-size:.74rem">✉️ ${esc(ex.email)}</div></td>
+    <td><div style="font-size:.78rem">註冊 ${esc(String(u.created_at).slice(0,10))}</div><div class="muted" style="font-size:.74rem">登入 ${esc(dvFmtDT(lm.in))}</div></td>
+    <td onclick="event.stopPropagation()">${coinEd}</td>
+    <td onclick="event.stopPropagation()">${modBtns}</td>
+    <td onclick="event.stopPropagation()">${chatBtn}</td>
+  </tr>`;
+ }).join('');
+ return `<div class="muted" style="margin:6px 0">共 ${L.length} / ${rawList.length} 位使用者（依編號排序，點選任一列查看詳細動作紀錄）</div>
+  <div style="overflow-x:auto"><table class="dev-utbl">
+   <thead><tr><th>編號</th><th>使用者 / 帳號</th><th>生日 / Email</th><th>註冊 / 最後登入</th><th>🪙 金幣</th><th>權限管理</th><th>客服</th></tr></thead>
+   <tbody>${rowsHtml}</tbody>
+  </table></div>`;
+}
 window.DV=DV;window.dvUsers=dvUsers;
-function dvDraw(){const V=$('v-dev');if(!V||!isDev())return;const d=DV.d,spN=DV.sp&&DV.sp.rows?dvSupConvs().waiting:0,tabs=[['ov','📊 總覽'+(DV.e||visLog.some(x=>!x.ok)?' ⚠️':'')],['us','👥 使用者'+(spN?`（${spN} 客服）`:'')],['fb','⭐ 回饋'+(d&&d.feedback?`（${d.feedback.length}）`:'')]];
+function dvDraw(){const V=$('v-dev');if(!V||!isDev())return;const d=DV.d,spN=DV.sp&&DV.sp.rows?dvSupConvs().waiting:0,errAgg=dvGetErrors(),tabs=[['ov','📊 總覽'+(DV.e||visLog.some(x=>!x.ok)?' ⚠️':'')],['us','👥 使用者'+(spN?`（${spN} 客服）`:'')],['fb','⭐ 回饋'+(d&&d.feedback?`（${d.feedback.length}）`:'')],['err','🚨 錯誤統計（'+errAgg.all.length+'）']];
  if(!tabs.some(t=>t[0]===DV.tab))DV.tab='ov';
  const chip=(k,v,l,cur)=>`<button class="chip${cur===v?' on':''}" onclick="dvSet('${k}','${v}')">${l}</button>`,kp=(n,l,c,s)=>`<div class="box" style="flex:1;min-width:110px;text-align:center;border-color:${c}"><div style="font-size:1.5rem;font-weight:bold;color:${c}">${n}</div><div class="muted">${l}</div>${s?`<div class="muted" style="font-size:.75rem">${s}</div>`:''}</div>`,st5=n=>'★'.repeat(n)+'☆'.repeat(5-n);
  let h=`<div class="tabs" style="align-items:center">${tabs.map(x=>`<button class="tab${DV.tab===x[0]?' on':''}" onclick="dvSet('tab','${x[0]}')">${x[1]}</button>`).join('')}<span id="dvTs" class="muted" style="margin-left:auto;font-size:.75rem">⚡ 0.001秒同步${DV.ts?'・'+dvT(DV.ts):''}</span></div>`;
@@ -4130,6 +4231,22 @@ function dvDraw(){const V=$('v-dev');if(!V||!isDev())return;const d=DV.d,spN=DV.
   }else{
     h+=`<div class="card"><h3>👥 使用者</h3><input class="in" style="width:100%;margin-bottom:8px" placeholder="🔍 搜尋流水編碼、暱稱、帳號、信箱、生日或動作紀錄" value="${esc(DV.q)}" oninput="DV.q=this.value;$('dvUL').innerHTML=dvUsers()"><div class="qchips">${chip('f','all','全部',DV.f)}${chip('f','admin','👑 管理員',DV.f)}${chip('f','muted','🔇 禁言',DV.f)}${chip('f','banned','🚫 停權',DV.f)}</div><div id="dvUL">${dvUsers()}</div></div>`;
   }
+ }
+ if(DV.tab==='err'){
+  h+=`<div class="card">
+   <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px">
+    <h3 style="margin:0;color:#f87171">🚨 網頁錯誤自動打包統計</h3>
+    <div style="display:flex;gap:6px;flex-wrap:wrap">
+     <button class="btn blue" style="padding:5px 12px;font-size:.8rem" onclick="devExportErrors()">📦 打包下載 JSON</button>
+     <button class="btn alt" style="padding:5px 12px;font-size:.8rem" onclick="devClearLocalErrors()">🗑️ 清除本機紀錄</button>
+    </div>
+   </div>
+   <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px">
+    ${kp(errAgg.all.length,'累計錯誤次數','#f87171','本機＋雲端')}
+    ${kp(errAgg.groups.length,'不重複錯誤類型','#f59e0b','已自動歸類')}
+   </div>
+   ${errAgg.groups.length?`<div style="overflow-x:auto"><table class="dev-utbl"><thead><tr><th>錯誤訊息</th><th>次數</th><th>影響使用者</th><th>最近發生時間</th></tr></thead><tbody>${errAgg.groups.map(g=>`<tr><td style="color:#fca5a5;font-weight:bold">${esc(g.msg)}</td><td><b>${g.count}</b></td><td>${g.users.size} 人</td><td class="muted">${esc(String(g.last).slice(0,16).replace('T',' '))}</td></tr>`).join('')}</tbody></table></div>`:'<div class="box" style="border-color:#10b981">✅ 目前沒有任何網頁錯誤紀錄！</div>'}
+  </div>`;
  }
  V.innerHTML=h;const th=$('dvTh');if(th)th.scrollTop=1e9}
 const ACT={login:['🔑','登入'],logout:['🚪','登出'],guest:['👀','進入訪客體驗'],register:['📝','註冊帳號'],view:['📄','瀏覽頁面'],learn:['📚','完成學習'],mark:['✅','標記知識點'],quiz_start:['🎯','開始測驗／閃卡'],read:['📖','閱讀課文'],chat_pub:['💬','公開大廳發言'],support_msg:['🛟','客服留言'],feedback:['⭐','送出回饋'],profile_save:['👤','儲存個人資料'],study_settings:['🎓','儲存學習設定'],export:['⬇️','匯出備份'],import:['⬆️','匯入備份'],lang:['🌐','切換語言'],pw_change:['🔒','修改密碼'],js_error:['⚠️','網頁錯誤'],news_click:['📰','點擊新聞']};
@@ -4409,6 +4526,59 @@ JH_BASE.forEach((g,i)=>MATH_SEMS.forEach(sm=>MATH_PUBS.forEach(p=>{
   const km=`${g}${sm}數學(${p})`;MATH_GR_MAP[km]=i+7;MATH_PUB_MAP[km]=p;MATH_SEM_MAP[km]=sm;
   const kc=`${g}${sm}國文(${p})`;CHI_GR_MAP[kc]=i+7;CHI_PUB_MAP[kc]=p;CHI_SEM_MAP[kc]=sm;
 })));
+
+/* ===== 108課綱國中小數學版本差異知識點 & 高中數學版本差分課程 ===== */
+const HS_DIFF_LIST=[
+  ['高一上數學(龍騰)',10,'上','龍騰',['1. 實數、絕對值與指對數','2. 直線與圓','3. 多項式函數（龍騰版）']],
+  ['高一上數學(翰林)',10,'上','翰林',['1. 數與式、常用對數','2. 直線與圓','3. 多項式函數（翰林版）']],
+  ['高一上數學(南一)',10,'上','南一',['1. 數與式、指對數','2. 多項式函數','3. 直線與圓（南一先教多項式）']],
+  ['高一下數學(龍騰)',10,'下','龍騰',['1. 數列與級數','2. 一維與二維數據分析','3. 排列組合與機率','4. 三角比']],
+  ['高一下數學(翰林)',10,'下','翰林',['1. 數列與級數','2. 排列組合與機率','3. 數據分析（翰林先排組）','4. 三角比']],
+  ['高一下數學(南一)',10,'下','南一',['1. 數列與級數','2. 數據分析','3. 排列組合與機率','4. 三角比']],
+  ['高二上數A(龍騰)',11,'上','龍騰',['1. 三角函數（弧度、和差角、疊合）','2. 指數與對數函數','3. 平面向量']],
+  ['高二上數A(翰林)',11,'上','翰林',['1. 三角函數','2. 指數與對數函數','3. 平面向量（翰林版）']],
+  ['高二上數A(南一)',11,'上','南一',['1. 三角函數','2. 指數與對數函數','3. 平面向量（南一版）']],
+  ['高二下數A(龍騰)',11,'下','龍騰',['1. 空間向量','2. 空間平面與直線','3. 條件機率與貝氏定理','4. 矩陣']],
+  ['高二下數A(翰林)',11,'下','翰林',['1. 空間向量','2. 空間平面與直線','3. 機率（獨立/貝氏）','4. 矩陣']],
+  ['高二下數A(南一)',11,'下','南一',['1. 空間向量','2. 空間平面與直線','3. 條件機率與貝氏定理','4. 矩陣']],
+  ['高二上數B(龍騰)',11,'上','龍騰',['1. 三角函數與週期現象','2. 指數與對數（含連續複利）','3. 平面向量']],
+  ['高二上數B(翰林)',11,'上','翰林',['1. 三角函數（週期與單點透視）','2. 指數與對數函數','3. 平面向量']],
+  ['高二下數B(龍騰)',11,'下','龍騰',['1. 空間概念、經緯度與圓錐截痕','2. 條件機率與貝氏定理','3. 矩陣與資料']],
+  ['高二下數B(翰林)',11,'下','翰林',['1. 空間概念與球面經緯度','2. 機率','3. 矩陣與轉移矩陣']],
+  ['高三上數甲(龍騰)',12,'上','龍騰',['1. 極限與函數','2. 微分與導數應用','3. 積分與旋轉體體積']],
+  ['高三上數甲(翰林)',12,'上','翰林',['1. 數列極限與函數連續','2. 微分','3. 積分（翰林版）']],
+  ['高三下數甲(龍騰)',12,'下','龍騰',['1. 隨機變數與機率分布','2. 複數與多項式方程式','3. 二次曲線']],
+  ['高三下數甲(翰林)',12,'下','翰林',['1. 機率分布（二項/幾何）','2. 複數平面與棣美弗定理','3. 二次曲線']],
+  ['高三上數乙(龍騰)',12,'上','龍騰',['1. 極限與函數','2. 多項式微積分與應用','3. 機率分布與線性規劃']],
+  ['高三下數乙(龍騰)',12,'下','龍騰',['1. 線性規劃與最佳化','2. 複數與多項式','3. 機率統計綜合應用']]
+];
+HS_DIFF_LIST.forEach(([nm,gr,sm,pub,pts])=>{
+  if(!HS_MATH.includes(nm))HS_MATH.push(nm);
+  MATH_GR_MAP[nm]=gr;MATH_SEM_MAP[nm]=sm;MATH_PUB_MAP[nm]=pub;
+  const kid='hsdiff_'+nm.replace(/[^\w\u4e00-\u9fa5]/g,'');
+  if(!KB.some(k=>k.id===kid))KB.push({id:kid,s:'math',cat:nm,t:nm+'・108課綱版本章節對照',d:pts.join(' ｜ '),x:'依據 108 課綱高中數學版本對照表編排（'+pub+'版），方便對照學校進度複習。',lv:nm.includes('數B')?'B':(nm.includes('數甲')?'J':(nm.includes('數乙')?'Y':'A')),gr,sem:sm,pub});
+});
+[
+  ['ejm1','小一上','108課綱：10以內數與分合（康軒/南一/翰林）','10以內的數序、比較多少與分合概念','【版本差異】康軒與翰林將立體形體（方盒、圓罐、球）放上學期中段；南一「數到30」與「加一加」順序較早。',1,'上'],
+  ['ejm2','小一下','108課綱：18以內加減與百數表','進位加法、退位減法、100以內數序與錢幣換算','【版本差異】康軒與翰林先學50以內再進到100以內；南一下學期首單元直入「數到100」，末單元加「做紀錄」。',1,'下'],
+  ['ejm3','小二上','108課綱：二位數直式加減與九九乘法','二位數進退位直式計算、兩步驟加減與2~9乘法','【版本差異】康軒上學期含「面積的大小比較」；南一與翰林上學期安排「容量」比較，平面圖形與重量移至下學期。',2,'上'],
+  ['ejm4','小二下','108課綱：1000以內的數、平分與分數啟蒙','三位數加減、公分公尺換算、年月日與單位分數','【版本差異】康軒下學期含重量與分類統計；南一先複習乘法(三)與用錢；翰林將平面圖形提前至第3單元。',2,'下'],
+  ['ejm5','小三上','108課綱：10000以內的數、角、圓與除法基礎','四位數加減、公升毫升、一位數乘除與分數概念','【版本差異】康軒上學期即教面積與公斤公克；南一與翰林上學期教毫米與圓，面積移至下學期。',3,'上'],
+  ['ejm6','小三下','108課綱：同分母分數加減、一位小數與兩步驟應用','分數加減、除法直式、一位小數與時間計算','【版本差異】康軒下學期含尋找規律與統計表；南一將找規律放上學期，下學期著重公升毫升與面積。',3,'下'],
+  ['ejm7','小四上','108課綱：一億以內的數、角度與整數四則運算','大數讀寫、量角器畫角、公里、三角形分類與四則','【版本差異】南一上學期獨立出「數量關係」單元；康軒與翰林緊密串聯整數四則與小數、分數。',4,'上'],
+  ['ejm8','小四下','108課綱：概數（四捨五入）、等值分數與立方公分','統計圖表、四邊形性質、周長面積、小數乘整數與體積','【版本差異】康軒下學期首單元為多位數乘除；南一與翰林首單元直入統計圖表與分數整數倍。',4,'下'],
+  ['ejm9','小五上','108課綱：因數倍數、通分異分母分數加減與多邊形面積','公因數公倍數基礎、線對稱、平行四邊形/三角形/梯形面積','【版本差異】翰林上學期首單元為折線圖並提前引入扇形；康軒與南一將折線圖／扇形安排於下學期。',5,'上'],
+  ['ejm10','小五下','108課綱：體積與容積、分數小數乘法、比率與百分率','長方體正方體體積表面積、打折與濃度百分率、大單位','【版本差異】南一下學期納入柱體錐體球與怎樣列式；康軒與翰林將表面積與時間計算並列重點。',5,'下'],
+  ['ejm11','小六上','108課綱：質因數分解、分數小數除法、比與圓面積','短除法求GCD/LCM、比與比值、圓與扇形周長面積、速率','【版本差異】翰林上學期即納入等量公理與縮放比例尺；南一將縮放比例尺置於下學期；康軒上學期完整涵蓋速率與比例尺。',6,'上'],
+  ['ejm12','小六下','108課綱：基準量與比較量、柱體體積、怎樣解題與圓形圖','分數小數四則混合、雞兔/追趕問題、圓形百分圖','【版本差異】南一下學期首單元強調四則混合運算並補齊比例尺；康軒與翰林著重速率應用與基準比較量。',6,'下'],
+  ['ejm13','國一上','108課綱：正負數、指數律、科學記號與一元一次方程式','絕對值、整數四則、標準分解式、分數運算與一元一次方程式','【版本差異】三版本核心一致，南一第2章強調標準分解式與分數運算銜接；康軒與翰林將科學記號置第1章末。',7,'上'],
+  ['ejm14','國一下','108課綱：二元一次聯立方程式、直角坐標、比例與不等式','消去法、方程式圖形、正反比、統計圖表與三視圖線對稱','【版本差異】108課綱將三視圖與線對稱移至國一下；南一與康軒將統計放末章，翰林緊接比例探討不等式。',7,'下'],
+  ['ejm15','國二上','108課綱：乘法公式、多項式、平方根畢氏定理、因式分解、一元二次方程式','(a±b)²、根式化簡、十字交乘、配方法與公式解','【版本差異】三版本架構高度一致，統計資料處理章節位置略有不同，康軒與翰林置於第5章末。',8,'上'],
+  ['ejm16','國二下','108課綱：等差數列級數、等比數列、線型函數、三角形與平行四邊形','108課綱新增等比數列於國中；尺規作圖、全等性質與平行四邊形','【版本差異】各版本在線型函數與幾何尺規作圖編排順序略有微調，翰林將函數與數列緊密銜接。',8,'下'],
+  ['ejm17','國三上','108課綱：相似形、圓的性質（圓心角/圓周角/切線）與三心證明','AA/SAS/SSS相似、比例線段、外心/內心/重心與代數證明','【版本差異】108課綱刪除弦切角與切割線定理，三版本聚焦圓心角、圓周角與切線；三心證明順序略有差異。',9,'上'],
+  ['ejm18','國三下','108課綱：二次函數圖形、立體圖形（角柱圓柱角錐圓錐）與統計機率','二次函數頂點平移、四分位數盒狀圖、古典機率與樹狀圖','【版本差異】康軒、南一、翰林皆於國三下完成二次函數與機率統計總整理，作為會考前衝刺章節。',9,'下']
+].forEach(r=>{if(!KB.some(k=>k.id===r[0]))KB.push({id:r[0],s:'math',cat:r[1],t:r[2],d:r[3],x:r[4],lv:'AB',gr:r[5],sem:r[6]})});
+
 const AVAIL={
   math:[...EL_MATH,...JH_MATH,...HS_MATH,...UNI_MATH],
   chi:[...EL_CHI,...JH_CHI,'高中'],
@@ -4443,7 +4613,7 @@ function courseLabel(s,g){
 }
 
 
-const COURSE_POINTS={
+const COURSE_POINTS=Object.assign(Object.fromEntries(HS_DIFF_LIST.map(([nm,,,,pts])=>['math:'+nm,pts])),{
   'math:小一數學(康軒)':['上：10以內的數、比長短、10以內加減','下：50/100以內的數、18以內加減、錢幣','康軒版上下學期完整章節對照'],
   'math:小一數學(南一)':['上：數到10/30、分與合、讀鐘表','下：數到100、18以內加減、圖形與錢幣','南一版上下學期完整章節對照'],
   'math:小一數學(翰林)':['上：10/30以內的數、立體形體、時間','下：50/100以內的數、二位數加減、日曆','翰林版上下學期完整章節對照'],
@@ -4500,7 +4670,7 @@ const COURSE_POINTS={
   'hist:高中':['東亞史與世界史跨區域連動','歷史因果分析與學測歷屆題','數位地圖與跨時空年代軸'],
   'geo:高中':['板塊構造、地形與氣候判讀','GIS／GPS／遙測空間分析','人口轉型、區位論與全球化'],
   'civ:高中':['憲法基本權、五權分立與憲法法庭','民法、刑法與勞動／消保權益','供需彈性、外部性與貨幣財政政策']
-};
+});
 
 const PRESETS=[
   {n:'國小基礎（康軒）',c:[...EL_MATH.filter(g=>g.includes('(康軒)')).map(g=>'math:'+g),'eng:國小','hist:國小']},
@@ -4904,6 +5074,9 @@ window.setHallQ=function(v){
   openHallDrop();
 };
 const STG_IC={'國小':'🌱','國中':'📘','高中':'🎓','大學':'🏛️'};
+let hallPub='全部',hallOnlyOn=false;
+window.setHallPub=function(p){hallPub=p;renderCourseHall()};
+window.togHallOn=function(){hallOnlyOn=!hallOnlyOn;renderCourseHall()};
 function buildHallBody(){
   const userStg=(typeof PFS!=='undefined'&&PFS)?PFS:'';
   const q=hallQ.trim().toLowerCase();
@@ -4913,6 +5086,9 @@ function buildHallBody(){
     const pairs=[];
     SUBJS.forEach(s=>(AVAIL[s]||[]).forEach(g=>{
       if(stageBucket(g)!==b)return;
+      const on=st.courses.includes(s+':'+g);
+      if(hallOnlyOn&&!on)return;
+      if(hallPub!=='全部'&&!String(g).includes(hallPub))return;
       if(q){
         const lb=courseLabel(s,g).toLowerCase(),pts=(COURSE_POINTS[s+':'+g]||[]).join(' ').toLowerCase(),sn=(SUBJ[s]||'').toLowerCase();
         if(!lb.includes(q)&&!b.toLowerCase().includes(q)&&!pts.includes(q)&&!sn.includes(q))return;
@@ -4924,35 +5100,36 @@ function buildHallBody(){
     const cards=pairs.map(([s,g])=>{
       const [ic]=SUBJ[s].split(' '),lb=courseLabel(s,g);
       const on=st.courses.includes(s+':'+g);
-      const list=courseItems(s,g,false);
-      const m=list.filter(k=>st.m.includes(k.id)).length;
-      const cntTxt=(s==='eng'&&!window.vocabReady&&list.length<50)?'單字載入中…':(m?`已熟練 ${m}`:'');
-      return `<div class="ccard" style="cursor:default;padding:10px 12px;gap:5px;${on?'border-color:#10b981;background:#0f2922':''}">
-        <div class="ccard-hd" style="gap:8px">
-          <div class="ccard-ic" style="width:34px;height:34px;font-size:1.25rem">${ic}</div>
-          <div style="flex:1;min-width:0">
-            <div class="ccard-ti" style="font-size:.94rem">${lb}<span class="ccard-tag" style="color:#cbd5e1;border-color:#475569">👥 ${courseEnrollCount(s+':'+g)} 人修課</span></div>
-            ${cntTxt?`<div class="muted" style="font-size:.73rem">${cntTxt}</div>`:''}
+      const pts=(COURSE_POINTS[s+':'+g]||(s==='math'&&MATH_GR_MAP[g]&&typeof MATH_CH!=='undefined'&&MATH_CH[MATH_GR_MAP[g]]&&MATH_CH[MATH_GR_MAP[g]][MATH_SEM_MAP[g]]&&MATH_CH[MATH_GR_MAP[g]][MATH_SEM_MAP[g]][MATH_PUB_MAP[g]]?MATH_CH[MATH_GR_MAP[g]][MATH_SEM_MAP[g]][MATH_PUB_MAP[g]].slice(0,3):(s==='chi'&&CHI_GR_MAP[g]&&CHI_CH[CHI_GR_MAP[g]]&&CHI_CH[CHI_GR_MAP[g]][CHI_SEM_MAP[g]]&&Array.isArray(CHI_CH[CHI_GR_MAP[g]][CHI_SEM_MAP[g]][CHI_PUB_MAP[g]])?CHI_CH[CHI_GR_MAP[g]][CHI_SEM_MAP[g]][CHI_PUB_MAP[g]].slice(0,3):[SUBJ_DESC[s]||'']))).slice(0,3);
+      return `<div class="hall-card${on?' on':''}">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
+          <div style="display:flex;align-items:center;gap:8px;min-width:0">
+            <span style="font-size:1.25rem;flex:none">${ic}</span>
+            <b style="font-size:.92rem;color:#f8fafc;white-space:nowrap;overflow:hidden;text-overflow:ellipsis" title="${esc(lb)}">${esc(lb)}</b>
           </div>
+          <span class="muted" style="font-size:.72rem;white-space:nowrap">👥 ${courseEnrollCount(s+':'+g)}</span>
         </div>
-        <ul style="margin:1px 0 0 16px;padding:0;color:#94a3b8;font-size:.75rem;line-height:1.38;flex:1">${(COURSE_POINTS[s+':'+g]||(s==='math'&&MATH_GR_MAP[g]&&typeof MATH_CH!=='undefined'&&MATH_CH[MATH_GR_MAP[g]]&&MATH_CH[MATH_GR_MAP[g]][MATH_SEM_MAP[g]]&&MATH_CH[MATH_GR_MAP[g]][MATH_SEM_MAP[g]][MATH_PUB_MAP[g]]?MATH_CH[MATH_GR_MAP[g]][MATH_SEM_MAP[g]][MATH_PUB_MAP[g]].slice(0,3):(s==='chi'&&CHI_GR_MAP[g]&&CHI_CH[CHI_GR_MAP[g]]&&CHI_CH[CHI_GR_MAP[g]][CHI_SEM_MAP[g]]&&Array.isArray(CHI_CH[CHI_GR_MAP[g]][CHI_SEM_MAP[g]][CHI_PUB_MAP[g]])?CHI_CH[CHI_GR_MAP[g]][CHI_SEM_MAP[g]][CHI_PUB_MAP[g]].slice(0,3):[SUBJ_DESC[s]||'']))).map(pt=>`<li>${esc(pt)}</li>`).join('')}</ul>
-        <div style="display:flex;justify-content:flex-end;margin-top:2px">
-          <button type="button" class="btn${on?' alt':''}" style="padding:3px 11px;font-size:.78rem;${on?'background:#064e3b;color:#6ee7b7;border:1px solid #10b981':''}" onclick="hallEnroll('${s}','${g}')">${on?'✓ 已選（退選）':'＋ 加選'}</button>
+        <ul style="margin:2px 0 4px 16px;padding:0;color:#94a3b8;font-size:.75rem;line-height:1.45;flex:1">${pts.map(pt=>`<li>${esc(pt)}</li>`).join('')}</ul>
+        <div style="display:flex;justify-content:flex-end">
+          <button type="button" class="btn${on?' alt':''}" style="padding:4px 12px;font-size:.78rem;${on?'background:#064e3b;color:#6ee7b7;border:1px solid #10b981':''}" onclick="hallEnroll('${s}','${g}')">${on?'✓ 已選（退選）':'＋ 加選課程'}</button>
         </div>
       </div>`;
     }).join('');
-    return `<div style="margin:14px 0 6px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px">
-      <h4 style="color:#f59e0b;font-size:1.02rem;margin:0">${STG_IC[b]} ${b}課程 <span class="muted" style="font-weight:normal">（${pairs.length} 門）</span>${rec}</h4>
-    </div>
-    <div class="cgrid">${cards}</div>`;
+    return `<div class="hall-sec">
+      <div class="hall-sec-hd">
+        <h4 style="color:#f59e0b;font-size:1.02rem;margin:0">${STG_IC[b]} ${b}課程 <span class="muted" style="font-weight:normal;font-size:.82rem">（共 ${pairs.length} 門）</span>${rec}</h4>
+      </div>
+      <div class="hall-grid">${cards}</div>
+    </div>`;
   }).join('');
-  return sectionsHtml||'<div class="card muted" style="text-align:center">找不到符合的課程，請換個關鍵字試試。</div>';
+  return sectionsHtml||'<div class="card muted" style="text-align:center">找不到符合篩選條件的課程，請換個版本或關鍵字試試。</div>';
 }
 window.renderCourseHall=function(){
   ensureCourses();if(!_cloudCourseCnt)refreshCloudCourseCounts();
   const c=$('v-course');if(!c)return;
   const activeStages=STAGES.filter(b=>SUBJS.some(s=>(AVAIL[s]||[]).some(g=>stageBucket(g)===b)));
   const tabsHtml=['全部',...activeStages].map(t=>`<button class="tab${hallTab===t?' on':''}" onclick="setHallTab('${t}')">${t==='全部'?'全部階段':STG_IC[t]+' '+t}</button>`).join('');
+  const pubHtml=['全部','康軒','南一','翰林','龍騰'].map(p=>`<button class="chip${hallPub===p?' on':''}" onclick="setHallPub('${p}')">${p==='全部'?'全部版本':p+'版'}</button>`).join('');
 
   c.innerHTML=`
     <div class="card">
@@ -4961,12 +5138,22 @@ window.renderCourseHall=function(){
         <button class="btn alt" onclick="go('home')">← 返回我的課表</button>
       </div>
       <div id="hallSearchWrap" style="position:relative;margin-top:10px">
-        <input class="in" id="hallSearch" autocomplete="off" style="width:100%" value="${esc(hallQ)}" placeholder="🔍 搜尋課程名稱、出版社（康軒／南一／翰林）或重點知識" onfocus="openHallDrop()" onclick="openHallDrop()" oninput="setHallQ(this.value)" onkeydown="if(event.key==='Enter'){addHallHist(this.value);const d=$('hallDrop');if(d)d.style.display='none'}">
+        <input class="in" id="hallSearch" autocomplete="off" style="width:100%" value="${esc(hallQ)}" placeholder="🔍 搜尋課程名稱、出版社（康軒／南一／翰林／龍騰）或重點知識" onfocus="openHallDrop()" onclick="openHallDrop()" oninput="setHallQ(this.value)" onkeydown="if(event.key==='Enter'){addHallHist(this.value);const d=$('hallDrop');if(d)d.style.display='none'}">
         <div id="hallDrop" style="display:none;position:absolute;left:0;right:0;top:100%;margin-top:4px;z-index:25;background:#0f172a;border:1px solid #f59e0b;border-radius:10px;padding:12px;box-shadow:0 10px 28px rgba(0,0,0,.6)"></div>
       </div>
     </div>
-    <div class="tabs">${tabsHtml}</div>
-    <div id="hallBody" style="margin-bottom:16px">${buildHallBody()}</div>`;
+    <div class="hall-filter-bar">
+      <div class="tabs" style="margin:0">${tabsHtml}</div>
+      <div class="qchips" style="align-items:center">
+        ${pubHtml}
+        <button class="chip${hallOnlyOn?' on':''}" onclick="togHallOn()">✓ 只看已選（${st.courses.length}）</button>
+      </div>
+    </div>
+    <div id="hallBody" style="margin-bottom:16px">${buildHallBody()}</div>
+    <div class="cfoot">
+      <span class="muted">目前已選 <b style="color:#34d399">${st.courses.length}</b> 門課程</span>
+      <button class="btn" onclick="go('home')">✅ 完成選課，返回我的課表</button>
+    </div>`;
 };
 
 /* ===== 覆寫 subjUnits：英文與歷史依目前階段過濾 ===== */
@@ -5603,551 +5790,4 @@ try{
 }catch(e){}
 })();
 </script>
-
-<script>
-(function(){
-/* ============================================================================
-   1. 全站螢光筆與註解顯示確保
-   ============================================================================ */
-try{
-  if(typeof pdfUpdateBadge==='function') pdfUpdateBadge();
-  const _origEnter = window.enter;
-  if(typeof _origEnter==='function'){
-    window.enter = function(u){
-      const r = _origEnter.apply(this, arguments);
-      setTimeout(()=>{
-        if(typeof pdfUpdateBadge==='function') pdfUpdateBadge();
-        if(typeof devCheckErrorsOnLogin==='function') devCheckErrorsOnLogin();
-      }, 250);
-      return r;
-    };
-  }
-}catch(e){}
-
-/* ============================================================================
-   2. 社群合併（討論社群 + 學習日曆）
-   ============================================================================ */
-try{
-  const _origGo = window.go;
-  window.go = function(v, arg){
-    if(v==='cal'){
-      _origGo('chat');
-      if(typeof chatTab==='function') chatTab('cal');
-      return;
-    }
-    return _origGo.apply(this, arguments);
-  };
-  const _origChatTab = window.chatTab;
-  window.chatTab = function(m){
-    const calSlot = $('calInChat'), vCal = $('v-cal');
-    if(calSlot && vCal && !calSlot.dataset.mounted){
-      while(vCal.firstChild) calSlot.appendChild(vCal.firstChild);
-      calSlot.dataset.mounted = '1';
-    }
-    if($('ctCal')) $('ctCal').classList.toggle('on', m==='cal');
-    if(m==='cal'){
-      ['ct1','ct2','ct3','ct4'].forEach(id=>{if($(id))$(id).classList.remove('on')});
-      if($('chatMain')) $('chatMain').style.display='none';
-      if($('admBox')) $('admBox').style.display='none';
-      if($('fbBox')) $('fbBox').style.display='none';
-      if($('gBan')) $('gBan').style.display='none';
-      if($('annBox')) $('annBox').style.display='none';
-      if($('pubNote')) $('pubNote').textContent='';
-      if(calSlot) calSlot.style.display='block';
-      if(typeof renderCal==='function') renderCal();
-      return;
-    }
-    if(calSlot) calSlot.style.display='none';
-    if($('chatMain') && m!=='fb' && m!=='adm') $('chatMain').style.display='';
-    return _origChatTab.apply(this, arguments);
-  };
-}catch(e){}
-
-/* ============================================================================
-   3. 模擬測驗：刪除快速測驗、預設展開自訂設定、新增「愛用測驗儲存」
-   ============================================================================ */
-function ensureSavedQuizzes(){
-  if(!st) return [];
-  if(!Array.isArray(st.savedQuizzes)){
-    try{ st.savedQuizzes = JSON.parse(LS.getItem('saved_quizzes_'+(user?user.name:'g'))||'[]'); }
-    catch(e){ st.savedQuizzes = []; }
-  }
-  return st.savedQuizzes;
-}
-window.saveQuizPreset = function(){
-  const nameIn = $('qPresetName');
-  const nm = (nameIn ? nameIn.value.trim() : '') || ('我的測驗 ' + (ensureSavedQuizzes().length + 1));
-  const list = ensureSavedQuizzes();
-  list.push({
-    id: 'qp_' + Date.now(),
-    name: nm.slice(0, 24),
-    mode: qMode,
-    rows: JSON.parse(JSON.stringify(qRows))
-  });
-  st.savedQuizzes = list.slice(-20);
-  try{ LS.setItem('saved_quizzes_'+(user?user.name:'g'), JSON.stringify(st.savedQuizzes)); }catch(e){}
-  save();
-  if(nameIn) nameIn.value = '';
-  renderQCfg();
-  showErr('✅ 已儲存測驗設定：「' + nm + '」');
-};
-window.applyQuizPreset = function(id, autoStart){
-  const p = ensureSavedQuizzes().find(x=>x.id===id);
-  if(!p) return;
-  qMode = p.mode || 2;
-  qRows = JSON.parse(JSON.stringify(p.rows || [{d:'ALL',u:'',ts:['mix'],n:10}]));
-  if($('qt1')) $('qt1').classList.toggle('on', qMode==1);
-  if($('qt2')) $('qt2').classList.toggle('on', qMode==2);
-  renderQCfg();
-  if(autoStart) startQuiz();
-  else showErr('已套用測驗設定：「' + p.name + '」');
-};
-window.delQuizPreset = function(id){
-  st.savedQuizzes = ensureSavedQuizzes().filter(x=>x.id!==id);
-  try{ LS.setItem('saved_quizzes_'+(user?user.name:'g'), JSON.stringify(st.savedQuizzes)); }catch(e){}
-  save();
-  renderQCfg();
-};
-
-window.renderQCfg = function(){
-  const D = QDOM(), isR = x=>['UNM','DUE'].includes(x[0]);
-  const dsel = (i,v)=>{
-    const o = a=>a.map(x=>`<option value="${x[0]}"${x[0]==v?' selected':''}>${x[1]}</option>`).join('');
-    return `<select class="in" onchange="qSet(${i},'d',this.value)"><optgroup label="學科">${o(D.filter(x=>!isR(x)))}</optgroup><optgroup label="複習">${o(D.filter(isR))}</optgroup></select>`;
-  };
-  const saved = ensureSavedQuizzes();
-  const savedHtml = `
-    <div class="q-preset-bar">
-      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px">
-        <b style="color:#38bdf8;font-size:.9rem">⭐ 我的愛用測驗設定（${saved.length}）</b>
-        <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
-          <input class="in" id="qPresetName" style="padding:4px 8px;font-size:.82rem;width:180px" maxlength="24" placeholder="命名目前設定（如：高二數A考前）">
-          <button class="btn blue" style="padding:5px 10px;font-size:.8rem" onclick="saveQuizPreset()">💾 儲存目前設定</button>
-        </div>
-      </div>
-      ${saved.length
-        ? `<div>${saved.map(p=>`<span class="q-preset-item"><b>${esc(p.name)}</b><span class="muted" style="font-size:.72rem">(${p.mode==1?'閃卡':'測驗'})</span><button class="btn" style="padding:2px 8px;font-size:.72rem" onclick="applyQuizPreset('${p.id}',true)">▶ 開始</button><button class="btn alt" style="padding:2px 7px;font-size:.72rem" onclick="applyQuizPreset('${p.id}',false)">套用</button><button class="cdrop" onclick="delQuizPreset('${p.id}')">✕</button></span>`).join('')}</div>`
-        : '<div class="muted" style="font-size:.8rem">尚未儲存任何設定。調整下方範圍與題型後，點「💾 儲存目前設定」即可一鍵重複使用！</div>'}
-    </div>`;
-
-  const rows = qRows.map((r,i)=>{
-    const U=qUnits(r.d), tys=qTypesFor(r.d), ts=r.ts||['mix'], gs=[...new Set(U.map(u=>u.g))], n=qItems(r).length;
-    const chip=(x,l)=>`<button class="chip${ts.includes(x)?' on':''}" onclick="qTog(${i},'${x}')">${l}</button>`;
-    const grp=[['通用',['t2d','d2t','tf','unit']],['歷史',['year','order','cause','effect','place','kw']],['國文古文',['auth','yi','gloss','rhet']],['數學例題',['ex']],['多選題',['ms_tf','ms_unit','ms_kw','ms_desc']],['填空題',['fill_t','fill_year','fill_kw','fill_cloze','fill_ex']]];
-    const tyh = qMode==2
-      ? `<details class="qd" open><summary>題型：${ts[0]==='mix'?'綜合（自動搭配）':'已選 '+ts.length+' 種'}</summary><div class="qs"><span class="qchips">${chip('mix','🎲 綜合（自動搭配）')}</span></div>`+grp.map(([gn,ids])=>{const a=ids.filter(x=>tys.includes(x));return a.length?`<div class="qs"><span class="qn" style="color:#94a3b8">${gn}</span><span class="qchips">${a.map(x=>chip(x,QT[x].l)).join('')}</span></div>`:''}).join('')+`</details>`
-      : '';
-    return `<div class="card" style="margin-bottom:10px;background:#0f172a">
-      <div class="muted" style="margin-bottom:6px"><b style="color:#f59e0b">第 ${i+1} 組</b>${qRows.length>1?`<button class="btn alt" style="float:right;padding:2px 8px" onclick="qDel(${i})">✕ 刪除</button>`:''}</div>
-      <div class="qs"><span class="qn">範圍</span>${dsel(i,r.d)}${U.length?`<select class="in" onchange="qSet(${i},'u',this.value)"><option value="">全部單元</option>${gs.map(g=>`<optgroup label="${esc(g)}">${U.map((u,j)=>u.g===g?`<option value="${j}"${String(r.u)===String(j)?' selected':''}>${esc(u.name)}</option>`:'').join('')}</optgroup>`).join('')}</select>`:''}</div>
-      ${tyh}
-      <div class="qs"><span class="qn">題數</span><select class="in" onchange="qSet(${i},'n',+this.value)">${[5,10,20,30].map(x=>`<option${x==r.n?' selected':''}>${x}</option>`).join('')}</select><span class="muted">題　（此範圍可出 <b>${n}</b> 題${n===0?'，請換個範圍':''}）</span></div>
-    </div>`;
-  }).join('');
-  const tot = qRows.reduce((a,r)=>a+Math.min(r.n,qItems(r).length),0);
-  const lab = qRows.map(r=>(D.find(x=>x[0]===r.d)||['',''])[1].replace(/^\S+\s/,'').split('－')[0]+' '+r.n).join('、');
-  $('qCfg').innerHTML = savedHtml
-    + `<div style="margin-bottom:8px"><b style="color:#f59e0b">⚙️ 自訂測驗範圍${qMode==2?'、題型':''}與題數</b><span class="muted" style="margin-left:8px;font-size:.8rem">（可自由組合多組混合出題）</span></div>`
-    + rows
-    + `<button class="btn alt" onclick="qAdd()"${qRows.length>=8?' disabled':''}>➕ 新增一組混合出題</button>`
-    + `<div class="qbar"><span class="muted">目前設定：${esc(lab)}</span><button class="btn" ${tot?'':'disabled style="opacity:.45"'} onclick="startQuiz()">▶ 開始（共 ${tot} 題）</button></div>`;
-  qSave();
-};
-window.quizInit = function(){
-  qLoad();
-  if($('qt1')) $('qt1').classList.toggle('on', qMode==1);
-  if($('qt2')) $('qt2').classList.toggle('on', qMode==2);
-  renderQCfg();
-  $('qArea').innerHTML = '<div class="muted">請在上方自行設定範圍、題型與題數（或套用已儲存的愛用設定），再點擊「▶ 開始」。</div>';
-};
-
-/* ============================================================================
-   4. 開發者後台：全域錯誤自動捕捉、打包統計、登入即時提醒、整齊使用者表格
-   ============================================================================ */
-function getErrLogs(){
-  try{ const a = JSON.parse(LS.getItem('site_err_log')||'[]'); return Array.isArray(a)?a:[]; }
-  catch(e){ return []; }
-}
-function recordSiteError(msg, src, line, col){
-  try{
-    const logs = getErrLogs();
-    logs.push({
-      id: 'err_' + Date.now() + '_' + Math.random().toString(36).slice(2,6),
-      msg: String(msg||'未知錯誤').slice(0, 300),
-      src: String(src||'').slice(0, 120),
-      line: line||0, col: col||0,
-      user: (typeof user!=='undefined'&&user) ? (user.nickname+'('+user.name+')') : '未登入',
-      ts: new Date().toISOString(),
-      read: false
-    });
-    LS.setItem('site_err_log', JSON.stringify(logs.slice(-300)));
-  }catch(e){}
-}
-window.addEventListener('error', e=>{ recordSiteError(e.message, e.filename, e.lineno, e.colno); });
-window.addEventListener('unhandledrejection', e=>{
-  const r = e.reason;
-  recordSiteError((r&&r.message)||String(r||'Unhandled Rejection'), 'Promise', 0, 0);
-});
-
-function aggregateErrors(){
-  const local = getErrLogs();
-  const cloud = (typeof DV!=='undefined' && Array.isArray(DV.allActs))
-    ? DV.allActs.filter(r=>r.action==='js_error').map(r=>({
-        id:'cl_'+r.id, msg:String(r.detail||'雲端回報錯誤'), src:'雲端紀錄', line:0, col:0,
-        user: r.nick||r.user_id||'使用者', ts: r.created_at||'', read:false, cloud:true
-      }))
-    : [];
-  const all = [...local, ...cloud];
-  const map = {};
-  all.forEach(e=>{
-    const key = e.msg;
-    if(!map[key]) map[key] = {msg:key, count:0, unread:0, users:new Set(), first:e.ts, last:e.ts, samples:[]};
-    const g = map[key];
-    g.count++;
-    if(!e.read) g.unread++;
-    g.users.add(e.user);
-    if(e.ts && (!g.first || e.ts < g.first)) g.first = e.ts;
-    if(e.ts && (!g.last || e.ts > g.last)) g.last = e.ts;
-    if(g.samples.length < 5) g.samples.push(e);
-  });
-  const groups = Object.values(map).sort((a,b)=>b.count-a.count);
-  return { all, groups, unreadCount: all.filter(x=>!x.read).length };
-}
-
-window.devCheckErrorsOnLogin = function(){
-  if(typeof isDev!=='function' || !isDev()) return;
-  const agg = aggregateErrors();
-  if(!agg.unreadCount) return;
-  if($('mDevErr')) $('mDevErr').remove();
-  const d = document.createElement('div');
-  d.id = 'mDevErr'; d.className = 'modal on'; d.setAttribute('role','dialog'); d.style.zIndex = 9998;
-  d.innerHTML = `<div class="mc" style="border-color:#ef4444">
-    <h3 style="color:#f87171;margin-bottom:8px">🚨 開發者即時警示：偵測到 ${agg.unreadCount} 筆未讀網頁錯誤！</h3>
-    <div class="muted" style="margin-bottom:10px">已自動依錯誤類型打包統計（共 ${agg.groups.length} 類）：</div>
-    <div style="max-height:220px;overflow-y:auto;margin-bottom:12px">
-      ${agg.groups.slice(0,5).map(g=>`<div class="box" style="border-color:#ef4444;font-size:.82rem"><b>${esc(g.msg)}</b><div class="muted">發生 ${g.count} 次・影響 ${g.users.size} 位使用者・最近 ${esc(String(g.last).slice(0,16).replace('T',' '))}</div></div>`).join('')}
-    </div>
-    <div class="cfg" style="margin:0;justify-content:flex-end">
-      <button class="btn alt" onclick="$('mDevErr').remove()">稍後查看</button>
-      <button class="btn" style="background:#ef4444;color:#fff" onclick="$('mDevErr').remove();go('dev');if(typeof dvSet==='function')dvSet('tab','err')">🛠️ 立即前往錯誤統計</button>
-    </div>
-  </div>`;
-  document.body.appendChild(d);
-};
-
-window.devExportErrors = function(){
-  const agg = aggregateErrors();
-  const payload = {
-    exportedAt: new Date().toISOString(),
-    totalErrors: agg.all.length,
-    uniqueTypes: agg.groups.length,
-    summary: agg.groups.map(g=>({msg:g.msg, count:g.count, users:[...g.users], first:g.first, last:g.last})),
-    rawLogs: agg.all
-  };
-  const blob = new Blob([JSON.stringify(payload, null, 2)], {type:'application/json'});
-  const a = document.createElement('a');
-  a.href = URL.createObjectURL(blob);
-  a.download = 'site-errors-package-' + today() + '.json';
-  a.click();
-  showErr('📦 已打包下載錯誤統計 JSON');
-};
-
-window.devClearErrors = function(){
-  LS.setItem('site_err_log', '[]');
-  if(typeof dvDraw==='function') dvDraw();
-  showErr('✅ 已清除本機錯誤紀錄');
-};
-
-// Override dvUsers for clean, aligned table layout
-window.dvUsers = function(){
-  const list = (DV.allUsers && DV.allUsers.length) ? DV.allUsers : [];
-  const smap = dvSerialMap(list);
-  const q = (DV.q||'').trim().toLowerCase();
-  const filtered = list.filter(u=>{
-    if(DV.f==='admin' && !u.is_admin) return false;
-    if(DV.f==='muted' && !u.muted) return false;
-    if(DV.f==='banned' && !u.banned) return false;
-    if(q){
-      const ser = (smap[u.id||u.username]||'').toLowerCase();
-      const ex = dvUserExtra(u);
-      const hay = [ser, u.nick, u.username, ex.bday, ex.email].join(' ').toLowerCase();
-      if(!hay.includes(q)) return false;
-    }
-    return true;
-  }).sort((a,b)=>String(smap[a.id||a.username]||'').localeCompare(String(smap[b.id||b.username]||'')));
-
-  if(!filtered.length) return '<div class="muted" style="padding:12px 0">沒有符合條件的使用者。</div>';
-  const rowsHtml = filtered.map(u=>{
-    const ser = smap[u.id||u.username] || '#0000';
-    const ex = dvUserExtra(u);
-    const lm = (DV.logMeta && (DV.logMeta[u.id] || DV.logMeta['n:'+u.nick])) || {};
-    const cVal = (DV.coins && typeof DV.coins[u.id]==='number') ? DV.coins[u.id] : 0;
-    const isAdmin = !!u.is_admin;
-    const encU = encodeURIComponent(u.username||'');
-    const ops = isAdmin
-      ? `<span class="qtag" style="margin:0;border:1px solid #f59e0b;background:#0f172a">👑 開發者帳號</span>`
-      : `<div style="display:flex;gap:4px;flex-wrap:wrap">
-           <button class="btn alt" style="padding:3px 8px;font-size:.75rem" onclick="event.stopPropagation();admUser('${encU}','${u.muted?'unmute':'mute'}')">${u.muted?'解除禁言':'禁言'}</button>
-           <button class="btn alt" style="padding:3px 8px;font-size:.75rem" onclick="event.stopPropagation();admUser('${encU}','${u.banned?'unban':'ban'}')">${u.banned?'解除停權':'停權'}</button>
-           <button class="btn alt" style="padding:3px 8px;font-size:.75rem;color:#fca5a5" onclick="event.stopPropagation();admUser('${encU}','kick')">刪除</button>
-         </div>`;
-    return `<tr style="cursor:pointer" onclick="dvOpenUser('${esc(u.username||u.id)}','${esc(u.id||'')}','${esc(u.nick||'')}')">
-      <td style="color:#38bdf8;font-weight:bold;white-space:nowrap">${esc(ser)}</td>
-      <td>
-        <div style="display:flex;align-items:center;gap:8px">
-          ${avHtml(ex.av, 28)}
-          <div>
-            <div style="font-weight:bold;color:#f8fafc">${esc(u.nick||u.username||'—')}${isAdmin?' 👑':''}</div>
-            <div class="muted" style="font-size:.74rem">${esc(u.username||'—')}</div>
-          </div>
-        </div>
-      </td>
-      <td>
-        <div style="font-size:.78rem">🎂 ${esc(ex.bday)}</div>
-        <div class="muted" style="font-size:.74rem">📧 ${esc(ex.email)}</div>
-      </td>
-      <td>
-        <div style="font-size:.78rem">註冊：${esc(String(u.created_at||'—').slice(0,10))}</div>
-        <div class="muted" style="font-size:.74rem">登入：${esc(dvFmtDT(lm.in))}</div>
-      </td>
-      <td onclick="event.stopPropagation()">
-        <div style="display:flex;align-items:center;gap:4px">
-          <input class="in" id="dvC_${esc(u.username)}" type="number" value="${cVal}" style="width:76px;padding:4px 6px;font-size:.8rem">
-          <button class="btn" style="padding:4px 8px;font-size:.75rem" onclick="dvSetCoins('${esc(u.username)}','${esc(u.id||'')}',$('dvC_${esc(u.username)}').value)">改</button>
-        </div>
-      </td>
-      <td onclick="event.stopPropagation()">${ops}</td>
-    </tr>`;
-  }).join('');
-
-  return `<div class="muted" style="margin:8px 0 4px;font-size:.8rem">共 ${filtered.length} / ${list.length} 位使用者（依編號整齊排序，點擊任一列查看詳細動作紀錄）</div>
-    <div style="overflow-x:auto">
-      <table class="dev-utbl">
-        <thead><tr><th>編號</th><th>使用者 / 帳號</th><th>生日 / Email</th><th>註冊 / 最後登入</th><th>🪙 金幣</th><th>身分與操作</th></tr></thead>
-        <tbody>${rowsHtml}</tbody>
-      </table>
-    </div>`;
-};
-
-// Hook dvDraw to include 🚨 錯誤統計 tab
-const _origDvDraw = window.dvDraw;
-if(typeof _origDvDraw==='function'){
-  window.dvDraw = function(){
-    const V = $('v-dev');
-    if(!V || !isDev()) return;
-    const agg = aggregateErrors();
-    if(DV.tab === 'err'){
-      const tabs = [
-        ['ov','📊 總覽'],
-        ['us','👥 使用者'],
-        ['fb','⭐ 回饋'],
-        ['err',`🚨 錯誤統計（${agg.all.length}）`]
-      ];
-      const h = `<div class="tabs" style="align-items:center">${tabs.map(x=>`<button class="tab${DV.tab===x[0]?' on':''}" onclick="dvSet('tab','${x[0]}')">${x[1]}</button>`).join('')}<span id="dvTs" class="muted" style="margin-left:auto;font-size:.75rem">⚡ 錯誤監控已啟用</span></div>`;
-      const body = `<div class="card">
-        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px">
-          <h3 style="margin:0;color:#f87171">🚨 網頁錯誤自動打包統計</h3>
-          <div style="display:flex;gap:6px;flex-wrap:wrap">
-            <button class="btn blue" style="padding:5px 12px;font-size:.8rem" onclick="devExportErrors()">📦 打包下載 JSON</button>
-            <button class="btn alt" style="padding:5px 12px;font-size:.8rem" onclick="devClearErrors()">🗑️ 清除本機紀錄</button>
-          </div>
-        </div>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px">
-          <div class="box" style="flex:1;min-width:120px;text-align:center;border-color:#ef4444"><div style="font-size:1.4rem;font-weight:bold;color:#f87171">${agg.all.length}</div><div class="muted">累計錯誤次數</div></div>
-          <div class="box" style="flex:1;min-width:120px;text-align:center;border-color:#f59e0b"><div style="font-size:1.4rem;font-weight:bold;color:#fbbf24">${agg.groups.length}</div><div class="muted">不重複錯誤類型</div></div>
-        </div>
-        ${agg.groups.length ? `<div style="overflow-x:auto"><table class="dev-utbl">
-          <thead><tr><th>錯誤訊息</th><th>次數</th><th>影響人數</th><th>最近發生</th></tr></thead>
-          <tbody>${agg.groups.map(g=>`<tr><td style="color:#fca5a5;font-weight:bold">${esc(g.msg)}</td><td><b>${g.count}</b></td><td>${g.users.size}</td><td class="muted">${esc(String(g.last).slice(0,16).replace('T',' '))}</td></tr>`).join('')}</tbody>
-        </table></div>` : '<div class="box" style="border-color:#10b981">✅ 目前沒有任何網頁錯誤紀錄！</div>'}
-      </div>`;
-      V.innerHTML = h + body;
-      return;
-    }
-    _origDvDraw.apply(this, arguments);
-    // Inject the 🚨 錯誤統計 tab button into the rendered tab bar
-    const tabBar = V.querySelector('.tabs');
-    if(tabBar && !tabBar.querySelector('[data-err-tab]')){
-      const btn = document.createElement('button');
-      btn.className = 'tab';
-      btn.dataset.errTab = '1';
-      btn.innerHTML = `🚨 錯誤統計（${agg.all.length}）`;
-      btn.onclick = ()=>{ DV.tab='err'; dvDraw(); };
-      const tsEl = $('dvTs');
-      if(tsEl) tabBar.insertBefore(btn, tsEl);
-      else tabBar.appendChild(btn);
-    }
-  };
-}
-
-/* ============================================================================
-   5. 國中小數學（108課綱大數據知識點＋康軒／南一／翰林版本差異）
-      ＆ 高中數學（依 108 課綱 6 份版本對照表差分課程：龍騰／翰林／南一）
-   ============================================================================ */
-(function(){
-  // 補充國中小數學核心知識點（含版本差異標註）
-  const ejMath = [
-    ['ejm1','小一上','108課綱：10以內數與分合（康軒/南一/翰林）','10以內的數序、比較多少與分合概念','【版本差異】康軒與翰林將「認識立體形體（方盒、圓罐、球）」放於上學期中段；南一「數到30」與「加一加」順序較早，並獨立出「順序與多少」單元。',1,'上'],
-    ['ejm2','小一下','108課綱：18以內加減與百數表','進位加法、退位減法與100以內的數序、錢幣換算','【版本差異】康軒與翰林先學50以內的數再進到100以內；南一下學期首單元即直入「數到100」，並於末單元加入「做紀錄」統計啟蒙。',1,'下'],
-    ['ejm3','小二上','108課綱：二位數直式加減與九九乘法','二位數進退位直式計算、兩步驟加減與2~9乘法口訣','【版本差異】康軒上學期納入「面積的大小比較」；南一與翰林則於上學期安排「容量」比較，並將平面圖形／重量移至下學期。',2,'上'],
-    ['ejm4','小二下','108課綱：1000以內的數、平分與分數啟蒙','三位數加減、公分與公尺換算、年月日與單位分數認識','【版本差異】康軒下學期含「重量」與「分類統計」；南一先複習「乘法(三)」與「用錢」；翰林將「平面圖形」提前至下學期第3單元。',2,'下'],
-    ['ejm5','小三上','108課綱：10000以內的數、角、圓與除法基礎','四位數加減、公升與毫升、一位數乘除與分數概念','【版本差異】康軒上學期即教「面積」與「公斤與公克」；南一與翰林上學期教「毫米」與「圓」，將面積與公斤公克安排於下學期。',3,'上'],
-    ['ejm6','小三下','108課綱：同分母分數加減、一位小數與兩步驟應用','分數加減、除法直式、一位小數與時間計算','【版本差異】康軒下學期含「尋找規律」與「統計表」；南一將「找規律」放在上學期，下學期著重「公升毫升」與「面積」。',3,'下'],
-    ['ejm7','小四上','108課綱：一億以內的數、角度與整數四則運算','大數讀寫、量角器畫角、公里換算、三角形分類與四則順序','【版本差異】南一上學期獨立出「數量關係」單元；康軒與翰林則將整數四則與小數、分數緊密串聯，公里單元康軒在第五單元、翰林在第九單元。',4,'上'],
-    ['ejm8','小四下','108課綱：概數（四捨五入）、等值分數與立方公分','統計長條圖、四邊形性質、周長面積、小數乘整數與體積單位','【版本差異】康軒下學期首單元為「多位數的乘與除」；南一與翰林首單元即切入「統計圖表」與「分數的加減和整數倍」。',4,'下'],
-    ['ejm9','小五上','108課綱：因數倍數、通分異分母分數加減與多邊形面積','最大公因數與最小公倍數基礎、線對稱圖形、平行四邊形/三角形/梯形面積','【版本差異】翰林上學期首單元為「折線圖」，並於末單元提前引入「扇形」；康軒與南一則將折線圖／扇形安排於下學期。',5,'上'],
-    ['ejm10','小五下','108課綱：體積與容積、分數與小數乘法、比率與百分率','長方體/正方體體積與表面積、比率百分率（打折/濃度）與大單位換算','【版本差異】南一下學期納入「柱體、錐體和球」與「怎樣列式（未知數）」；康軒與翰林將「表面積」與「時間的計算」並列下學期重點。',5,'下'],
-    ['ejm11','小六上','108課綱：質因數分解、分數與小數除法、比與比值、圓周長與圓面積','短除法求GCD/LCM、比與比值、圓與扇形周長面積、速率與比例尺','【版本差異】翰林上學期即納入「等量公理」與「縮放圖與比例尺」；南一將「放大圖、縮圖和比例尺」置於下學期；康軒上學期已完整涵蓋速率與比例尺。',6,'上'],
-    ['ejm12','小六下','108課綱：基準量與比較量、柱體體積表面積、怎樣解題與圓形圖','分數小數四則混合、雞兔/年齡/追趕問題、圓形百分圖繪製','【版本差異】南一下學期首單元強調「四則混合運算」並補齊比例尺；康軒與翰林著重「速率的應用」與「基準量、比較量」應用題。',6,'下'],
-    ['ejm13','國一上','108課綱：正負數與數線、指數律、科學記號與一元一次方程式','絕對值、整數四則、標準分解式、分數運算與一元一次方程式應用','【版本差異】三版本核心單元一致，南一第2章標題為「標準分解式與分數運算」，特別強化質因數分解與短除法銜接；康軒與翰林將指數與科學記號置於第1章末。',7,'上'],
-    ['ejm14','國一下','108課綱：二元一次聯立方程式、直角坐標、比例與一元一次不等式','代入/加減消去法、二元一次方程式圖形、比與正反比、統計圖表與線對稱','【版本差異】108課綱將「三視圖與線對稱」移至國一下；南一與康軒將統計與資料分析置於末章，翰林則緊接比例之後探討不等式與圖形。',7,'下'],
-    ['ejm15','國二上','108課綱：乘法公式、多項式、平方根與畢氏定理、因式分解、一元二次方程式','(a±b)² 與平方差、根式化簡、十字交乘法、配方法與公式解','【版本差異】三版本架構高度一致，但在「統計資料處理（次數分配與累積相對次數）」章節位置略有不同，康軒與翰林置於第5章末。',8,'上'],
-    ['ejm16','國二下','108課綱：等差數列與級數、等比數列、線型函數、三角形與平行四邊形','108課綱新增「等比數列」於國中；尺規作圖、三角形全等(SSS/SAS/ASA/AAS/RHS)與平行四邊形性質','【版本差異】各版本在「線型函數」與「幾何尺規作圖」的編排順序略有微調，翰林將函數與數列緊密銜接。',8,'下'],
-    ['ejm17','國三上','108課綱：相似形、圓的性質（圓心角/圓周角/切線）與幾何證明（三心）','AA/SAS/SSS相似、平行線截比例線段、外心/內心/重心性質與代數證明','【版本差異】108課綱刪除弦切角、圓內外角與切割線定理，三版本皆聚焦圓心角、圓周角與切線垂直半徑；三心證明順序三版本略有差異。',9,'上'],
-    ['ejm18','國三下','108課綱：二次函數圖形與配方法、立體圖形（角柱/圓柱/角錐/圓錐）與統計機率','二次函數頂點與平移、四分位數與盒狀圖、古典機率與樹狀圖','【版本差異】康軒、南一、翰林皆於國三下完成二次函數與機率統計總整理，作為會考前最後衝刺章節。',9,'下']
-  ];
-  ejMath.forEach(r=>{
-    if(!KB.some(k=>k.id===r[0])){
-      KB.push({id:r[0], s:'math', cat:r[1], t:r[2], d:r[3], x:r[4], lv:'AB', gr:r[5], sem:r[6]});
-    }
-  });
-
-  // 高中數學：依 108 課綱 6 份版本對照表（龍騰／翰林／南一）建立版本差分課程與知識點
-  const hsDiffCourses = [
-    ['高一上數學(龍騰)',10,'上','龍騰',['1. 實數、絕對值與指對數','2. 直線與圓','3. 多項式函數（龍騰版編排）']],
-    ['高一上數學(翰林)',10,'上','翰林',['1. 數與式、常用對數','2. 直線與圓','3. 多項式函數（翰林版編排）']],
-    ['高一上數學(南一)',10,'上','南一',['1. 數與式、指對數','2. 多項式函數','3. 直線與圓（南一版先教多項式）']],
-    ['高一下數學(龍騰)',10,'下','龍騰',['1. 數列與級數','2. 一維與二維數據分析','3. 排列組合與機率','4. 三角比']],
-    ['高一下數學(翰林)',10,'下','翰林',['1. 數列與級數','2. 排列、組合與機率','3. 數據分析','4. 三角比（翰林先排組後統計）']],
-    ['高一下數學(南一)',10,'下','南一',['1. 數列與級數','2. 數據分析','3. 排列組合與機率','4. 三角比']],
-    ['高二上數A(龍騰)',11,'上','龍騰',['1. 三角函數（弧度、和差角、疊合）','2. 指數與對數函數','3. 平面向量']],
-    ['高二上數A(翰林)',11,'上','翰林',['1. 三角函數','2. 指數與對數函數','3. 平面向量（翰林版編排）']],
-    ['高二上數A(南一)',11,'上','南一',['1. 三角函數','2. 指數與對數函數','3. 平面向量（南一版編排）']],
-    ['高二下數A(龍騰)',11,'下','龍騰',['1. 空間向量','2. 空間中的平面與直線','3. 條件機率與貝氏定理','4. 矩陣']],
-    ['高二下數A(翰林)',11,'下','翰林',['1. 空間向量','2. 空間中的平面與直線','3. 機率（獨立/貝氏）','4. 矩陣']],
-    ['高二下數A(南一)',11,'下','南一',['1. 空間向量','2. 空間中的平面與直線','3. 條件機率與貝氏定理','4. 矩陣']],
-    ['高二上數B(龍騰)',11,'上','龍騰',['1. 三角函數與週期現象','2. 指數與對數函數（含連續複利）','3. 平面向量']],
-    ['高二上數B(翰林)',11,'上','翰林',['1. 三角函數（週期與單點透視）','2. 指數與對數函數','3. 平面向量']],
-    ['高二下數B(龍騰)',11,'下','龍騰',['1. 空間概念、經緯度與圓錐截痕','2. 條件機率與貝氏定理','3. 矩陣與資料處理']],
-    ['高二下數B(翰林)',11,'下','翰林',['1. 空間概念與球面經緯度','2. 機率','3. 矩陣與轉移矩陣']],
-    ['高三上數甲(龍騰)',12,'上','龍騰',['1. 極限與函數','2. 微分與導數應用','3. 積分與旋轉體體積']],
-    ['高三上數甲(翰林)',12,'上','翰林',['1. 數列極限與函數連續','2. 微分','3. 積分（翰林版編排）']],
-    ['高三下數甲(龍騰)',12,'下','龍騰',['1. 隨機變數與機率分布','2. 複數與多項式方程式','3. 二次曲線（拋物/橢圓/雙曲）']],
-    ['高三下數甲(翰林)',12,'下','翰林',['1. 機率分布（二項/幾何）','2. 複數平面與棣美弗定理','3. 二次曲線']],
-    ['高三上數乙(龍騰)',12,'上','龍騰',['1. 極限與函數','2. 多項式微積分與應用','3. 機率分布與線性規劃']],
-    ['高三下數乙(龍騰)',12,'下','龍騰',['1. 線性規劃與最佳化','2. 複數與多項式','3. 機率統計綜合應用']]
-  ];
-
-  hsDiffCourses.forEach(([name, gr, sem, pub, pts])=>{
-    if(typeof AVAIL!=='undefined' && !AVAIL.math.includes(name)) AVAIL.math.push(name);
-    if(typeof MATH_GR_MAP!=='undefined') MATH_GR_MAP[name] = gr;
-    if(typeof MATH_SEM_MAP!=='undefined') MATH_SEM_MAP[name] = sem;
-    if(typeof MATH_PUB_MAP!=='undefined') MATH_PUB_MAP[name] = pub;
-    if(typeof COURSE_POINTS!=='undefined') COURSE_POINTS['math:'+name] = pts;
-    const kid = 'hsdiff_' + name.replace(/[^\w\u4e00-\u9fa5]/g,'');
-    if(!KB.some(k=>k.id===kid)){
-      KB.push({
-        id: kid, s: 'math', cat: name, t: name + '・108課綱版本章節對照',
-        d: pts.join(' ｜ '),
-        x: '依據 108 課綱高中數學版本對照表整理。本課程針對 ' + pub + ' 版章節順序與教學重點進行差分編排，方便同學對照學校進度複習。',
-        lv: name.includes('數B')?'B':(name.includes('數甲')?'J':(name.includes('數乙')?'Y':'A')),
-        gr: gr, sem: sem, pub: pub
-      });
-    }
-  });
-  // Ensure stageBucket recognizes new HS version courses as '高中'
-  if(typeof window.stageBucket==='function'){
-    const _origBucket = window.stageBucket;
-    window.stageBucket = function(g){
-      if(/^高[一二三]/.test(String(g||''))) return '高中';
-      return _origBucket.apply(this, arguments);
-    };
-  }
-})();
-
-/* ============================================================================
-   6. 選課網頁：保留搜尋欄，以下全面重新設計與排版
-   ============================================================================ */
-let hallPubFilter = '全部', hallOnlyEnrolled = false;
-window.setHallPub = function(p){ hallPubFilter = p; renderCourseHall(); };
-window.toggleHallEnrolled = function(){ hallOnlyEnrolled = !hallOnlyEnrolled; renderCourseHall(); };
-
-window.renderCourseHall = function(){
-  ensureCourses();
-  if(typeof _cloudCourseCnt!=='undefined' && !_cloudCourseCnt && typeof refreshCloudCourseCounts==='function') refreshCloudCourseCounts();
-  const c = $('v-course'); if(!c) return;
-  const activeStages = STAGES.filter(b=>SUBJS.some(s=>(AVAIL[s]||[]).some(g=>stageBucket(g)===b)));
-  const tabsHtml = ['全部',...activeStages].map(t=>`<button class="tab${hallTab===t?' on':''}" onclick="setHallTab('${t}')">${t==='全部'?'全部階段':STG_IC[t]+' '+t}</button>`).join('');
-  const pubs = ['全部','康軒','南一','翰林','龍騰'];
-  const pubHtml = pubs.map(p=>`<button class="chip${hallPubFilter===p?' on':''}" onclick="setHallPub('${p}')">${p==='全部'?'全部版本':p+'版'}</button>`).join('');
-
-  const q = (hallQ||'').trim().toLowerCase();
-  const showStages = hallTab==='全部' ? activeStages : [hallTab];
-  const sectionsHtml = showStages.map(b=>{
-    const pairs = [];
-    SUBJS.forEach(s=>(AVAIL[s]||[]).forEach(g=>{
-      if(stageBucket(g)!==b) return;
-      const on = st.courses.includes(s+':'+g);
-      if(hallOnlyEnrolled && !on) return;
-      if(hallPubFilter!=='全部' && !String(g).includes(hallPubFilter)) return;
-      if(q){
-        const lb=courseLabel(s,g).toLowerCase(), pts=(COURSE_POINTS[s+':'+g]||[]).join(' ').toLowerCase(), sn=(SUBJ[s]||'').toLowerCase();
-        if(!lb.includes(q)&&!b.toLowerCase().includes(q)&&!pts.includes(q)&&!sn.includes(q)) return;
-      }
-      pairs.push([s,g]);
-    }));
-    if(!pairs.length) return '';
-    const cards = pairs.map(([s,g])=>{
-      const [ic] = SUBJ[s].split(' '), lb = courseLabel(s,g);
-      const on = st.courses.includes(s+':'+g);
-      const pts = (COURSE_POINTS[s+':'+g] || [SUBJ_DESC[s]||'']).slice(0,3);
-      return `<div class="hall-card${on?' on':''}">
-        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
-          <div style="display:flex;align-items:center;gap:8px;min-width:0">
-            <span style="font-size:1.2rem">${ic}</span>
-            <b style="font-size:.92rem;color:#f8fafc;white-space:nowrap;overflow:hidden;text-overflow:ellipsis" title="${esc(lb)}">${esc(lb)}</b>
-          </div>
-          <span class="muted" style="font-size:.72rem;white-space:nowrap">👥 ${courseEnrollCount(s+':'+g)}</span>
-        </div>
-        <ul style="margin:2px 0 4px 16px;padding:0;color:#94a3b8;font-size:.75rem;line-height:1.45;flex:1">${pts.map(pt=>`<li>${esc(pt)}</li>`).join('')}</ul>
-        <div style="display:flex;justify-content:flex-end">
-          <button type="button" class="btn${on?' alt':''}" style="padding:4px 12px;font-size:.78rem;${on?'background:#064e3b;color:#6ee7b7;border:1px solid #10b981':''}" onclick="hallEnroll('${s}','${g}')">${on?'✓ 已選（退選）':'＋ 加選課程'}</button>
-        </div>
-      </div>`;
-    }).join('');
-    return `<div class="hall-sec">
-      <div class="hall-sec-hd">
-        <h4 style="color:#f59e0b;font-size:1.02rem;margin:0">${STG_IC[b]} ${b}課程 <span class="muted" style="font-weight:normal;font-size:.82rem">（共 ${pairs.length} 門）</span></h4>
-      </div>
-      <div class="hall-grid">${cards}</div>
-    </div>`;
-  }).join('');
-
-  c.innerHTML = `
-    <div class="card">
-      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
-        <h3 style="margin:0">🎓 選課大廳</h3>
-        <button class="btn alt" onclick="go('home')">← 返回我的課表</button>
-      </div>
-      <div id="hallSearchWrap" style="position:relative;margin-top:10px">
-        <input class="in" id="hallSearch" autocomplete="off" style="width:100%" value="${esc(hallQ)}" placeholder="🔍 搜尋課程名稱、出版社（康軒／南一／翰林／龍騰）或重點知識" onfocus="openHallDrop()" onclick="openHallDrop()" oninput="setHallQ(this.value)" onkeydown="if(event.key==='Enter'){addHallHist(this.value);const d=$('hallDrop');if(d)d.style.display='none'}">
-        <div id="hallDrop" style="display:none;position:absolute;left:0;right:0;top:100%;margin-top:4px;z-index:25;background:#0f172a;border:1px solid #f59e0b;border-radius:10px;padding:12px;box-shadow:0 10px 28px rgba(0,0,0,.6)"></div>
-      </div>
-    </div>
-    <div class="hall-filter-bar">
-      <div class="tabs" style="margin:0">${tabsHtml}</div>
-      <div class="qchips" style="align-items:center">
-        ${pubHtml}
-        <button class="chip${hallOnlyEnrolled?' on':''}" onclick="toggleHallEnrolled()">✓ 只看已選（${st.courses.length}）</button>
-      </div>
-    </div>
-    <div id="hallBody">${sectionsHtml || '<div class="card muted" style="text-align:center">找不到符合篩選條件的課程，請切換版本或關鍵字試試。</div>'}</div>
-    <div class="cfoot">
-      <span class="muted">目前已選 <b style="color:#34d399">${st.courses.length}</b> 門課程</span>
-      <button class="btn" onclick="go('home')">✅ 完成選課，返回我的課表</button>
-    </div>`;
-};
-})();
-</script>
-
 </body></html>
