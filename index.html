@@ -1,18 +1,17 @@
 <!DOCTYPE html>
 <html lang="zh-TW"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>傻T學習網</title>
-<meta name="description" content="108課綱國小、國中、高中跨學科學習：數學、國文、英文、歷史、地理、公民的知識點、測驗、記憶閃卡與學習日曆。">
+<title>傻T學習網｜108課綱國中小高中全科與大學數理資工學習平台</title>
+<meta name="description" content="免費跨學科自學平台：涵蓋 108 課綱國小、國中、高中全科（數學、國文、英文、自然／理化、物理、化學、生物、地科、歷史、地理、公民，適用會考、學測與分科測驗），以及大學數學（微積分、線性代數、機率統計、離散數學、微分方程）與大學資工／密碼學。">
 <meta name="theme-color" content="#0f172a">
-<meta name="keywords" content="傻T學習網,108課綱,高中數學,高一數學,數A,數B,數甲,數乙,大學數學,微積分,線性代數,英文單字,國文古文,歷史,地理,公民,學測,會考,記憶閃卡">
 <meta name="robots" content="index,follow">
 <meta name="google-site-verification" content="lAyZLeGXJfiHGP_uMFgmJNunWp08ofZblBV6hH8kAOA" />
 <link rel="canonical" href="https://wengchiehyun-cell.github.io/study.github.io/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="傻T學習網｜108課綱跨學科與大學數學學習平台">
-<meta property="og:description" content="免費跨學科學習網：涵蓋國小、國中、高中（數學、國文、英文單字、歷史、地理、公民）與大學數學六大領域，提供知識點整理、間隔複習閃卡、模擬測驗與學習日曆。">
+<meta property="og:title" content="傻T學習網｜108課綱國中小高中全科與大學數理資工學習平台">
+<meta property="og:description" content="涵蓋 108 課綱國小、國中、高中全科（會考／學測／分科測驗）與大學數學、資工／密碼學延伸課程，提供知識點整理、間隔複習閃卡、模擬測驗與學習日曆，支援雲端跨裝置同步。">
 <meta property="og:url" content="https://wengchiehyun-cell.github.io/study.github.io/">
 <meta property="og:locale" content="zh_TW">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"傻T學習網","url":"https://wengchiehyun-cell.github.io/study.github.io/","description":"108課綱國小、國中、高中跨學科與大學數學六大領域免費學習平台"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"傻T學習網","url":"https://wengchiehyun-cell.github.io/study.github.io/","description":"108課綱國小、國中、高中全科（適用會考、學測、分科測驗）與大學數學、資工／密碼學延伸課程免費學習平台"}</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🎓%3C/text%3E%3C/svg%3E">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https://*.supabase.co wss://*.supabase.co; object-src 'none'; base-uri 'self'; form-action 'self'">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css" crossorigin="anonymous">
@@ -210,13 +209,59 @@ body.pdf-hl-mode{cursor:text}
 .dev-utbl th{background:#0f172a;color:#f59e0b;font-weight:bold;white-space:nowrap;position:sticky;top:0;z-index:2}
 .dev-utbl tr:nth-child(even){background:rgba(15,23,42,.45)}
 .dev-utbl tr:hover{background:#1e293b}
-.hall-filter-bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;background:#1e293b;border:1px solid #334155;border-radius:10px;padding:10px 12px;margin-bottom:12px}
-.hall-sec{background:#1e293b;border:1px solid #334155;border-radius:12px;padding:14px;margin-bottom:14px}
-.hall-sec-hd{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;padding-bottom:8px;margin-bottom:10px;border-bottom:1px solid #334155}
-.hall-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px}
+.hall-stage-bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;background:#1e293b;border:1px solid #334155;border-radius:12px;padding:10px 14px;margin-bottom:12px}
+.hall-stage-tabs{display:flex;gap:6px;flex-wrap:wrap}
+.hall-stab{background:#0f172a;border:1px solid #334155;color:#cbd5e1;padding:6px 13px;border-radius:8px;cursor:pointer;font-weight:bold;font-size:.84rem;display:inline-flex;align-items:center;gap:5px;transition:.15s}
+.hall-stab:hover{border-color:#f59e0b;color:#f8fafc}
+.hall-stab.on{background:#f59e0b;border-color:#f59e0b;color:#0f172a}
+.hall-stab .hs-cnt{font-size:.72rem;opacity:.8;font-weight:normal}
+.hall-layout{display:grid;grid-template-columns:230px minmax(0,1fr);gap:14px;align-items:start;padding-bottom:72px}
+.hall-rail{position:sticky;top:10px;display:flex;flex-direction:column;gap:10px}
+.hall-rail-box{background:#1e293b;border:1px solid #334155;border-radius:12px;padding:12px}
+.hall-rail-title{font-size:.8rem;font-weight:bold;color:#94a3b8;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center}
+.hall-nav-list{display:flex;flex-direction:column;gap:4px}
+.hall-nav-btn{width:100%;display:flex;align-items:center;justify-content:space-between;gap:6px;background:transparent;border:1px solid transparent;color:#cbd5e1;padding:7px 10px;border-radius:8px;cursor:pointer;font-size:.84rem;text-align:left;transition:.15s}
+.hall-nav-btn:hover{background:#0f172a;border-color:#475569;color:#f8fafc}
+.hall-nav-btn.on{background:#0f172a;border-color:#f59e0b;color:#f59e0b;font-weight:bold}
+.hall-nav-badge{font-size:.7rem;padding:1px 6px;border-radius:999px;background:#0f172a;border:1px solid #334155;color:#94a3b8}
+.hall-nav-badge.enr{background:#064e3b;border-color:#10b981;color:#6ee7b7}
+.hall-cart-list{display:flex;flex-wrap:wrap;gap:5px;max-height:175px;overflow-y:auto;margin:8px 0 10px}
+.hall-cart-chip{display:inline-flex;align-items:center;gap:4px;background:#06281e;border:1px solid #10b98166;color:#a7f3d0;border-radius:6px;padding:3px 7px;font-size:.73rem;max-width:100%}
+.hall-cart-chip span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:155px}
+.hall-cart-chip button{background:none;border:0;color:#fca5a5;cursor:pointer;font-size:.76rem;padding:0 2px;line-height:1}
+.hall-main{display:flex;flex-direction:column;gap:12px;min-width:0}
+.hall-subj-block{background:#1e293b;border:1px solid #334155;border-radius:12px;overflow:hidden}
+.hall-subj-hd{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;padding:11px 14px;background:rgba(15,23,42,.55);border-bottom:1px solid #334155;cursor:pointer;user-select:none}
+.hall-subj-hd:hover{background:rgba(15,23,42,.85)}
+.hall-subj-body{padding:10px 14px 14px}
+.hall-book-list{display:flex;flex-direction:column;gap:8px}
+.hall-book-row{background:#0f172a;border:1px solid #334155;border-radius:10px;padding:10px 12px;transition:.15s}
+.hall-book-row.has-on{border-color:#10b98188;background:linear-gradient(90deg,rgba(6,78,59,.28),#0f172a 55%)}
+.hall-book-top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.hall-book-info{flex:1 1 220px;min-width:0}
+.hall-book-ti{font-weight:bold;font-size:.93rem;color:#f8fafc;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.hall-book-sub{font-size:.76rem;color:#94a3b8;margin-top:3px;line-height:1.45;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hall-pub-row{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.hall-pub-btn{background:#1e293b;border:1px solid #475569;color:#e2e8f0;border-radius:8px;padding:5px 10px;font-size:.78rem;cursor:pointer;display:inline-flex;align-items:center;gap:4px;transition:.15s;white-space:nowrap}
+.hall-pub-btn:hover{border-color:#f59e0b;color:#fbbf24}
+.hall-pub-btn.on{background:#064e3b;border-color:#10b981;color:#6ee7b7;font-weight:bold}
+.hall-pub-btn small{font-size:.68rem;opacity:.75;font-weight:normal}
+.hall-ch-prev{margin-top:8px;padding-top:8px;border-top:1px dashed #334155;display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:8px}
+.hall-ch-col{background:#1e293b;border:1px solid #334155;border-radius:8px;padding:8px 10px;font-size:.75rem;color:#cbd5e1;line-height:1.5}
+.hall-ch-col b{display:block;color:#38bdf8;margin-bottom:3px;font-size:.78rem}
+.hall-flat-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
 .hall-card{background:#0f172a;border:1px solid #334155;border-radius:10px;padding:12px;display:flex;flex-direction:column;gap:6px;transition:.15s}
 .hall-card:hover{border-color:#f59e0b}
 .hall-card.on{border-color:#10b981;background:#06281e}
+.hall-mob-cart{display:none}
+@media(max-width:860px){
+  .hall-layout{grid-template-columns:1fr;gap:10px}
+  .hall-rail{position:static}
+  .hall-nav-list{flex-direction:row;overflow-x:auto;padding-bottom:4px;gap:6px}
+  .hall-nav-btn{width:auto;white-space:nowrap;flex:none;border-color:#334155;background:#0f172a}
+  .hall-desk-cart{display:none}
+  .hall-mob-cart{display:block}
+}
 .q-preset-bar{background:#0f172a;border:1px solid #334155;border-radius:8px;padding:10px 12px;margin-bottom:12px}
 .q-preset-item{display:inline-flex;align-items:center;gap:6px;background:#1e293b;border:1px solid #475569;border-radius:999px;padding:4px 10px;font-size:.8rem;margin:3px 4px 3px 0}
 
@@ -229,46 +274,63 @@ body.pdf-hl-mode{cursor:text}
 <form id="fl" onsubmit="doLogin(event)" style="display:flex;flex-direction:column;gap:8px">
 <input class="in" id="lu" placeholder="帳號（或已綁定的 Email）" autocomplete="username" required><input class="in" id="lp" type="password" placeholder="密碼" autocomplete="current-password" required><button class="btn">登入</button><a href="#" id="fpl" style="display:none;text-align:center;font-size:.82rem;margin-top:8px">忘記密碼？</a></form>
 <form id="fr" onsubmit="doReg(event)" style="display:none;flex-direction:column;gap:8px">
-<input class="in" id="ru" placeholder="帳號（2–20 字：中英文、數字、_ . -）" autocomplete="username" maxlength="20" required><input class="in" id="rn" placeholder="暱稱（最多 12 字）" maxlength="12" required><input class="in" id="re" type="email" placeholder="Email（選填，僅用來找回密碼）" autocomplete="email"><div class="av" id="ravs"></div>
-<div class="muted" style="font-size:.8rem">🎓 學習設定（填寫出生年月日將自動計算年齡與程度，仍可自行修改）</div><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><label class="muted" style="font-size:.8rem;white-space:nowrap">出生年月日：</label><input class="in" id="rbd" type="date" onchange="bdayAuto('r')" style="flex:1;min-width:150px"><input type="hidden" id="ra"></div><div class="muted" id="rAgeTxt" style="font-size:.78rem"></div><select class="in" id="rs" onchange="pfSync('r')" style="width:100%"><option value="">學習階段（選填生日將自動帶入）</option><option>國小</option><option>國中</option><option>高中</option><option value="大學">大學（非108課綱範圍）</option><option value="不分類">不分類（顯示全部）</option></select><select class="in" id="rgd" style="display:none"></select><select class="in" id="rg" style="display:none"><option value="">請選擇類組</option><option value="一類">第一類組（文法商）</option><option value="二類">第二類組（理工）</option><option value="三類">第三類組（醫農生）</option><option value="未分組">尚未分組（高一）</option></select>
-<input class="in" id="rp" type="password" placeholder="密碼（至少 8 個字元，請勿使用銀行或 Email 常用密碼）" autocomplete="new-password" required><input class="in" id="rp2" type="password" placeholder="再輸入一次密碼" autocomplete="new-password" required><div class="muted" style="font-size:.74rem;color:#fbbf24;margin:-4px 0 2px">⚠️ 密碼以雜湊儲存，但請勿與銀行、Email 或社群網站共用相同密碼。</div><label class="muted" style="display:flex;gap:8px;align-items:flex-start;font-size:.78rem;line-height:1.55"><input type="checkbox" id="rc" required style="margin-top:3px"><span>我已閱讀並同意：<br>• <b>蒐集資料：</b>帳號、暱稱、學習階段／年級、學習進度與基本操作紀錄。<br>• <b>使用用途：</b>僅供學習功能、服務改善與客服處理，絕不出售給第三方。<br>• <b>未成年與權利：</b>未滿 18 歲請經家長／監護人同意；可隨時匯出備份或刪除帳號。</span></label><button class="btn">完成註冊</button></form>
-<details style="margin:2px 0"><summary style="font-size:.78rem">ℹ️ 訪客／本機帳號／雲端帳號差異對照</summary><table style="width:100%;border-collapse:collapse;font-size:.74rem;margin-top:6px;color:#cbd5e1"><tr style="border-bottom:1px solid #334155"><th style="text-align:left;padding:3px">身分</th><th style="text-align:left;padding:3px">進度保存</th><th style="text-align:left;padding:3px">討論社群發言</th></tr><tr style="border-bottom:1px solid #1e293b"><td style="padding:3px">訪客體驗</td><td style="padding:3px">僅暫存於目前瀏覽器</td><td style="padding:3px">僅瀏覽，不可發言</td></tr><tr style="border-bottom:1px solid #1e293b"><td style="padding:3px">本機帳號</td><td style="padding:3px">目前裝置（建議定期備份）</td><td style="padding:3px">本機紀錄</td></tr><tr><td style="padding:3px">雲端帳號</td><td style="padding:3px">跨裝置自動同步</td><td style="padding:3px">可公開討論與聯絡客服</td></tr></table></details>
+<input class="in" id="ru" placeholder="帳號（2–20 字：中英文、數字、_ . -）" autocomplete="username" maxlength="20" required><input class="in" id="rn" placeholder="暱稱（最多 12 字）" maxlength="12" required><input class="in" id="re" type="email" placeholder="Email（選填｜忘記密碼自助重設用）" autocomplete="email"><div class="muted" style="font-size:.74rem;margin:-4px 0 2px;line-height:1.45">💡 填寫 Email 後可用 Email 登入並透過「忘記密碼」自助重設；<b>若不填寫 Email，忘記密碼時將無法自助找回</b>，需透過線上客服由管理員人工協助。</div><div class="av" id="ravs"></div>
+<div class="muted" style="font-size:.8rem">🎓 學習設定（出生年月日為選填，填寫將自動計算年齡與學習階段並提供生日禮金，仍可自行修改）</div><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><label class="muted" style="font-size:.8rem;white-space:nowrap">出生年月日（選填）：</label><input class="in" id="rbd" type="date" onchange="bdayAuto('r')" style="flex:1;min-width:150px"><input type="hidden" id="ra"></div><div class="muted" id="rAgeTxt" style="font-size:.78rem"></div><select class="in" id="rs" onchange="pfSync('r')" style="width:100%"><option value="">學習階段（選填生日將自動帶入）</option><option>國小</option><option>國中</option><option>高中</option><option value="大學">大學（非108課綱範圍）</option><option value="不分類">不分類（顯示全部）</option></select><select class="in" id="rgd" style="display:none"></select><select class="in" id="rg" style="display:none"><option value="">請選擇類組</option><option value="一類">第一類組（文法商）</option><option value="二類">第二類組（理工）</option><option value="三類">第三類組（醫農生）</option><option value="未分組">尚未分組（高一）</option></select>
+<input class="in" id="rp" type="password" placeholder="密碼（至少 8 個字元，請勿使用銀行或 Email 常用密碼）" autocomplete="new-password" required><input class="in" id="rp2" type="password" placeholder="再輸入一次密碼" autocomplete="new-password" required><div class="muted" style="font-size:.74rem;color:#fbbf24;margin:-4px 0 2px">⚠️ 密碼由雲端伺服器安全加密保管，仍請勿與銀行、Email 或社群網站共用相同密碼。</div>
+<div class="box" style="margin:2px 0;padding:8px 10px;border-color:#475569;display:flex;flex-direction:column;gap:7px">
+  <label class="muted" style="display:flex;gap:8px;align-items:flex-start;font-size:.78rem;line-height:1.5;cursor:pointer;color:#e2e8f0"><input type="checkbox" id="rc" required style="margin-top:3px;flex:none"><span>我已詳細閱讀並同意 <a href="privacy.html" target="_blank" rel="noopener" style="color:#38bdf8;text-decoration:underline">《隱私權政策與服務條款》</a>（蒐集帳號、暱稱、選填之出生年月日、學習階段與學習進度，僅供雲端同步、學習功能與客服處理，絕不出售給第三方）。</span></label>
+  <label class="muted" style="display:flex;gap:8px;align-items:flex-start;font-size:.78rem;line-height:1.5;cursor:pointer;color:#e2e8f0"><input type="checkbox" id="rcAge" required style="margin-top:3px;flex:none"><span>若我未滿 18 歲，已事先請家長或法定代理人詳閱 <a href="privacy.html#minors" target="_blank" rel="noopener" style="color:#38bdf8;text-decoration:underline">未成年人保護條款</a> 並同意註冊使用；我了解可隨時於設定匯出備份或永久刪除帳號與雲端資料。</span></label>
+</div><button class="btn">完成註冊</button></form>
+<details style="margin:2px 0"><summary style="font-size:.78rem">ℹ️ 訪客／雲端帳號差異對照</summary><table style="width:100%;border-collapse:collapse;font-size:.74rem;margin-top:6px;color:#cbd5e1"><tr style="border-bottom:1px solid #334155"><th style="text-align:left;padding:4px 3px">身分</th><th style="text-align:left;padding:4px 3px">進度保存</th><th style="text-align:left;padding:4px 3px">社群與同步</th></tr><tr style="border-bottom:1px solid #1e293b"><td style="padding:4px 3px">訪客體驗</td><td style="padding:4px 3px">僅暫存於目前瀏覽器（換裝置不會同步）</td><td style="padding:4px 3px">僅瀏覽大廳，不可發言</td></tr><tr><td style="padding:4px 3px">雲端帳號</td><td style="padding:4px 3px">雲端自動保存，跨裝置登入即同步</td><td style="padding:4px 3px">可公開討論、聯絡客服、領取獎勵金幣</td></tr></table></details>
 <div class="muted" id="authMsg" style="text-align:center"></div>
 </div></div>
 
 <div id="app">
-<div id="storeWarn" style="display:none;background:#7f1d1d;color:#fff;padding:6px 12px;font-size:.82rem;text-align:center">⚠️ 此瀏覽器無法儲存資料（可能是無痕模式或內嵌瀏覽器），關閉頁面後進度會消失。<button class="btn" style="padding:2px 10px;font-size:.76rem;margin-left:8px" onclick="exportData()">📥 立即匯出備份</button></div>
 <nav><div style="display:flex;gap:10px;align-items:center"><button class="btn alt" onclick="side()">☰ 選單</button><b onclick="go('home')">📜 傻T學習網</b></div>
-<div class="badge"><button class="btn" id="devBk" style="display:none;padding:2px 8px" onclick="devBack()">↩ 返回開發者</button> <span class="coin-pill" style="cursor:pointer" onclick="go('shop')" title="點擊前往商店">🪙 <b id="navCoins">0</b></span><span id="who" style="display:inline-flex;align-items:center;gap:5px;vertical-align:middle"></span> <button class="btn" id="loBtn" style="padding:2px 8px;background:#ef4444;color:#fff" onclick="logout()">登出</button></div></nav>
+<div class="badge" id="navBadge"><span class="coin-pill" style="cursor:pointer" onclick="go('shop')" title="點擊前往商店">🪙 <b id="navCoins">0</b></span><span id="who" style="display:inline-flex;align-items:center;gap:5px;vertical-align:middle"></span> <button class="btn" id="loBtn" style="padding:2px 8px;background:#ef4444;color:#fff" onclick="logout()">登出</button></div></nav>
 <div class="views">
 
 <div class="view" id="v-home">
-<div class="card" style="text-align:center"><h2 style="margin-bottom:6px">歡迎來到 <span style="color:#f59e0b">傻T學習網</span></h2>
-<div class="muted" id="homeSub">尚未選擇課程</div>
-<div class="muted" style="margin-top:6px">已掌握 <b id="sM" style="color:#34d399">0</b>　今日建議 <b id="sD" style="color:#38bdf8">0</b> 張（共 <b id="sR" style="color:#cbd5e1">0</b> 張待複習）<span id="sDoneTag"></span></div>
+<div class="card" style="text-align:center"><h2 style="margin-bottom:4px">歡迎來到 <span style="color:#f59e0b">傻T學習網</span></h2>
+<div class="muted" style="font-size:.8rem;margin-bottom:8px">涵蓋 108 課綱國小、國中、高中全科（會考／學測／分科測驗）與大學數學、資工／密碼學延伸課程</div>
+<div class="muted" id="homeSub">尚未選擇課程　<button class="btn" style="padding:4px 12px;font-size:.8rem;margin-left:4px" onclick="go('course')">🎓 立即選課</button></div>
+<div class="muted" style="margin-top:8px">已掌握 <b id="sM" style="color:#34d399">0</b>　今日建議 <b id="sD" style="color:#38bdf8">0</b> 張（共 <b id="sR" style="color:#cbd5e1">0</b> 張待複習）<span id="sDoneTag"></span></div>
 <div class="muted" style="margin-top:4px" id="sWeek"></div></div>
 <div id="emTipBox"></div>
-<div class="card" id="jCard" style="border-color:#f59e0b;padding:8px 12px;margin:8px 0"><div style="display:flex;gap:8px;align-items:center;font-size:.85rem"><span>🤣</span><span id="jQ" style="flex:1;min-width:0"></span><button class="btn alt" id="jB" style="padding:2px 10px;font-size:.78rem;flex:none" onclick="jShow()">看冷笑話答案</button></div><div id="jA" class="muted" style="font-size:.85rem;margin-top:4px;display:none"></div><span id="jS" style="display:none"></span></div>
 <div class="portal">
+<div onclick="go('course')"><i>🎓</i>選課大廳</div>
 <div onclick="go('quiz')"><i>🧠</i>測驗閃卡</div>
-<div onclick="go('chat')"><i>💬</i>社群</div><div onclick="go('shop')"><i>🛒</i>商店</div></div>
-<div style="display:flex;justify-content:space-between;align-items:center;margin:14px 0 6px;gap:8px;flex-wrap:wrap"><b style="color:#f59e0b;font-size:1rem">📚 我的課表</b><span class="muted" id="myCourseCnt"></span></div>
+<div onclick="go('chat')"><i>💬</i>討論社群</div>
+<div onclick="go('shop')"><i>🛒</i>頭像商店</div></div>
+<div style="display:flex;justify-content:space-between;align-items:center;margin:14px 0 8px;gap:8px;flex-wrap:wrap">
+  <div style="display:flex;align-items:center;gap:8px"><b style="color:#f59e0b;font-size:1.02rem">📚 我的課表</b><span class="muted" id="myCourseCnt"></span></div>
+  <button class="btn" style="padding:5px 12px;font-size:.8rem" onclick="go('course')">🎓 加退選課程</button>
+</div>
 <div id="subjPortal"></div>
+<div class="card" id="jCard" style="border-color:#f59e0b66;padding:10px 14px;margin:12px 0"><div style="display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap;font-size:.85rem"><div style="display:flex;gap:8px;align-items:center;flex:1;min-width:200px"><span>🤣</span><span id="jQ"></span></div><button class="btn alt" id="jB" style="padding:3px 10px;font-size:.78rem;flex:none" onclick="jShow()">看解答</button></div><div id="jA" class="muted" style="font-size:.85rem;margin-top:6px;padding-top:6px;border-top:1px dashed #334155;display:none"></div><span id="jS" style="display:none"></span></div>
 <div id="homeNewsBox" style="margin-top:12px"></div>
-<div class="muted" style="text-align:center;margin-top:8px">想超前學習或回頭複習？可隨時打開左上角「☰ 選單 › 🎓 選課大廳」加退選課程</div>
-<div class="box" style="margin-top:12px;border-color:#f59e0b;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"><span class="muted" style="color:#cbd5e1;font-size:.8rem">💾 <b>本機儲存提醒：</b>未登入雲端時，進度僅存在目前瀏覽器／裝置，清除瀏覽資料或換裝置可能會遺失，建議定期備份。</span><span style="display:flex;gap:6px;flex-wrap:wrap"><button class="btn alt" style="padding:3px 10px;font-size:.78rem" onclick="exportData()">📥 立即備份</button><button class="btn alt" style="padding:3px 10px;font-size:.78rem" onclick="openSet();setTab('sec')">📤 還原／設定</button></span></div>
+<div class="box" id="localSaveTip" style="display:none;margin-top:12px;border-color:#f59e0b;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"><span class="muted" style="color:#cbd5e1;font-size:.8rem">💾 <b>訪客模式提醒：</b>目前未登入雲端帳號，學習紀錄僅暫存於這台裝置的瀏覽器。註冊／登入雲端帳號即可自動跨裝置同步，或隨時匯出備份。</span><span style="display:flex;gap:6px;flex-wrap:wrap"><button class="btn" style="padding:3px 10px;font-size:.78rem" onclick="logoutNow('r')">☁️ 免費註冊同步</button><button class="btn alt" style="padding:3px 10px;font-size:.78rem" onclick="exportData()">📥 匯出備份</button></span></div>
 <div class="card" style="margin-top:12px;padding:14px 16px;border-color:#334155">
-  <div style="font-size:.84rem;color:#cbd5e1;line-height:1.65">🤖 <b>網站建置聲明：</b>本網站（傻T學習網）之介面、互動功能與教材整理係利用 <b>AI 輔助生成與建置</b>，內容僅供學習參考；如有疏漏歡迎透過「討論社群 → 意見回饋」回報修正。</div>
-  <details style="margin-top:8px"><summary>📚 參考資料與引用網站</summary>
-    <ul style="margin:8px 0 2px 18px;font-size:.82rem;line-height:1.85;color:#cbd5e1">
+  <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap">
+    <div style="font-size:.84rem;color:#cbd5e1;line-height:1.65;flex:1;min-width:240px">🤖 <b>網站建置聲明：</b>本網站（傻T學習網）之介面、互動功能與教材整理係利用 <b>AI 輔助生成與建置</b>，內容僅供學習參考；各知識點皆附有「🚩 回報此處有誤」按鈕，發現任何疏漏歡迎隨時協助指正。</div>
+    <button type="button" class="btn alt" style="padding:5px 12px;font-size:.78rem;flex:none" onclick="reportContentError('網站通用','一般內容錯誤或建議')">🚩 內容錯誤回報</button>
+  </div>
+  <details style="margin-top:10px"><summary>📚 延伸閱讀與參考網站</summary>
+    <div class="muted" style="margin:6px 0 4px;font-size:.78rem;line-height:1.55">ℹ️ 以下外部連結<b>僅供延伸閱讀與課綱查證</b>；本站所有知識點整理、題庫與互動功能皆為本站自行編寫整理，未直接轉載外部受著作權保護之教材，各外部網站權利均歸原單位所有。</div>
+    <ul style="margin:6px 0 2px 18px;font-size:.82rem;line-height:1.85;color:#cbd5e1">
+      <li>108 課綱各領域課程綱要：<a href="https://www.naer.edu.tw/" target="_blank" rel="noopener" style="color:#38bdf8">國家教育研究院（NAER）</a></li>
       <li>國中小數學各版本章節對照：<a href="https://class.kh.edu.tw/19061/bulletin/msg_view/1083" target="_blank" rel="noopener" style="color:#38bdf8">高雄市教育網・各版本數學章節整理</a></li>
-      <li>大學密碼學課程架構：<a href="https://www.math.thu.edu.tw/front/Laboratory_Intr/AppliedMathemat/cryptography/pages.php?ID=dGh1X21hdGgmY3J5cHRvZ3JhcGh5" target="_blank" rel="noopener" style="color:#38bdf8">東海大學應用數學系・密碼學介紹</a></li>
-      <li>大學密碼學電路與實作：<a href="https://www.youtube.com/playlist?list=PLAQ3fyztk_5S6N8GNaYLt_9NnCSMmU418" target="_blank" rel="noopener" style="color:#38bdf8">PUFacademy 熵碼學院・密碼學的電路實現（YouTube 播放清單）</a></li>
-      <li>大學離散數學（臺大）：<a href="https://www.csie.ntu.edu.tw/~lyuu/dm.html" target="_blank" rel="noopener" style="color:#38bdf8">國立臺灣大學資工系・呂育道教授《離散數學》</a></li>
-      <li>大學離散數學（清大）：<a href="https://ocw.nthu.edu.tw/courses/288" target="_blank" rel="noopener" style="color:#38bdf8">國立清華大學開放式課程・韓永楷教授《離散數學》</a></li>
+      <li>大學密碼學課程架構參考：<a href="https://www.math.thu.edu.tw/front/Laboratory_Intr/AppliedMathemat/cryptography/pages.php?ID=dGh1X21hdGgmY3J5cHRvZ3JhcGh5" target="_blank" rel="noopener" style="color:#38bdf8">東海大學應用數學系・密碼學介紹</a></li>
+      <li>大學密碼學電路延伸閱讀：<a href="https://www.youtube.com/playlist?list=PLAQ3fyztk_5S6N8GNaYLt_9NnCSMmU418" target="_blank" rel="noopener" style="color:#38bdf8">PUFacademy 熵碼學院・密碼學的電路實現（YouTube 播放清單）</a></li>
+      <li>大學離散數學延伸閱讀（臺大）：<a href="https://www.csie.ntu.edu.tw/~lyuu/dm.html" target="_blank" rel="noopener" style="color:#38bdf8">國立臺灣大學資工系・呂育道教授《離散數學》</a></li>
+      <li>大學離散數學延伸閱讀（清大）：<a href="https://ocw.nthu.edu.tw/courses/288" target="_blank" rel="noopener" style="color:#38bdf8">國立清華大學開放式課程・韓永楷教授《離散數學》</a></li>
       <li>歷屆升學試題與法規查詢：<a href="https://www.ceec.edu.tw/" target="_blank" rel="noopener" style="color:#38bdf8">大學入學考試中心（CEEC）</a> ／ <a href="https://law.moj.gov.tw/" target="_blank" rel="noopener" style="color:#38bdf8">全國法規資料庫</a></li>
     </ul>
   </details>
+  <div class="muted" style="margin-top:10px;padding-top:8px;border-top:1px solid #334155;font-size:.76rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px">
+    <span><a href="privacy.html" target="_blank" rel="noopener" style="color:#38bdf8">🔒 隱私權政策與服務條款</a>　｜　<a style="color:#38bdf8;cursor:pointer" onclick="$('mRules').classList.add('on')">📜 社群守則</a>　｜　<a style="color:#38bdf8;cursor:pointer" onclick="guide()">🧭 使用導覽</a></span>
+    <span>傻T學習網</span>
+  </div>
 </div></div>
 
 <div class="view" id="v-course"></div>
@@ -302,18 +364,16 @@ body.pdf-hl-mode{cursor:text}
 <div class="card"><h3 id="selT"></h3><div id="selL"></div>
 <div class="cfg" style="margin:8px 0 0"><input class="in" id="logIn" style="flex:1" placeholder="輸入學習心得…"><button class="btn" onclick="addLog()">➕ 打卡</button></div></div></div>
 
-<div class="view" id="v-chat"><div class="card"><div class="tabs"><button class="tab on" id="ct1" onclick="chatTab('pub')">💬 公開大廳</button><button class="tab" id="ctCal" onclick="chatTab('cal')">📅 學習日曆</button><button class="tab" id="ct2" onclick="chatTab('bot')">🛟 線上客服</button><button class="tab" id="ct4" onclick="chatTab('fb')">📝 意見回饋</button><button class="tab" id="ct3" onclick="chatTab('adm')" style="display:none">🛡️ 管理</button><button class="tab" onclick="guide()">🧭 使用導覽</button></div>
+<div class="view" id="v-chat"><div class="card"><div class="tabs" id="chatTabs"><button class="tab on" id="ct1" onclick="chatTab('pub')">💬 公開大廳</button><button class="tab" id="ctCal" onclick="chatTab('cal')">📅 學習日曆</button><button class="tab" id="ct2" onclick="chatTab('bot')">🛟 線上客服</button><button class="tab" id="ct4" onclick="chatTab('fb')">📝 意見回饋</button><button class="tab" onclick="guide()">🧭 使用導覽</button></div>
 <div class="box" id="gBan" style="border-color:#38bdf8;display:none">目前為訪客瀏覽模式，想一起討論嗎？ <button class="btn" style="padding:3px 10px;margin-left:6px" onclick="logoutNow('l')">登入 / 註冊</button></div>
 <div class="box" id="annBox" style="display:none"></div>
 <div class="muted" id="pubNote"></div>
-<div id="admBox" style="display:none"></div>
 <div id="fbBox" style="display:none"><div class="muted">整體滿意度</div><div id="fbStars" style="font-size:1.7rem;color:#f59e0b;cursor:pointer;margin:4px 0"></div><select class="in" id="fbCat" style="width:100%;margin:8px 0"><option>功能建議</option><option>內容錯誤</option><option>介面問題</option><option>其他</option></select><textarea class="in" id="fbTx" maxlength="500" rows="5" style="width:100%" placeholder="請描述你的想法或遇到的問題（最多 500 字）"></textarea><div class="muted" id="fbMsg" style="margin:6px 0;min-height:1.2em"></div><div class="cfg" style="margin:0"><button class="btn" onclick="fbSend()">送出</button></div></div>
 <div id="calInChat" style="display:none"></div><div id="chatMain"><div class="chatbox" id="chatBox"></div>
 <div class="cfg" style="margin:0"><input class="in" id="chIn" style="flex:1" maxlength="200" placeholder="輸入訊息…" onkeydown="if(event.key=='Enter')sendChat()"><button class="btn" onclick="sendChat()">發送</button></div>
 <div class="muted" style="font-size:.76rem;margin-top:6px">📌 社群守則：友善交流學習問題，請勿張貼個人隱私或廣告。<a style="color:#38bdf8;cursor:pointer;margin-left:6px" onclick="$('mRules').classList.add('on')">查看完整守則</a></div></div></div></div>
 
 <div class="view" id="v-map" style="max-width:none;padding:10px"><div class="cfg" style="margin:0 0 8px"><button class="btn alt" onclick="go('subj','hist')">← 歷史主頁</button></div><div id="map"></div></div>
-<div class="view" id="v-dev"></div>
 <div class="view" id="v-shop"></div>
 <div class="view" id="v-set">
 <div class="tabs" id="setTabs">
@@ -370,7 +430,7 @@ body.pdf-hl-mode{cursor:text}
   </div>
 </div>
 <div class="setPane" data-sp="sec" style="display:none">
-  <div id="pwBox" style="margin-top:0;padding-top:0"><div class="muted">🔑 修改密碼（忘記舊密碼請至「討論社群 → 線上客服」聯絡開發者協助重設）</div>
+  <div id="pwBox" style="margin-top:0;padding-top:0"><div class="muted">🔑 修改密碼（忘記舊密碼：<b>有綁定 Email</b> 請於登入頁按「忘記密碼」自助重設；<b>未綁定 Email</b> 請至「討論社群 → 線上客服」聯絡管理員人工協助重設）</div>
     <input type="text" style="display:none" autocomplete="username"><input type="password" style="display:none" autocomplete="current-password">
     <input class="in" id="pwO" type="password" autocomplete="off" readonly onfocus="this.removeAttribute('readonly')" placeholder="目前密碼" style="width:100%;margin-top:6px">
     <input class="in" id="pwN" type="password" autocomplete="new-password" readonly onfocus="this.removeAttribute('readonly')" placeholder="新密碼（至少 8 個字元）" style="width:100%;margin-top:6px">
@@ -402,19 +462,19 @@ body.pdf-hl-mode{cursor:text}
   </div>
 </div>
 <div id="sideBg" onclick="side()"></div>
-<div id="side"><div class="mi" onclick="go('home');side()">🏠 主控制台</div><div class="mi" onclick="go('course');side()">🎓 選課大廳</div><div class="mi" onclick="go('shop');side()">🛒 商店</div><div class="mi" id="devMi" style="display:none" onclick="go('dev');side()">🛠️ 開發者後台</div>
+<div id="side"><div class="mi" onclick="go('home');side()">🏠 主控制台</div><div class="mi" onclick="go('course');side()">🎓 選課大廳</div><div class="mi" onclick="go('shop');side()">🛒 商店</div>
 <details id="sideCourses" style="margin:0 0 6px;padding:0;background:#1e293b;border:1px solid #334155;border-radius:6px"><summary style="padding:10px 14px;color:#f8fafc;font-size:.85rem;list-style:none;display:flex;justify-content:space-between;align-items:center;cursor:pointer"><span>📚 我的課程</span><span id="sideCourseCnt" class="muted" style="font-size:.75rem">▾</span></summary><div id="sideSubj" style="padding:4px 8px 8px;border-top:1px solid #334155"></div></details>
 <div class="mi" onclick="go('quiz');side()">🧠 測驗閃卡</div>
 <div class="mi" onclick="go('chat');side()">💬 社群</div>
 <div class="mi" onclick="openSet();side()">⚙️ 設定</div></div>
 
 <div class="modal" role="dialog" aria-modal="true" id="mGuide"><div class="mc"><h3 style="color:#f59e0b;margin-bottom:10px">👋 使用導覽</h3>
-<div class="box">• 涵蓋國小、國中、高中（108課綱）與大學延伸課程：數學、國文、英文、歷史、地理、公民（支援「社會全科」整合與分科學習）及大學資工／密碼學<br>• 每個知識點可標記熟練／不熟，並依間隔複習安排「今日到期」<br>• 測驗可自選科目、題型與題數（含單選、多選與填空），也能新增多組混合<br><span id="guideStore">• 資料僅存在本機瀏覽器，請定期備份</span></div>
+<div class="box">• <b>108 課綱全學段：</b>涵蓋國小、國中、高中（會考／學測／分科測驗），包含數學、國文、英文、自然／理化、物理、化學、生物、地科與歷史、地理、公民（可依冊次與出版社版本自由選課）<br>• <b>大學延伸課程：</b>包含大學數學六大領域（微積分、線性代數、機率統計、離散數學、微分方程、基礎與哲學）與大學資工／資安七科（機器學習、網路攻防、密碼學、逆向工程、計算機組織、資料庫系統、計算機網路）<br>• <b>高效複習：</b>每個知識點可標記熟練／不熟並自動安排間隔複習；測驗支援自選科目、題型（單選／多選／填空）與題數<br><span id="guideStore">• <b>雲端自動同步：</b>登入雲端帳號後，課表與學習進度會自動跨裝置同步；訪客模式僅暫存於目前瀏覽器（皆可隨時於「設定 → 安全性」匯出備份）</span></div>
 <div class="muted" style="margin-bottom:8px">互動導覽會帶你實際操作一遍（會真的標記一個知識點、做一次閃卡，之後可自行取消）。</div>
 <button class="btn" style="width:100%;margin-bottom:8px" onclick="startTour()">🚀 帶我實際操作一遍</button>
 <button class="btn alt" style="width:100%" onclick="$('mGuide').classList.remove('on')">略過，我自己看</button></div></div>
 
-<div class="modal" role="dialog" aria-modal="true" id="mTxt"><div class="mc"><div id="txHd"><div class="txr"><h3 id="txT"></h3><span class="txb"><span id="txTg" class="txb"><button class="btn alt tgb" id="tgRd" onclick="txOnly('rd')">🔴 只看紅筆</button><button class="btn alt tgb" id="tgRt" onclick="txOnly('rt')">🔵 只看修辭</button><span id="txSt"></span></span><button class="btn alt" onclick="closeTxt()">✕ 關閉</button></span></div>
+<div class="modal" role="dialog" aria-modal="true" id="mTxt"><div class="mc"><div id="txHd"><div class="txr"><h3 id="txT"></h3><span class="txb"><span id="txTg" class="txb"><button class="btn alt tgb" id="tgRd" onclick="txOnly('rd')">🔴 只看紅筆</button><button class="btn alt tgb" id="tgRt" onclick="txOnly('rt')">🔵 只看修辭</button><span id="txSt"></span></span><button class="btn alt" style="font-size:.76rem;padding:4px 9px" onclick="if(txK)reportContentError(txK.id,txK.t)">🚩 回報有誤</button><button class="btn alt" onclick="closeTxt()">✕ 關閉</button></span></div>
 <div class="box" id="glBar"></div></div>
 <div id="txNav" class="cfg" style="margin:6px 0;align-items:center"></div>
 <div id="txB" style="white-space:pre-line;line-height:2.1;font-family:'Noto Serif TC','Songti TC',serif"></div>
@@ -425,7 +485,7 @@ body.pdf-hl-mode{cursor:text}
   <h3 style="color:#f59e0b;margin-bottom:10px">📜 傻T學習網・完整社群守則</h3>
   <div class="box" style="line-height:1.85;font-size:.88rem">
     <b>1. 友善互助，尊重彼此：</b>本社群為課業討論與學習交流空間，請保持禮貌，禁止人身攻擊、歧視、騷擾或引戰言論。<br>
-    <b>2. 保護個人隱私：</b>嚴禁張貼真實電話、Email、住址、社群帳號、外部不明網址或他人個資，系統將自動攔截違規訊息。<br>
+    <b>2. 保護個人隱私：</b>嚴禁張貼真實電話、Email、住址、社群帳號、外部不明網址或他人個資；系統將於伺服器端自動過濾常見電話、Email 與外部網址等違規格式，並搭配檢舉與管理員審查機制。<br>
     <b>3. 禁止洗版與廣告：</b>請勿連續發送無意義字元、重複洗版、商業推銷或與學習無關之廣告連結。<br>
     <b>4. 學術誠信與版權：</b>歡迎討論解題思路與讀書方法，請勿張貼侵犯著作權之檔案或代寫作業廣告。<br>
     <b>5. 檢舉與管理處置：</b>發現違規內容請點訊息旁的 🚩 檢舉；屢勸不聽者，管理員將視情節予以禁言、停權或刪除帳號。
@@ -1964,7 +2024,8 @@ async function doReg(e){e.preventDefault();const M=t=>{$('authMsg').textContent=
  if(!SB_URL&&Object.keys(all).some(x=>String((all[x]||{}).nick||'').toLowerCase()===n.toLowerCase()))return M('此暱稱已被使用，請換一個');
  if(p.length<8)return M('密碼至少 8 個字元');
  if(p!==$('rp2').value)return M('兩次輸入的密碼不一致');
- if(!$('rc').checked)return M('請先勾選同意個資使用說明');
+ if(!$('rc').checked)return M('請先閱讀並勾選同意《隱私權政策與服務條款》');
+ if($('rcAge')&&!$('rcAge').checked)return M('請勾選確認未成年人保護與資料權利條款');
  const pf=pfRead('r');if(typeof pf==='string')return M(pf);
  regPend={u,n,p,pf,em:($('re')?$('re').value.trim():'')};if(['大學','不分類'].includes(pf.stage))return finishReg(false);$('useSum').textContent=pfTxt({pf});$('mUse').classList.add('on')}
 async function finishReg(use){const r=regPend;if(!r)return;regPend=null;$('mUse').classList.remove('on');const all=users();
@@ -1983,8 +2044,84 @@ async function doLogin(e){e.preventDefault();const M=t=>{$('authMsg').textConten
  if(!ok)return M('帳號或密碼錯誤');
  enter({name:u,nickname:a.nick,avatar:a.av,guest:false})}
 function guest(){trackGuest();enter({name:'GUEST',nickname:'訪客體驗',avatar:'👀',guest:true})}
-function enter(u){user=u;try{const a0=users()[u.name];PFC=a0&&a0.pf&&a0.pf.use?a0.pf:null;PFS=a0&&a0.pf?(a0.pf.stage||''):'';if(PFC){mLv='all';mGr='all'}if(a0&&!a0.pf&&!a0.pfSkip&&!u.guest&&!DEV_USERS.includes(u.name)&&!SS.getItem('devret')){a0.pfSkip=1;const al=users();al[u.name].pfSkip=1;LS.setItem('users',JSON.stringify(al));setTimeout(()=>{openSet();$('setMsg').textContent='👋 請補填年齡與年級，系統會依此調整知識點；也可先關閉，之後在這裡設定。'},500)}}catch(e){PFC=null}try{$('devBk').style.display=SS.getItem('devret')?'inline-block':'none';if(!u.guest&&!SS.getItem('devret')){const a=users();if(a[u.name]){a[u.name].last=Date.now();LS.setItem('users',JSON.stringify(a))}}}catch(e){}setTimeout(()=>{$('devMi').style.display=isDev()?'block':'none'},0);LS.setItem('sess',JSON.stringify(u));load();
- $('auth').style.display='none';$('app').style.display='flex';$('storeWarn').style.display=LS.ok?'none':'block';renderWho();checkDailyAndBdayCoins();
+function ensureStoreWarn(){
+  const existing=$('storeWarn');
+  if(!LS.ok){
+    if(!existing&&$('app')){
+      const d=document.createElement('div');
+      d.id='storeWarn';
+      d.style.cssText='background:#7f1d1d;color:#fff;padding:6px 12px;font-size:.82rem;text-align:center';
+      d.innerHTML='⚠️ 此瀏覽器無法儲存資料（可能是無痕模式或內嵌瀏覽器），關閉頁面後進度會消失。<button class="btn" style="padding:2px 10px;font-size:.76rem;margin-left:8px" onclick="exportData()">📥 立即匯出備份</button>';
+      $('app').insertBefore(d,$('app').firstChild);
+    }
+  }else if(existing){existing.remove()}
+}
+window.syncAdminDOM=function(){
+  const dev=typeof isDev==='function'&&isDev();
+  const hasRet=!!SS.getItem('devret');
+  let bk=$('devBk');
+  if(hasRet){
+    if(!bk&&$('navBadge')){
+      bk=document.createElement('button');bk.className='btn';bk.id='devBk';bk.style.cssText='padding:2px 8px;margin-right:4px';bk.textContent='↩ 返回開發者';bk.onclick=()=>devBack();
+      $('navBadge').insertBefore(bk,$('navBadge').firstChild);
+    }
+  }else if(bk){bk.remove()}
+  let dm=$('devMi');
+  if(dev){
+    if(!dm&&$('side')){
+      dm=document.createElement('div');dm.className='mi';dm.id='devMi';dm.textContent='🛠️ 開發者後台';dm.onclick=()=>{go('dev');side()};
+      const sc=$('sideCourses');
+      if(sc)$('side').insertBefore(dm,sc);else $('side').appendChild(dm);
+    }
+  }else if(dm){dm.remove()}
+  let vd=$('v-dev');
+  if(dev){
+    if(!vd){
+      const views=document.querySelector('.views');
+      if(views){vd=document.createElement('div');vd.className='view';vd.id='v-dev';views.appendChild(vd);}
+    }
+  }else if(vd){vd.remove()}
+  let ct3=$('ct3'),ab=$('admBox');
+  const showAdmTab=dev||!!(typeof CHAT_API!=='undefined'&&CHAT_API);
+  if(showAdmTab){
+    if(!ct3&&$('chatTabs')){
+      ct3=document.createElement('button');ct3.className='tab';ct3.id='ct3';ct3.textContent='🛡️ 管理';ct3.style.display=dev&&!SB_URL?'':'none';ct3.onclick=()=>chatTab('adm');
+      $('chatTabs').appendChild(ct3);
+    }
+    if(!ab&&$('fbBox')&&$('fbBox').parentNode){
+      ab=document.createElement('div');ab.id='admBox';ab.style.display='none';
+      $('fbBox').parentNode.insertBefore(ab,$('fbBox'));
+    }
+  }else{
+    if(ct3)ct3.remove();
+    if(ab)ab.remove();
+  }
+};
+window.reportContentError=function(id,title){
+  try{if($('mTxt')&&$('mTxt').classList.contains('on'))closeTxt();}catch(e){}
+  go('chat','fb');
+  setTimeout(()=>{
+    const cat=$('fbCat'),tx=$('fbTx');
+    if(cat)cat.value='內容錯誤';
+    if(tx){
+      const prefix=`【內容錯誤回報】編號：${id||'未指定'}${title?'｜條目：'+title:''}
+錯誤說明：`;
+      tx.value=prefix;
+      tx.focus();
+      try{tx.setSelectionRange(prefix.length,prefix.length)}catch(e){}
+    }
+    showErr('已自動帶入知識點編號，請補充錯誤說明並選擇星數後送出');
+  },40);
+};
+function reportBtnHtml(id,title){
+  const k=typeof KB!=='undefined'?KB.find(x=>x.id===id):null;
+  const ti=title||(k&&k.t)||'';
+  const idE=esc(String(id||'')).replace(/'/g,"&#39;");
+  const tiE=esc(String(ti)).replace(/'/g,"&#39;");
+  return `<div style="display:flex;justify-content:flex-end;margin-top:8px"><button type="button" class="hl-btn" style="font-size:.72rem;padding:2px 8px;opacity:.82" onclick="event.stopPropagation();reportContentError('${idE}','${tiE}')">🚩 回報此處有誤</button></div>`;
+}
+function enter(u){user=u;try{const a0=users()[u.name];PFC=a0&&a0.pf&&a0.pf.use?a0.pf:null;PFS=a0&&a0.pf?(a0.pf.stage||''):'';if(PFC){mLv='all';mGr='all'}if(a0&&!a0.pf&&!a0.pfSkip&&!u.guest&&!DEV_USERS.includes(u.name)&&!SS.getItem('devret')){a0.pfSkip=1;const al=users();al[u.name].pfSkip=1;LS.setItem('users',JSON.stringify(al));setTimeout(()=>{openSet();$('setMsg').textContent='👋 請補填年齡與年級，系統會依此調整知識點；也可先關閉，之後在這裡設定。'},500)}}catch(e){PFC=null}try{if(!u.guest&&!SS.getItem('devret')){const a=users();if(a[u.name]){a[u.name].last=Date.now();LS.setItem('users',JSON.stringify(a))}}}catch(e){}setTimeout(()=>{syncAdminDOM()},0);LS.setItem('sess',JSON.stringify(u));load();
+ $('auth').style.display='none';$('app').style.display='flex';ensureStoreWarn();renderWho();checkDailyAndBdayCoins();
  stats();go('home');if(!LS.getItem('seen_guide')){guide();LS.setItem('seen_guide',1)}}
 let loT=0;
 function logout(){const b=$('loBtn');
@@ -1995,7 +2132,7 @@ function logout(){const b=$('loBtn');
  st={m:[],r:[],cal:{},chat:[],hideChat:false,box:{}};cy=undefined;mCat=null;mId=null;cMsgs=[];cTh=[];
  if($('side').classList.contains('on'))side();
  ['mGuide','mTxt','mUse'].forEach(i=>$(i).classList.remove('on'));regPend=null;
- $('ct3').textContent='🛡️ 管理';
+ if(typeof syncAdminDOM==='function')syncAdminDOM();
  $('app').style.display='none';$('auth').style.display='flex';if($('pdfDock'))$('pdfDock').style.display='none';$('authMsg').textContent='';
  ['lu','lp','ru','rn','rp','rp2'].forEach(i=>$(i).value='');authTab('l')}
 
@@ -2656,7 +2793,7 @@ function fGo(id){openHit(id);go('study')}
 function exHtml(L0){const U=curUnit!==null?subjUnits('mex')[curUnit]:null,L=(L0||(U?U.items:bySubj('mex'))).slice().sort((a,b)=>a.sc-b.sc||(a.id<b.id?-1:1));
  let h=`<div class="cfg" style="margin:0 0 10px">${L0?'':`<button class="btn alt" onclick="go('subj','math')">← 數學主頁</button>`}<button class="btn blue" onclick="subjQuiz(2,'mex')">🧮 例題測驗</button></div><div class="muted" style="margin-bottom:8px">依難度由簡單到困難排列（共 ${L.length} 題）</div>`;
  L.forEach((k,i)=>{const fs=(k.fids||[k.fid]).map(id=>KB.find(x=>x.id===id)).filter(Boolean);
-  h+=`<div class="sheet" id="it_${k.id}" style="margin-bottom:12px"><div class="mhd"><h3 style="font-size:1rem;margin:0">第 ${i+1} 題<span class="lv">${DIFF[k.dl]}</span><span class="lv">${k.code||''}</span>${k.fids?'<span class="lv">綜合</span>':''}</h3>${stMini(k.id)}</div><div class="big" style="font-size:1.1rem;text-align:left;white-space:pre-line">${mf(k.d)}</div><details><summary>顯示解答</summary><div class="proof" style="white-space:pre-line">${mf(k.x)}</div><div class="box" style="border-color:#34d399;margin-top:6px"><b>答案：</b>${mf(k.a)}</div><div class="muted" style="margin-top:6px">相關：${fs.map(f=>`<a href="#" onclick="fGo('${f.id}');return false">${esc(f.t)} ›</a>`).join('　')}</div></details></div>`});
+  h+=`<div class="sheet" id="it_${k.id}" style="margin-bottom:12px"><div class="mhd"><h3 style="font-size:1rem;margin:0">第 ${i+1} 題<span class="lv">${DIFF[k.dl]}</span><span class="lv">${k.code||''}</span>${k.fids?'<span class="lv">綜合</span>':''}</h3>${stMini(k.id)}</div><div class="big" style="font-size:1.1rem;text-align:left;white-space:pre-line">${mf(k.d)}</div><details><summary>顯示解答</summary><div class="proof" style="white-space:pre-line">${mf(k.x)}</div><div class="box" style="border-color:#34d399;margin-top:6px"><b>答案：</b>${mf(k.a)}</div><div class="muted" style="margin-top:6px">相關：${fs.map(f=>`<a href="#" onclick="fGo('${f.id}');return false">${esc(f.t)} ›</a>`).join('　')}</div></details>${reportBtnHtml(k.id,'數學例題 '+(k.code||k.id))}</div>`});
  return h}
 
 (function(){[
@@ -2695,7 +2832,7 @@ function mcat(n){const r=[[1,10,0],[11,11,1],[12,12,2],[13,13,1],[14,15,6],[16,1
 function itemHtml(k,n){const F=(window.FULLTEXT||{})[k.id],chi=k.s==='chi'&&F;
  const tg=chi?`<span style="display:flex;gap:6px;flex:none;flex-wrap:wrap;align-items:center">${stMini(k.id)}<button class="btn alt" style="padding:3px 10px;font-size:.8rem" onclick="authOpen('${k.id}')">✍️ 作者說明</button><button class="btn" style="padding:3px 10px;font-size:.8rem" onclick="openTxt('${k.id}')">📜 全文</button></span>`:((k.ys||k.y)?`<span class="muted">${esc(k.ys||k.y)}</span>`:'');
  const hd=`<h3 style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;font-size:1.1rem;color:#f59e0b;margin-bottom:4px"><span>${n}. ${esc(k.t)}${k.s==='chi'&&window.chiBadge?chiBadge(k):''}</span>${tg}</h3>`;
- if(chi)return `<div class="sheet" id="it_${k.id}" style="margin-bottom:16px">${hd}</div>`;
+ if(chi)return `<div class="sheet" id="it_${k.id}" style="margin-bottom:16px">${hd}${reportBtnHtml(k.id,k.t)}</div>`;
  ensureHlNotes();const _hlc=st.hl.includes(k.id)?' hl-card':'';return `<div class="sheet${_hlc}" id="it_${k.id}" style="margin-bottom:18px">${hd}${k.cs!==undefined?histRich(k):`<div class="big">${mt(k,k.d)}</div><div class="proof" style="display:block">${mt(k,k.x)}</div>`}${k.svg?`<div style="margin:10px 0;overflow-x:auto;background:#0f172a;border:1px solid #334155;border-radius:8px;padding:10px">${k.svg}</div>`:''}${(k.tb&&Array.isArray(k.tb))?k.tb.map(t=>`<div style="margin:10px 0;overflow-x:auto"><div class="muted" style="margin-bottom:4px;font-weight:bold">📊 ${esc(t.cap||'')}</div><table class="tbl"><thead><tr>${t.head.map(h=>`<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${t.rows.map(r=>`<tr>${r.map(c=>`<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`).join(''):''}${hlNoteHtml(k.id)}</div>`}
 function studyHtml(){if(curSubj==='math')return mathView();if(curSubj==='mex')return exHtml();
  const U=curUnit!==null?subjUnits(curSubj)[curUnit]:null;
@@ -2844,8 +2981,8 @@ function _cardHlNoteOld(id){
   </div>`;
 }
 
-function hlNoteHtml(id){return ''}
-function mStatus(id){return ''}
+function hlNoteHtml(id){return reportBtnHtml(id)}
+function mStatus(id){return reportBtnHtml(id)}
 /* 數學條目分類：定理（可證明的結論、公式、不等式）／定義（約定與名詞）／性質（運算律、單調、對稱等） */
 const PROP_IDS=new Set([2,3,4,8,10,57,196,89,101,102,103,110,120,121,172,173,180,189,201,202,203,204,205,210,211,212,213,228,241]);
 const KT={t:'定理',d:'定義',p:'性質'};
@@ -3384,9 +3521,9 @@ function chatTab(m){cMode=m;cSig='';chatStop();
  if($('ctCal'))$('ctCal').classList.toggle('on',m==='cal');
  if(calSlot)calSlot.style.display=m==='cal'?'block':'none';
  if(m==='cal'){['gBan','admBox','fbBox','chatMain','annBox','pubNote'].forEach(id=>{if($(id))$(id).style.display='none'});renderCal();return}
- $('ct3').style.display=CHAT_API?'':'none';
+ if($('ct3'))$('ct3').style.display=CHAT_API?'':'none';
  $('gBan').style.display=user.guest&&m=='pub'?'block':'none';
- $('admBox').style.display=m=='adm'?'block':'none';
+ if($('admBox'))$('admBox').style.display=m=='adm'?'block':'none';
  if($('fbBox'))$('fbBox').style.display=m=='fb'?'block':'none';
  $('chatMain').style.display=(m=='adm'||m=='fb')?'none':'block';
  $('annBox').style.display=m=='pub'&&$('annBox').textContent?'block':'none';
@@ -3422,13 +3559,13 @@ async function sendChat(){const t=$('chIn').value.trim();if(!t||cMode=='adm')ret
 
 /* --- 管理員面板（金鑰只存在本分頁的 sessionStorage，所有權限由伺服器驗證）--- */
 let admT=[],admU=[],admN=null,admSig='';
-function renderAdm(){const b=$('admBox');
+function renderAdm(){const b=$('admBox');if(!b)return;
  if(!adm){b.innerHTML='<div class="cfg"><input class="in" id="admK" type="password" autocomplete="off" placeholder="管理金鑰" style="flex:1"><button class="btn" onclick="admLogin()">登入管理</button></div>';return}
  b.innerHTML=`<div class="cfg"><input class="in" id="annIn" maxlength="100" placeholder="公開公告（留空＝清除）" style="flex:1"><button class="btn" onclick="admAnn()">發布公告</button><button class="btn alt" onclick="admOut()">登出管理</button></div>
  <div class="muted">客服信件（點選回覆）</div><div id="admTix"></div><div id="admTh"></div>
  <div class="muted" style="margin-top:10px">使用者管理（若學生清除瀏覽器資料而被擋下，請按「釋放暱稱」）</div><div id="admUs"></div>`;admN=null;admSig='';admRefresh()}
-async function admLogin(){adm=$('admK').value;try{await api('/admin/tix');SS.setItem('adm',adm);renderAdm();$('ct3').textContent='🛡️ 管理（已登入）'}catch(e){adm='';alert(e.message)}}
-function admOut(){adm='';SS.removeItem('adm');$('ct3').textContent='🛡️ 管理';renderAdm()}
+async function admLogin(){adm=$('admK').value;try{await api('/admin/tix');SS.setItem('adm',adm);renderAdm();if($('ct3'))$('ct3').textContent='🛡️ 管理（已登入）'}catch(e){adm='';alert(e.message)}}
+function admOut(){adm='';SS.removeItem('adm');if($('ct3'))$('ct3').textContent='🛡️ 管理';renderAdm()}
 async function admRefresh(){if(!adm||!$('admTix'))return;
  try{admT=await api('/admin/tix');admU=await api('/admin/users');
   $('admTix').innerHTML=admT.map((t,i)=>`<div class="row" onclick="admOpen(${i})"><b>${esc(t.n)}</b>${t.w?'<span class="lv">待回覆</span>':''}<div class="muted">${esc(t.x)}</div></div>`).join('')||'<div class="muted">目前沒有客服信件。</div>';
@@ -3562,7 +3699,7 @@ function barSvg(L,S){const W=320,H=110,n=L.length,bw=W/n,k=S.length,mx=Math.max(
  return `<svg viewBox="0 0 ${W} ${H+18}" style="width:100%;height:auto"><line x1="0" x2="${W}" y1="${H}" y2="${H}" stroke="#334155"/>`+L.map((l,i)=>S.map((s,j)=>{const h=Math.round(s.v[i]/mx*(H-12)),w=(bw-4)/k,x=i*bw+2+j*w;return `<rect x="${x}" y="${H-h}" width="${w}" height="${h}" rx="2" fill="${s.c}"/>`+(s.v[i]?`<text x="${x+w/2}" y="${H-h-2}" font-size="8" fill="#cbd5e1" text-anchor="middle">${s.v[i]}</text>`:'')}).join('')+`<text x="${i*bw+bw/2}" y="${H+12}" font-size="8" fill="#94a3b8" text-anchor="middle">${esc(l)}</text>`).join('')+'</svg>'}
 function donutSvg(P){const t=P.reduce((a,p)=>a+p.v,0),R=40,C=2*Math.PI*R;let o=0;
  return `<svg viewBox="0 0 120 120" style="width:120px;height:120px;flex:none"><circle cx="60" cy="60" r="${R}" fill="none" stroke="#0f172a" stroke-width="18"/>`+P.map(p=>{const d=t?p.v/t*C:0,s=`<circle cx="60" cy="60" r="${R}" fill="none" stroke="${p.c}" stroke-width="18" stroke-dasharray="${d} ${C-d}" stroke-dashoffset="${-o}" transform="rotate(-90 60 60)"/>`;o+=d;return s}).join('')+`<text x="60" y="66" font-size="18" fill="#f8fafc" text-anchor="middle" font-weight="bold">${t}</text></svg>`}
-function renderDev(){if(!isDev()){go('home');return}window.__devNote=CHAT_API?'':'<div class="box" style="border-color:#f59e0b">⚠️ 目前為純本機模式：以下人數、回饋只統計「這個瀏覽器」的資料，其他使用者的裝置不會出現在這裡。需部署後端並填入 CHAT_API 才是全站統計。</div>';
+function renderDev(){if(!isDev()){go('home');return}syncAdminDOM();if(!$('v-dev'))return;window.__devNote=CHAT_API?'':'<div class="box" style="border-color:#f59e0b">⚠️ 目前為純本機模式：以下人數、回饋只統計「這個瀏覽器」的資料，其他使用者的裝置不會出現在這裡。需部署後端並填入 CHAT_API 才是全站統計。</div>';
  const V=(()=>{try{return JSON.parse(LS.getItem('vis')||'null')||{t:0,d:{},v:{}}}catch(e){return{t:0,d:{},v:{}}}})(),us=users(),names=Object.keys(us),PF=names.map(n=>us[n].pf).filter(Boolean),gt=V.gt||0,F=fbAll(),d=today(),dk=[];
  for(let i=13;i>=0;i--){const x=new Date();x.setDate(x.getDate()-i);dk.push(fmt(x.getFullYear(),x.getMonth(),x.getDate()))}
  const lb=dk.map(x=>x.slice(5)),avg=F.length?(F.reduce((a,f)=>a+f.r,0)/F.length).toFixed(1):'—',kp=(n,l,c)=>`<div class="box" style="flex:1;min-width:110px;text-align:center;border-color:${c}"><div style="font-size:1.5rem;font-weight:bold;color:${c}">${n}</div><div class="muted">${l}</div></div>`;
@@ -3770,8 +3907,7 @@ const _u=window.uGo;window.uGo=function(s,i){VS.pos=null;VS.unit=null;_u(s,i)};
 if(!SB_URL||!SB_KEY)return;
 if(!window.supabase){showErr('雲端服務載入失敗，暫時無法註冊或登入，請檢查網路後重新整理。');window.finishReg=function(){$('mUse').classList.remove('on');$('authMsg').textContent='雲端服務未連線，無法註冊，請重新整理後再試。'};return}
 sb=window.supabase.createClient(SB_URL,SB_KEY);
-document.querySelectorAll('#auth *').forEach(e=>{if(!e.children.length&&/本機帳號/.test(e.textContent))e.textContent='帳號與學習進度儲存在雲端，換裝置登入也能同步。密碼由伺服器加密保管，請勿使用與其他網站相同的密碼。'});
-const gs=$('guideStore');if(gs)gs.textContent='• 帳號與學習進度會同步到雲端，換裝置登入也能延續；仍建議定期匯出備份';BOT[0][1]='帳號與進度儲存在雲端，換裝置登入即可同步；也建議在設定定期匯出備份。';
+const gs=$('guideStore');if(gs)gs.innerHTML='• <b>雲端自動同步：</b>登入雲端帳號後，課表與學習進度會自動跨裝置同步；訪客模式僅暫存於目前瀏覽器（皆可隨時於「設定 → 安全性」匯出備份）';BOT[0][1]='帳號與進度儲存在雲端，換裝置登入即可同步；若忘記密碼，有綁定 Email 可於登入頁按「忘記密碼」自助重設，未綁定請直接於線上客服留言。';
 const fail=m=>{$('authMsg').textContent=m},uid=async()=>{const r=await sb.auth.getSession();return r.data.session?r.data.session.user.id:null};
 const em=async u=>{const h=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(u.toLowerCase()));return 'u'+Array.from(new Uint8Array(h).slice(0,12),b=>b.toString(16).padStart(2,'0')).join('')+'@gmail.com'};
 const mirror=p=>{const a=users();a[p.username]=Object.assign({},a[p.username]||{},{nick:p.nick,av:p.av,pf:p.pf||undefined,ts:Date.parse(p.created_at)||Date.now()});LS.setItem('users',JSON.stringify(a))};
@@ -3790,9 +3926,11 @@ async function openSession(p){mirror(p);enter({name:p.username,nickname:p.nick,a
   if(Array.isArray(R.courses)||Array.isArray(L.courses)){const rt=Number(R.coursesTs)||0,lt=Number(L.coursesTs)||0;M.courses=(Array.isArray(R.courses)&&(!Array.isArray(L.courses)||rt>=lt))?R.courses:L.courses;M.coursesTs=Math.max(rt,lt)||Date.now()}
   LS.setItem(key(),JSON.stringify(Object.assign({},R,L,M)));load();stats();go('home');push()}else push()}
 window.finishReg=async function(use){const r=regPend;if(!r)return;regPend=null;$('mUse').classList.remove('on');
- const {data,error}=await sb.auth.signUp({email:await em(r.u),password:r.p,options:{data:{username:r.u,nick:r.n,av:selAv}}});
- if(error)return fail(/registered|exists/i.test(error.message)?'此帳號已存在，請直接登入':/database/i.test(error.message)?'帳號或暱稱已被使用，或暱稱含不當字詞，請換一個':'註冊失敗：'+error.message);
- if(!data.session)return fail('註冊成功，但 Supabase 需要信箱驗證：請到 Authentication 關閉「Confirm email」');
+ const useRealEm=!!(r.em&&/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(r.em));
+ const {data,error}=await sb.auth.signUp({email:useRealEm?r.em:await em(r.u),password:r.p,options:{data:{username:r.u,nick:r.n,av:selAv}}});
+ if(error)return fail(/registered|exists/i.test(error.message)?(useRealEm?'此 Email 或帳號已被註冊，請直接登入或按忘記密碼':'此帳號已存在，請直接登入'):/database/i.test(error.message)?'帳號或暱稱已被使用，或暱稱含不當字詞，請換一個':'註冊失敗：'+error.message);
+ if(!data.session)return fail('註冊成功，請至信箱點擊驗證連結後再登入（或請管理員於 Supabase 關閉 Confirm email）。');
+ if(useRealEm)LS.setItem('em_bound_'+r.u,'1');
  const pf=Object.assign({},r.pf,{use:!!use,ts:Date.now()});await sb.from('profiles').update({pf}).eq('id',data.user.id);
  const p=(await sb.from('profiles').select('*').eq('id',data.user.id).single()).data;if(!p)return fail('建立帳號資料失敗');p.pf=pf;openSession(p)};
 window.doLogin=async function(e){e.preventDefault();
@@ -3858,16 +3996,15 @@ let sup=[],supAll=[],supSel=null,supSig='';
 const supNick=u=>(supAll.find(x=>x.user_id===u&&!x.from_admin)||{}).nick||'使用者';
 async function loadSup(){if(user.guest)return;const id=await uid();if(!id)return;const r=await sb.from('support_msgs').select('id,body,from_admin').eq('user_id',id).order('id').limit(200);if(!r.error){sup=r.data;if(cMode==='bot')renderChat()}}
 async function loadAdmSup(){const r=await sb.from('support_msgs').select('id,user_id,nick,body,from_admin').order('id',{ascending:false}).limit(300);if(r.error)return;supAll=r.data.reverse();renderAdmSup()}
-function renderAdmSup(){if(cMode!=='adm')return;const b=$('admBox'),sig=supSel+'|'+(supAll.length?supAll[supAll.length-1].id:0);if(sig===supSig)return;supSig=sig;
+function renderAdmSup(){if(cMode!=='adm')return;const b=$('admBox');if(!b)return;const sig=supSel+'|'+(supAll.length?supAll[supAll.length-1].id:0);if(sig===supSig)return;supSig=sig;
  if(!supSel){const m=new Map();supAll.forEach(x=>m.set(x.user_id,x));b.innerHTML='<div class="muted">客服信箱（🔴 = 等待回覆）</div>'+([...m.values()].reverse().map(x=>`<div class="cfg" style="margin:4px 0"><span style="flex:1">${x.from_admin?'':'🔴 '}<b>${esc(supNick(x.user_id))}</b>：${esc(x.body.slice(0,40))}</span><button class="btn alt" onclick="supOpen('${esc(x.user_id)}')">開啟</button></div>`).join('')||'<div class="muted">目前沒有客服信件。</div>');return}
  const old=($('supRp')||{}).value||'';b.innerHTML=`<div class="cfg" style="margin:0 0 6px"><button class="btn alt" onclick="supOpen(null)">← 返回</button><b>${esc(supNick(supSel))}</b></div><div style="max-height:260px;overflow:auto" id="supTh">${supAll.filter(x=>x.user_id===supSel).map(x=>mh(x.from_admin?'客服':supNick(supSel),x.body,x.from_admin)).join('')}</div><div class="cfg"><input class="in" id="supRp" style="flex:1" maxlength="500" placeholder="回覆…" onkeydown="if(event.key=='Enter')supReply()"><button class="btn" onclick="supReply()">送出</button></div>`;
  $('supRp').value=old;$('supTh').scrollTop=1e9}
 window.supOpen=function(u){supSel=u;supSig='';renderAdmSup()};
 window.supReply=async function(){const i=$('supRp'),t=(i.value||'').trim();if(!t||!supSel)return;const r=await sb.from('support_msgs').insert({user_id:supSel,from_admin:true,body:t.slice(0,500)});if(r.error)return alert('送出失敗');i.value='';supSig='';loadAdmSup()};
 const _ct2=window.chatTab;window.chatTab=function(m){
- if(m==='adm'){if(isDev()){DV.tab='sp';DV.sel=null;go('dev')}else _ct2('pub');return}if(m==='adm__old'){cMode='adm';chatStop();['pub','bot','adm'].forEach((x,i)=>$('ct'+(i+1)).classList.toggle('on',x==='adm'));$('ct3').style.display='';$('ct3').textContent='🛡️ 客服信箱';
-  $('gBan').style.display='none';$('annBox').style.display='none';$('pubNote').style.display='none';$('chatMain').style.display='none';$('admBox').style.display='block';supSel=null;supSig='';loadAdmSup();cTimer=setInterval(()=>{if(!document.hidden)loadAdmSup()},8000);return}
- _ct2(m);$('ct3').style.display='none';$('ct3').textContent='🛡️ 客服信箱';
+ if(m==='adm'){if(isDev()){DV.tab='sp';DV.sel=null;go('dev')}else _ct2('pub');return}
+ _ct2(m);if($('ct3')){$('ct3').style.display='none';$('ct3').textContent='🛡️ 客服信箱';}
  if(m==='bot'){$('pubNote').textContent='客服信件只有你與管理員看得到，管理員回覆後會顯示在這裡。';loadSup();cTimer=setInterval(()=>{if(!document.hidden)loadSup()},8000)}};
 const _rc2=window.renderChat;window.renderChat=function(){if(cMode!=='bot'||st.hideChat)return _rc2();const cb=$('chatBox');
  cb.innerHTML=[mh('客服','您好！請直接留言，管理員會盡快回覆。操作問題也可以先看「使用導覽」。',0)].concat(user.guest?[mh('客服','訪客無法留言給客服，請先註冊登入。',0)]:sup.map(m=>mh(m.from_admin?'客服':user.nickname,m.body,!m.from_admin))).join('');cb.scrollTop=1e9};
@@ -4306,7 +4443,7 @@ function dvActHtml(){const F=DV.af,c=(k,v,l)=>`<button class="chip${F[k]===v?' o
  ${F.user?`<div class="box">目前只看一位對象　<button class="btn alt" style="padding:2px 8px" onclick="dvAcUser(null)">✕ 看全部</button></div>`:''}
  <div id="dvAcL">${dvActList()}</div></div>`}
 window.dvActList=dvActList;window.dvSupHtml=dvSupHtml;window.dvActHtml=dvActHtml;
-window.renderDev=async function(){if(!isDev()){go('home');return}if(DV.d){dvDraw();dvLoad(true);}else{$('v-dev').innerHTML='<div class="card">⚡ 快速載入全站統計中…</div>';await dvLoad(false);}dvStartLoop()};
+window.renderDev=async function(){if(!isDev()){go('home');return}syncAdminDOM();const vd=$('v-dev');if(!vd)return;if(DV.d){dvDraw();dvLoad(true);}else{vd.innerHTML='<div class="card">⚡ 快速載入全站統計中…</div>';await dvLoad(false);}dvStartLoop()};
 /* ===== 國文複習：上下篇、字級、續讀、練習 ===== */
 window.txList=()=>bySubj('chi').filter(k=>(window.FULLTEXT||{})[k.id]);
 const txFsV=()=>+LS.getItem('txFs')||0,txApplyFs=()=>{$('txB').style.fontSize=txFsV()?txFsV()+'px':''};
@@ -5334,7 +5471,8 @@ window.stats=function(){
   const sub=$('homeSub');
   if(sub){
     const n=st.courses.length;
-    sub.innerHTML=n?`已選 <b style="color:#38bdf8">${n}</b> 門課　共 <b id="kbN" style="color:#f59e0b">${items.length}</b> 個知識點`:`尚未選擇課程（請先至「選課大廳」勾選課程）`;
+    sub.innerHTML=n?`已選 <b style="color:#38bdf8">${n}</b> 門課　共 <b id="kbN" style="color:#f59e0b">${items.length}</b> 個知識點`:`尚未選擇課程　<button class="btn" style="padding:4px 12px;font-size:.8rem;margin-left:4px" onclick="go('course')">🎓 立即選課</button>`;
+  const ltp=$('localSaveTip');if(ltp)ltp.style.display=(user&&user.guest)||!SB_URL?'flex':'none';
   }
   const cnt=$('myCourseCnt');
   if(cnt)cnt.textContent=st.courses.length?`共 ${st.courses.length} 門課`:'尚未選課';
@@ -5361,7 +5499,7 @@ window.buildSubjMenus=function(){
       <div class="muted" style="max-width:440px;margin:0 auto 14px;line-height:1.7;text-align:left">
         1️⃣ 點下方「<b>選擇課程</b>」或「<b>快速開始</b>」建立你的課表。<br>
         2️⃣ 進入任一課程閱讀知識點、翻閃卡或做模擬測驗。<br>
-        3️⃣ 定期到「<b>密碼與備份</b>」匯出學習紀錄，避免清除瀏覽器資料時遺失。
+        3️⃣ 登入雲端帳號會自動跨裝置同步進度；亦可隨時於「<b>設定 → 安全性</b>」匯出備份。
       </div>
       <div class="cfg" style="justify-content:center;margin:0">
         <button class="btn" onclick="go('course')">🎓 選擇課程</button>
@@ -5496,17 +5634,60 @@ document.addEventListener('click',e=>{
   const w=$('hallSearchWrap'),d=$('hallDrop');
   if(d&&w&&!w.contains(e.target))d.style.display='none';
 });
-window.setHallTab=function(t){hallTab=t;renderCourseHall()};
+const STG_IC={'國小':'🌱','國中':'📘','高中':'🎓','大學':'🏛️'};
+let hallPub='全部',hallSubj='全部',hallOnlyOn=false;
+const hallOpenPrev=new Set(),hallCollapsed=new Set();
+
+function hallPubsForStage(t){
+  if(t==='國小'||t==='國中')return ['全部','康軒','南一','翰林'];
+  if(t==='高中')return ['全部','龍騰','翰林','南一','泰宇'];
+  if(t==='大學')return ['全部'];
+  return ['全部','康軒','南一','翰林','龍騰','泰宇'];
+}
+function hallSubjGroupOf(s){
+  if(['soc','hist','geo','civ'].includes(s))return 'soc_all';
+  if(['ml','sec','crypto','rev','co','db','net'].includes(s))return 'cs_all';
+  return s;
+}
+const HALL_SUBJ_DEFS=[
+  ['全部','🌐 全部科目'],
+  ['math','📐 數學'],
+  ['chi','📖 國文'],
+  ['eng','🔤 英文'],
+  ['sci','🔬 自然'],
+  ['pc','⚗️ 理化'],
+  ['phy','⚡ 物理'],
+  ['chem','🧪 化學'],
+  ['bio','🧬 生物'],
+  ['es','🌏 地科'],
+  ['soc_all','🗺️ 社會／史地公'],
+  ['cs_all','💻 資工／資安']
+];
+window.setHallTab=function(t){
+  hallTab=t;
+  const validPubs=hallPubsForStage(t);
+  if(!validPubs.includes(hallPub))hallPub='全部';
+  const availG=new Set(['全部']);
+  SUBJS.forEach(s=>(AVAIL[s]||[]).forEach(g=>{if(t==='全部'||stageBucket(g)===t)availG.add(hallSubjGroupOf(s))}));
+  if(!availG.has(hallSubj))hallSubj='全部';
+  renderCourseHall();
+};
 window.setHallQ=function(v){
   hallQ=window.hallQ=String(v||'');
   const el=$('hallBody');if(el)el.innerHTML=buildHallBody();
   openHallDrop();
 };
-const STG_IC={'國小':'🌱','國中':'📘','高中':'🎓','大學':'🏛️'};
-let hallPub='全部',hallSubj='全部',hallOnlyOn=false;
 window.setHallPub=function(p){hallPub=p;renderCourseHall()};
 window.setHallSubj=function(s){hallSubj=s;renderCourseHall()};
 window.togHallOn=function(){hallOnlyOn=!hallOnlyOn;renderCourseHall()};
+window.hallToggleSec=function(secId){
+  if(hallCollapsed.has(secId))hallCollapsed.delete(secId);else hallCollapsed.add(secId);
+  const el=$('hallBody');if(el)el.innerHTML=buildHallBody();
+};
+window.hallTogglePrev=function(bkey){
+  if(hallOpenPrev.has(bkey))hallOpenPrev.delete(bkey);else hallOpenPrev.add(bkey);
+  const el=$('hallBody');if(el)el.innerHTML=buildHallBody();
+};
 function safeCoursePts(s,g){
   if(Array.isArray(COURSE_POINTS[s+':'+g])&&COURSE_POINTS[s+':'+g].length)return COURSE_POINTS[s+':'+g].slice(0,3);
   if(SCI_META[s+':'+g]&&Array.isArray(SCI_META[s+':'+g].chapters)&&SCI_META[s+':'+g].chapters.length)return SCI_META[s+':'+g].chapters.slice(0,3);
@@ -5520,21 +5701,38 @@ function safeCoursePts(s,g){
   }
   return [SUBJ_DESC[s]||''];
 }
+function hallParsePub(g){
+  const m=String(g||'').match(/^(.+?)\((康軒|南一|翰林|龍騰|泰宇)\)$/);
+  return m?{base:m[1],pub:m[2]}:null;
+}
+function buildHallCartHtml(){
+  const enrolled=[];
+  SUBJS.forEach(s=>(AVAIL[s]||[]).forEach(g=>{if(st.courses.includes(s+':'+g))enrolled.push([s,g])}));
+  const chips=enrolled.length
+    ? enrolled.map(([s,g])=>{
+        const lb=courseLabel(s,g);
+        const sE=esc(s).replace(/'/g,"&#39;"),gE=esc(g).replace(/'/g,"&#39;");
+        return `<span class="hall-cart-chip" title="${esc(lb)}"><span>${esc(lb)}</span><button type="button" onclick="hallEnroll('${sE}','${gE}')" title="退選">✕</button></span>`;
+      }).join('')
+    : '<div class="muted" style="font-size:.76rem;padding:4px 0">尚未加選任何課程，請於右側點選版本或「＋ 加選」。</div>';
+  return `<div class="hall-rail-box">
+    <div class="hall-rail-title"><span>📋 已選課表</span><b style="color:#34d399">${enrolled.length} 門</b></div>
+    <div class="hall-cart-list">${chips}</div>
+    <button type="button" class="btn" style="width:100%;padding:7px 10px;font-size:.82rem" onclick="go('home')">✅ 完成選課，前往課表</button>
+  </div>`;
+}
 function buildHallBody(){
   const userStg=(typeof PFS!=='undefined'&&PFS)?PFS:'';
   const q=String(hallQ||'').trim().toLowerCase();
   const activeStages=STAGES.filter(b=>SUBJS.some(s=>(AVAIL[s]||[]).some(g=>stageBucket(g)===b)));
   const showStages=hallTab==='全部'?activeStages:[hallTab];
-  const subjMatch=s=>{
-    if(hallSubj==='全部')return true;
-    if(hallSubj==='soc_all')return ['soc','hist','geo','civ'].includes(s);
-    if(hallSubj==='cs_all')return ['ml','sec','crypto','rev','co','db','net'].includes(s);
-    return s===hallSubj;
-  };
-  const sectionsHtml=showStages.map(b=>{
-    const pairs=[];
+  const subjMatch=s=>hallSubj==='全部'||hallSubjGroupOf(s)===hallSubj;
+
+  const blocks=[];
+  showStages.forEach(b=>{
     SUBJS.forEach(s=>{
       if(!subjMatch(s))return;
+      const items=[];
       (AVAIL[s]||[]).forEach(g=>{
         if(stageBucket(g)!==b)return;
         const on=st.courses.includes(s+':'+g);
@@ -5544,46 +5742,143 @@ function buildHallBody(){
           const lb=courseLabel(s,g).toLowerCase(),pts=safeCoursePts(s,g).join(' ').toLowerCase(),sn=(SUBJ[s]||'').toLowerCase();
           if(!lb.includes(q)&&!b.toLowerCase().includes(q)&&!pts.includes(q)&&!sn.includes(q))return;
         }
-        pairs.push([s,g]);
+        items.push(g);
       });
-    });
-    if(!pairs.length)return '';
-    const rec=userStg===b?'<span class="cbadge" style="margin-left:8px;font-size:.78rem">⭐ 適合你的階段</span>':'';
-    const cards=pairs.map(([s,g])=>{
-      const [ic]=SUBJ[s].split(' '),lb=courseLabel(s,g);
-      const on=st.courses.includes(s+':'+g);
-      const pts=safeCoursePts(s,g);
-      return `<div class="hall-card${on?' on':''}">
-        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
-          <div style="display:flex;align-items:center;gap:8px;min-width:0">
-            <span style="font-size:1.25rem;flex:none">${ic}</span>
-            <b style="font-size:.92rem;color:#f8fafc;white-space:nowrap;overflow:hidden;text-overflow:ellipsis" title="${esc(lb)}">${esc(lb)}</b>
+      if(!items.length)return;
+
+      const secId=b+'_'+s;
+      const isClosed=!q&&!hallOnlyOn&&hallCollapsed.has(secId);
+      const enrCnt=items.filter(g=>st.courses.includes(s+':'+g)).length;
+      const [ic,snm]=SUBJ[s].split(' ');
+      const rec=(userStg===b&&hallTab==='全部')?'<span class="cbadge" style="margin-left:6px">⭐ 你的階段</span>':'';
+
+      // Separate publisher-versioned books vs standalone courses
+      const bookOrder=[],bookMap={},flatItems=[];
+      items.forEach(g=>{
+        const p=hallParsePub(g);
+        if(p){
+          if(!bookMap[p.base]){bookMap[p.base]=[];bookOrder.push(p.base)}
+          bookMap[p.base].push({g,pub:p.pub});
+        }else{
+          flatItems.push(g);
+        }
+      });
+
+      let bodyInner='';
+      if(bookOrder.length){
+        const rows=bookOrder.map(base=>{
+          const vers=bookMap[base];
+          const bkey=secId+'|'+base;
+          const anyOn=vers.some(v=>st.courses.includes(s+':'+v.g));
+          const previewOpen=hallOpenPrev.has(bkey);
+          const firstPts=safeCoursePts(s,vers[0].g);
+          const pubBtns=vers.map(v=>{
+            const on=st.courses.includes(s+':'+v.g);
+            const gE=esc(v.g).replace(/'/g,"&#39;");
+            return `<button type="button" class="hall-pub-btn${on?' on':''}" onclick="hallEnroll('${s}','${gE}')" title="${on?'點擊退選':'點擊加選'} ${esc(v.g)}">${on?'✓ ':'＋ '}${esc(v.pub)}<small>👥${courseEnrollCount(s+':'+v.g)}</small></button>`;
+          }).join('');
+          const bkeyE=esc(bkey).replace(/'/g,"&#39;");
+          const prevHtml=previewOpen
+            ? `<div class="hall-ch-prev">${vers.map(v=>{
+                const chs=safeCoursePts(s,v.g);
+                return `<div class="hall-ch-col"><b>${esc(v.pub)}版重點章節</b>${chs.map(c=>`<div>• ${esc(c)}</div>`).join('')}</div>`;
+              }).join('')}</div>`
+            : '';
+          return `<div class="hall-book-row${anyOn?' has-on':''}">
+            <div class="hall-book-top">
+              <div class="hall-book-info">
+                <div class="hall-book-ti">
+                  <span>${esc(base)}</span>
+                  <button type="button" class="cdrop" style="font-size:.7rem;padding:1px 7px" onclick="hallTogglePrev('${bkeyE}')">${previewOpen?'收合章節 ▴':'章節預覽 ▾'}</button>
+                </div>
+                <div class="hall-book-sub">${esc(firstPts.join(' ／ '))}</div>
+              </div>
+              <div class="hall-pub-row">${pubBtns}</div>
+            </div>
+            ${prevHtml}
+          </div>`;
+        }).join('');
+        bodyInner+=`<div class="hall-book-list">${rows}</div>`;
+      }
+
+      if(flatItems.length){
+        const cards=flatItems.map(g=>{
+          const lb=courseLabel(s,g),on=st.courses.includes(s+':'+g),pts=safeCoursePts(s,g);
+          const gE=esc(g).replace(/'/g,"&#39;");
+          return `<div class="hall-card${on?' on':''}">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
+              <b style="font-size:.9rem;color:#f8fafc;white-space:nowrap;overflow:hidden;text-overflow:ellipsis" title="${esc(lb)}">${esc(lb)}</b>
+              <span class="muted" style="font-size:.72rem;white-space:nowrap">👥 ${courseEnrollCount(s+':'+g)}</span>
+            </div>
+            <ul style="margin:2px 0 4px 16px;padding:0;color:#94a3b8;font-size:.75rem;line-height:1.45;flex:1">${pts.map(pt=>`<li>${esc(pt)}</li>`).join('')}</ul>
+            <div style="display:flex;justify-content:flex-end">
+              <button type="button" class="btn${on?' alt':''}" style="padding:4px 12px;font-size:.78rem;${on?'background:#064e3b;color:#6ee7b7;border:1px solid #10b981':''}" onclick="hallEnroll('${s}','${gE}')">${on?'✓ 已選（退選）':'＋ 加選課程'}</button>
+            </div>
+          </div>`;
+        }).join('');
+        bodyInner+=`<div class="hall-flat-grid" style="${bookOrder.length?'margin-top:10px':''}">${cards}</div>`;
+      }
+
+      const secIdE=esc(secId).replace(/'/g,"&#39;");
+      blocks.push(`<div class="hall-subj-block">
+        <div class="hall-subj-hd" onclick="hallToggleSec('${secIdE}')">
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+            <span style="font-size:1.15rem">${ic}</span>
+            <b style="color:#f59e0b;font-size:.96rem">${esc(b)}・${esc(snm)}</b>
+            <span class="muted" style="font-size:.76rem">${bookOrder.length?`${bookOrder.length} 冊（${items.length} 版本）`:`${items.length} 門`}</span>
+            ${rec}
           </div>
-          <span class="muted" style="font-size:.72rem;white-space:nowrap">👥 ${courseEnrollCount(s+':'+g)}</span>
+          <div style="display:flex;align-items:center;gap:8px">
+            ${enrCnt?`<span class="hall-nav-badge enr">已選 ${enrCnt}</span>`:''}
+            <span class="muted" style="font-size:.8rem">${isClosed?'展開 ▾':'收合 ▴'}</span>
+          </div>
         </div>
-        <ul style="margin:2px 0 4px 16px;padding:0;color:#94a3b8;font-size:.75rem;line-height:1.45;flex:1">${pts.map(pt=>`<li>${esc(pt)}</li>`).join('')}</ul>
-        <div style="display:flex;justify-content:flex-end">
-          <button type="button" class="btn${on?' alt':''}" style="padding:4px 12px;font-size:.78rem;${on?'background:#064e3b;color:#6ee7b7;border:1px solid #10b981':''}" onclick="hallEnroll('${s}','${g}')">${on?'✓ 已選（退選）':'＋ 加選課程'}</button>
-        </div>
-      </div>`;
-    }).join('');
-    return `<div class="hall-sec">
-      <div class="hall-sec-hd">
-        <h4 style="color:#f59e0b;font-size:1.02rem;margin:0">${STG_IC[b]} ${b}課程 <span class="muted" style="font-weight:normal;font-size:.82rem">（共 ${pairs.length} 門）</span>${rec}</h4>
-      </div>
-      <div class="hall-grid">${cards}</div>
-    </div>`;
-  }).join('');
-  return sectionsHtml||'<div class="card muted" style="text-align:center">找不到符合篩選條件的課程，請換個版本或關鍵字試試。</div>';
+        ${isClosed?'':`<div class="hall-subj-body">${bodyInner}</div>`}
+      </div>`);
+    });
+  });
+  return blocks.join('')||'<div class="card muted" style="text-align:center;padding:24px">找不到符合篩選條件的課程，請切換階段、出版社或清除搜尋關鍵字試試。</div>';
 }
 window.renderCourseHall=function(){
   ensureCourses();if(!_cloudCourseCnt)refreshCloudCourseCounts();
   const c=$('v-course');if(!c)return;
+  const keepScroll=c.scrollTop;
+  const userStg=(typeof PFS!=='undefined'&&PFS)?PFS:'';
   const activeStages=STAGES.filter(b=>SUBJS.some(s=>(AVAIL[s]||[]).some(g=>stageBucket(g)===b)));
-  const tabsHtml=['全部',...activeStages].map(t=>`<button class="tab${hallTab===t?' on':''}" onclick="setHallTab('${t}')">${t==='全部'?'全部階段':STG_IC[t]+' '+t}</button>`).join('');
-  const pubHtml=['全部','康軒','南一','翰林','龍騰','泰宇'].map(p=>`<button class="chip${hallPub===p?' on':''}" onclick="setHallPub('${p}')">${p==='全部'?'全部版本':p+'版'}</button>`).join('');
-  const subjFilters=[['全部','全部科目'],['math','📐 數學'],['chi','📖 國文'],['eng','🔤 英文'],['sci','🔬 國小自然'],['pc','⚗️ 國中理化'],['phy','⚡ 高中物理'],['chem','🧪 高中化學'],['bio','🧬 生物'],['es','🌏 地科'],['soc_all','🗺️ 社會/史地公'],['cs_all','💻 大學資工']];
-  const subjHtml=subjFilters.map(([k,lb])=>`<button class="chip${hallSubj===k?' on':''}" onclick="setHallSubj('${k}')">${lb}</button>`).join('');
+
+  // Stage counts
+  const stageCnt=t=>{
+    let n=0;
+    SUBJS.forEach(s=>(AVAIL[s]||[]).forEach(g=>{if(t==='全部'||stageBucket(g)===t)n++}));
+    return n;
+  };
+  const stageTabsHtml=['全部',...activeStages].map(t=>{
+    const star=(userStg&&t===userStg)?' ⭐':'';
+    return `<button type="button" class="hall-stab${hallTab===t?' on':''}" onclick="setHallTab('${t}')">${t==='全部'?'🌐 全部階段':STG_IC[t]+' '+t}${star}<span class="hs-cnt">${stageCnt(t)}</span></button>`;
+  }).join('');
+
+  // Contextual publisher chips
+  const pubs=hallPubsForStage(hallTab);
+  const pubHtml=pubs.length>1?pubs.map(p=>`<button type="button" class="chip${hallPub===p?' on':''}" onclick="setHallPub('${p}')">${p==='全部'?'全部版本':p+'版'}</button>`).join(''):'';
+
+  // Contextual left-rail subjects
+  const subjNavHtml=HALL_SUBJ_DEFS.map(([key,label])=>{
+    let tot=0,enr=0;
+    SUBJS.forEach(s=>{
+      if(key!=='全部'&&hallSubjGroupOf(s)!==key)return;
+      (AVAIL[s]||[]).forEach(g=>{
+        if(hallTab!=='全部'&&stageBucket(g)!==hallTab)return;
+        if(hallPub!=='全部'&&!String(g).includes(hallPub))return;
+        tot++;
+        if(st.courses.includes(s+':'+g))enr++;
+      });
+    });
+    if(key!=='全部'&&!tot)return '';
+    const badge=enr?`<span class="hall-nav-badge enr">已選 ${enr}</span>`:`<span class="hall-nav-badge">${tot}</span>`;
+    return `<button type="button" class="hall-nav-btn${hallSubj===key?' on':''}" onclick="setHallSubj('${key}')"><span>${label}</span>${badge}</button>`;
+  }).join('');
+
+  const cartHtml=buildHallCartHtml();
 
   c.innerHTML=`
     <div class="card">
@@ -5596,21 +5891,27 @@ window.renderCourseHall=function(){
         <div id="hallDrop" style="display:none;position:absolute;left:0;right:0;top:100%;margin-top:4px;z-index:25;background:#0f172a;border:1px solid #f59e0b;border-radius:10px;padding:12px;box-shadow:0 10px 28px rgba(0,0,0,.6)"></div>
       </div>
     </div>
-    <div class="hall-filter-bar" style="flex-direction:column;align-items:stretch">
-      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
-        <div class="tabs" style="margin:0">${tabsHtml}</div>
-        <div class="qchips" style="align-items:center">
-          ${pubHtml}
-          <button class="chip${hallOnlyOn?' on':''}" onclick="togHallOn()">✓ 只看已選（${st.courses.length}）</button>
-        </div>
+
+    <div class="hall-stage-bar">
+      <div class="hall-stage-tabs">${stageTabsHtml}</div>
+      <div class="qchips" style="align-items:center">
+        ${pubHtml}
+        <button type="button" class="chip${hallOnlyOn?' on':''}" onclick="togHallOn()">✓ 只看已選（${st.courses.length}）</button>
       </div>
-      <div class="qchips" style="padding-top:8px;border-top:1px solid #334155">${subjHtml}</div>
     </div>
-    <div id="hallBody" style="margin-bottom:16px">${buildHallBody()}</div>
-    <div class="cfoot">
-      <span class="muted">目前已選 <b style="color:#34d399">${st.courses.length}</b> 門課程</span>
-      <button class="btn" onclick="go('home')">✅ 完成選課，返回我的課表</button>
+
+    <div class="hall-layout">
+      <aside class="hall-rail">
+        <div class="hall-rail-box">
+          <div class="hall-rail-title"><span>📚 科目導覽</span><span style="font-weight:normal">${hallTab==='全部'?'全階段':hallTab}</span></div>
+          <div class="hall-nav-list">${subjNavHtml}</div>
+        </div>
+        <div class="hall-desk-cart">${cartHtml}</div>
+      </aside>
+      <main class="hall-main" id="hallBody">${buildHallBody()}</main>
+      <div class="hall-mob-cart">${cartHtml}</div>
     </div>`;
+  c.scrollTop=keepScroll;
 };
 
 /* ===== 覆寫 subjUnits：英文與歷史依目前階段過濾 ===== */
@@ -6188,6 +6489,7 @@ window.logoutNow=function(tab){
   st={m:[],r:[],cal:{},chat:[],hideChat:false,box:{}};cy=undefined;mCat=null;mId=null;cMsgs=[];cTh=[];
   if($('side').classList.contains('on'))side();
   ['mGuide','mTxt','mUse'].forEach(i=>$(i).classList.remove('on'));regPend=null;
+  if(typeof syncAdminDOM==='function')syncAdminDOM();
   $('app').style.display='none';$('auth').style.display='flex';if($('pdfDock'))$('pdfDock').style.display='none';$('authMsg').textContent='';
   authTab(tab==='r'?'r':'l');
 };
