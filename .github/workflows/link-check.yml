@@ -1,0 +1,47 @@
+name: Weekly External Link Check (CEEC PDFs & References)
+
+on:
+  schedule:
+    # 每週一台灣時間 09:00（UTC 01:00）自動掃描失效連結
+    - cron: '0 1 * * 1'
+  workflow_dispatch:
+  push:
+    paths:
+      - 'index.html'
+      - 'privacy.html'
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  linkChecker:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Run lychee Link Checker
+        id: lychee
+        uses: lycheeverse/lychee-action@v2
+        with:
+          args: >-
+            --verbose
+            --no-progress
+            --accept 200,204,206,301,302,403,429
+            --exclude 'https://.*supabase\.co.*'
+            --exclude 'https://wengchiehyun-cell\.github\.io.*'
+            --timeout 25
+            --max-retries 2
+            ./index.html ./privacy.html
+          fail: false
+          format: markdown
+          output: lychee/out.md
+
+      - name: Create GitHub Issue on Broken Links
+        if: steps.lychee.outputs.exit_code != 0
+        uses: peter-evans/create-issue-from-file@v5
+        with:
+          title: '⚠️ 外部連結檢查異常（大考中心試題 PDF 或參考連結可能失效）'
+          content-filepath: ./lychee/out.md
+          labels: bug, links
